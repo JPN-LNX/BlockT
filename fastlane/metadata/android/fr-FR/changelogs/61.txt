@@ -1,0 +1,1 @@
+Schémas de mouvement sur chaque exercice (filtre et badge dans la Bibliothèque) et nouvelle option de format « Movement Pattern » : tours de 9 exercices, squat, tirage vertical, poussée horizontale, hinge, tirage horizontal, rotation, fente, poussée verticale, carry.

@@ -1,0 +1,25 @@
+<p>BlockT builds a complete circuit training workout from the equipment you have, then coaches you through it by voice, from warm-up to the last exercise.</p>
+
+<p><b>Workouts that fit you</b></p>
+<ul>
+<li>Tick your equipment: bodyweight, dumbbells and kettlebell, pull-up bar, suspension straps, resistance band. Set each one's share in 10 % steps.</li>
+<li>Choose the total duration, work time, transition and rest between blocks.</li>
+<li>Each workout starts with a warm-up of about 5 minutes, offers an optional strength block, then runs blocks of 4 exercises: upper body, lower body, core, full body.</li>
+<li>Levels as a pyramid, alternating easy / hard, or in light mode.</li>
+<li>Exercises from your last sessions are set aside, so every workout feels fresh.</li>
+</ul>
+
+<p><b>Voice coaching</b></p>
+<ul>
+<li>Exercise names, technique cues, halfway and side-switch calls, and countdowns, spoken in English with your phone's text-to-speech.</li>
+<li>The timer keeps running with the screen off, with a Pause / Skip notification.</li>
+</ul>
+
+<p><b>Library and tracking</b></p>
+<ul>
+<li>Over 300 exercises sorted by equipment, body area and level, editable, with import of your own lists.</li>
+<li>Session calendar, statistics and favourites.</li>
+<li>JSON backup and restore.</li>
+</ul>
+
+<p>Fully offline, no account, no ads, no trackers. The interface is in French; voice and exercise names are in English.</p>

@@ -1,0 +1,62 @@
+# BlockT – circuit training
+
+Application Android qui génère des séances de circuit training selon le matériel coché
+et guide la séance à la voix (en anglais). Interface en français, 100 % hors ligne, sans compte,
+sans publicité ni traqueur. Licence GPL-3.0 ou ultérieure (voir `LICENSE`).
+
+## Installer l'APK
+
+Chaque push lance le workflow **Build APK** (onglet *Actions*) :
+
+- chaque build est publié dans une **release** (`build-N`, en préversion hors de `main`) avec le `.apk` en téléchargement direct ;
+- le dernier APK construit est aussi seul sur la branche `apk` (et dans les artefacts du run).
+
+Sur le téléphone (Android 13 ou plus), ouvrez le fichier `.apk` et autorisez l'installation depuis
+cette source. Toutes les versions sont signées avec la même clé : une nouvelle version s'installe
+par-dessus l'ancienne sans perdre les données.
+
+## Signature
+
+La clé de signature n'est pas dans le dépôt. Le workflow la lit dans les secrets du dépôt
+(*Settings > Secrets and variables > Actions*) :
+
+- `CT_KEYSTORE_BASE64` : le fichier `.keystore` encodé en base64 (`base64 -w0 ct.keystore`) ;
+- `CT_KEYSTORE_PASSWORD` : son mot de passe (la clé a le même mot de passe et l'alias `ct`).
+
+En local, définissez `CT_KEYSTORE_FILE` et `CT_KEYSTORE_PASSWORD` pour signer ; sans eux, l'APK
+release n'est pas signé (c'est le cas sur F-Droid, qui signe avec sa propre clé).
+
+## Versions
+
+`versionCode` et `versionName` sont fixés dans `app/build.gradle.kts` (`releaseVersionCode`,
+`releaseVersionName`). Les builds GitHub Actions prennent le numéro de build comme `versionCode`
+quand il est plus grand, pour s'installer par-dessus le précédent.
+
+Pour publier une nouvelle version :
+
+1. augmenter `releaseVersionCode` (au-dessus du dernier numéro de build) et `releaseVersionName` ;
+2. ajouter `fastlane/metadata/android/fr-FR/changelogs/<versionCode>.txt` (et `en-US`) ;
+3. poser le tag `v<versionName>` (ex. `v1.1.0`) sur ce commit de `main`. F-Droid détecte les tags `v*`.
+
+## Structure
+
+- `core/` : logique pure Kotlin, testée sans Android : génération de séance (blocs haut / bas / core /
+  full body, pyramide ou alternance de niveaux, répartition par matériel, replis, rotation), enchaînement
+  des phases et annonces vocales, import txt / html, statistiques.
+- Séance en deux parties (réglable sur l'accueil) : après l'échauffement, un **bloc force** (exercices marqués
+  Force dans la bibliothèque, tri-set tirage / poussée / jambes), puis le **circuit** avec le temps qui reste.
+  Chaque exercice est marqué Force ou Circuit (champ `block`).
+- Format **Movement Pattern** (case de l'écran Format) : tours de 9 exercices SQUAT, PULL_V, PUSH_H, HINGE, PULL_H,
+  ROTATION, LUNGE, PUSH_V, CARRY, pyramide de niveaux par tour, matériels à parts égales. Chaque exercice porte un
+  schéma de mouvement (`pattern`, `pattern2`) attribué d'après son nom (`core/.../Pattern.kt`) et modifiable à la main.
+- `app/` : application Jetpack Compose, base Room, chrono en service au premier plan avec synthèse
+  vocale Android et notification Pause / Passer.
+- `app/src/main/assets/exercise_board.json` : les 395 exercices de la bibliothèque (dont 38 échauffements et 28 étirements du retour au calme), chargés au premier lancement puis réappliqués à chaque nouvelle version (historique, rotation et favoris gardés).
+- `fastlane/metadata/android/` : titre, descriptions, icône et notes de version pour F-Droid.
+
+## Développement
+
+```
+./gradlew :core:test          # tests de la génération de séance
+./gradlew :app:assembleRelease  # APK dans app/build/outputs/apk/release/
+```

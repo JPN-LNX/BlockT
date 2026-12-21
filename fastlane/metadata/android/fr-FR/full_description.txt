@@ -1,0 +1,25 @@
+<p>BlockT compose pour vous une séance de circuit training complète à partir du matériel dont vous disposez, puis la guide à la voix, du premier échauffement au dernier exercice.</p>
+
+<p><b>Une séance sur mesure</b></p>
+<ul>
+<li>Cochez votre matériel : poids du corps, haltères et kettlebell, barre de traction, sangles de suspension, élastique. Réglez la part de chacun par pas de 10 %.</li>
+<li>Choisissez la durée totale, le temps d'effort, la transition et la pause entre blocs.</li>
+<li>La séance commence par un échauffement d'environ 5 minutes, propose un bloc force en option, puis enchaîne des blocs de 4 exercices : haut du corps, bas du corps, gainage, full body.</li>
+<li>Niveaux en pyramide, en alternance facile / difficile ou en mode léger.</li>
+<li>Les exercices des dernières séances sont écartés, pour varier sans y penser.</li>
+</ul>
+
+<p><b>Guidé à la voix</b></p>
+<ul>
+<li>Annonce de chaque exercice, conseil technique, mi-parcours, changement de côté et compte à rebours, en anglais, avec la synthèse vocale du téléphone.</li>
+<li>Chrono qui continue écran éteint, avec une notification Pause / Passer.</li>
+</ul>
+
+<p><b>Bibliothèque et suivi</b></p>
+<ul>
+<li>Plus de 300 exercices classés par matériel, zone et niveau, modifiables, avec import de vos propres listes.</li>
+<li>Calendrier des séances, statistiques et favoris.</li>
+<li>Sauvegarde et restauration en JSON.</li>
+</ul>
+
+<p>100 % hors ligne, sans compte, sans publicité ni traqueur. Interface en français, voix et noms d'exercices en anglais.</p>

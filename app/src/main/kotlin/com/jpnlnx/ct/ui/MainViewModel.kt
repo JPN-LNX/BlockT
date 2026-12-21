@@ -1,0 +1,538 @@
+package com.jpnlnx.ct.ui
+
+import android.app.Application
+import android.net.Uri
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.jpnlnx.ct.CtApp
+import com.jpnlnx.ct.R
+import com.jpnlnx.ct.core.AppLanguage
+import com.jpnlnx.ct.core.Equipment
+import com.jpnlnx.ct.core.Exercise
+import com.jpnlnx.ct.core.Insights
+import com.jpnlnx.ct.core.StatsPeriod
+import com.jpnlnx.ct.core.ExerciseImporter
+import com.jpnlnx.ct.core.ImportResult
+import com.jpnlnx.ct.core.Program
+import com.jpnlnx.ct.core.ProgramAdvance
+import com.jpnlnx.ct.core.ProgramConfig
+import com.jpnlnx.ct.core.ProgramWeek
+import com.jpnlnx.ct.core.SessionGenerator
+import com.jpnlnx.ct.core.SessionSettings
+import com.jpnlnx.ct.core.WorkoutFormat
+import com.jpnlnx.ct.core.Split
+import com.jpnlnx.ct.core.Stats
+import com.jpnlnx.ct.core.WorkoutPlan
+import com.jpnlnx.ct.core.Zone
+import com.jpnlnx.ct.data.AppPrefs
+import com.jpnlnx.ct.data.DuckingMode
+import com.jpnlnx.ct.data.ExerciseEntity
+import com.jpnlnx.ct.data.SessionEntity
+import com.jpnlnx.ct.data.ThemeMode
+import com.jpnlnx.ct.workout.WorkoutEngine
+import com.jpnlnx.ct.workout.WorkoutService
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+    private val ctApp = app as CtApp
+    private val repo = ctApp.repository
+    private val prefs = ctApp.prefs
+    private val generator = SessionGenerator()
+
+    private fun str(id: Int, vararg args: Any): String = getApplication<Application>().getString(id, *args)
+
+    private val _app = MutableStateFlow(prefs.snapshot())
+    /** Paramètres de l'appli (voix, thème, bips, vibrations, musique, objectif). */
+    val app: StateFlow<AppPrefs> = _app.asStateFlow()
+
+    private val _languageChosen = MutableStateFlow(prefs.languageChosen)
+    val languageChosen: StateFlow<Boolean> = _languageChosen.asStateFlow()
+
+    val language: AppLanguage get() = prefs.language
+
+    private val _settings = MutableStateFlow(prefs.settings)
+    val settings: StateFlow<SessionSettings> = _settings.asStateFlow()
+
+    val exerciseEntities: StateFlow<List<ExerciseEntity>> = repo.db.exercises().observe()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val sessions: StateFlow<List<SessionEntity>> = repo.db.sessions().observe()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val stats: StateFlow<Stats?> = combine(repo.db.sessions().observe(), _app) { list, a ->
+        Stats.compute(repo.summaries(list), Instant.now(), goal = a.weeklyGoal)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _period = MutableStateFlow(StatsPeriod.WEEKS_4)
+    val period: StateFlow<StatsPeriod> = _period.asStateFlow()
+
+    val insights: StateFlow<Insights?> = combine(repo.db.sessions().observe(), exerciseEntities, _period) { list, lib, p ->
+        Insights.compute(repo.records(list), lib.map { it.toModel() }, p, Instant.now())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun setPeriod(p: StatsPeriod) {
+        _period.value = p
+    }
+
+    /** Exercices marqués « Trop dur », pour la liste des paramètres. */
+    val tooHard: StateFlow<List<ExerciseEntity>> = repo.db.exercises().observeTooHard()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    private val _plan = MutableStateFlow<WorkoutPlan?>(null)
+    val plan: StateFlow<WorkoutPlan?> = _plan.asStateFlow()
+
+    private val _message = MutableStateFlow<String?>(null)
+    val message: StateFlow<String?> = _message.asStateFlow()
+
+    private val _importPreview = MutableStateFlow<ImportResult?>(null)
+    val importPreview: StateFlow<ImportResult?> = _importPreview.asStateFlow()
+
+    private val _voice = MutableStateFlow(VoiceSettings(prefs.voiceEnabled, prefs.voiceVolume, prefs.voiceRate, prefs.voiceName))
+    val voice: StateFlow<VoiceSettings> = _voice.asStateFlow()
+
+    data class VoiceSettings(val enabled: Boolean, val volume: Float, val rate: Float, val name: String? = null)
+
+    fun consumeMessage() {
+        _message.value = null
+    }
+
+    fun toast(text: String) {
+        _message.value = text
+    }
+
+    // ── Accueil ────────────────────────────────────────────────────────────
+
+    fun toggleEquipment(eq: Equipment) {
+        val s = _settings.value
+        val selected = s.selected.toMutableSet()
+        if (eq in selected) {
+            if (selected.size == 1) return
+            selected -= eq
+        } else {
+            selected += eq
+        }
+        updateSettings(s.copy(split = Split.equal(selected)))
+    }
+
+    fun setPercent(eq: Equipment, value: Int) {
+        val s = _settings.value
+        updateSettings(s.copy(split = Split.adjust(s.split, eq, value)))
+    }
+
+    /** Zones du corps : au moins une reste cochée. */
+    fun toggleZone(z: Zone) {
+        val s = _settings.value
+        val zones = s.activeZones.toMutableSet()
+        if (z in zones) {
+            if (zones.size == 1) return
+            zones -= z
+        } else zones += z
+        updateSettings(s.copy(zones = zones))
+    }
+
+    private val _dayPresets = MutableStateFlow(prefs.dayPresets)
+    /** Préférences par jour (1 = lundi … 7 = dimanche). */
+    val dayPresets: StateFlow<Map<Int, SessionSettings>> = _dayPresets.asStateFlow()
+
+    private val _dayMode = MutableStateFlow<Int?>(prefs.dayMode)
+    /** Bouton choisi : 0 = Libre, 1 à 7 = lundi à dimanche. */
+    val dayMode: StateFlow<Int?> = _dayMode.asStateFlow()
+
+    /**
+     * Bouton du jour : choisit ce jour et charge ses préférences sur l'accueil (vrai s'il en a). En quittant Libre,
+     * les réglages de la séance libre sont mis de côté pour que Libre les retrouve.
+     */
+    fun loadDay(day: Int): Boolean {
+        if (_dayMode.value == 0) prefs.freeSettings = _settings.value
+        setDayMode(day)
+        val s = _dayPresets.value[day] ?: return false
+        updateSettings(s)
+        return true
+    }
+
+    /** Bouton Libre : reprend les réglages de la séance libre, qui ne s'enregistrent pour aucun jour. */
+    fun selectFree() {
+        if (_dayMode.value == 0) return
+        setDayMode(0)
+        prefs.freeSettings?.let { updateSettings(it) }
+    }
+
+    private fun setDayMode(mode: Int) {
+        _dayMode.value = mode
+        prefs.dayMode = mode
+    }
+
+    private val _openSections = MutableStateFlow(prefs.openSections)
+    /** Parties de l'accueil ouvertes (les autres montrent un résumé). */
+    val openSections: StateFlow<Set<String>> = _openSections.asStateFlow()
+
+    fun toggleSection(key: String) {
+        val v = _openSections.value.let { if (key in it) it - key else it + key }
+        _openSections.value = v
+        prefs.openSections = v
+    }
+
+    /** Enregistre les réglages actuels de l'accueil comme préférences du jour. */
+    fun saveDay(day: Int) {
+        setDayPresets(_dayPresets.value + (day to _settings.value))
+    }
+
+    fun deleteDay(day: Int) {
+        setDayPresets(_dayPresets.value - day)
+    }
+
+    private fun setDayPresets(map: Map<Int, SessionSettings>) {
+        prefs.dayPresets = map
+        _dayPresets.value = map
+        _app.value = prefs.snapshot()
+    }
+
+    // ── Programme (cycle de semaines, progression des niveaux, deload) ─────
+
+    private val _program = MutableStateFlow(prefs.program)
+    val program: StateFlow<ProgramConfig> = _program.asStateFlow()
+
+    private val _today = MutableStateFlow(LocalDate.now())
+
+    /** Date du jour relue (retour sur l'accueil) : la semaine du programme change le lundi. */
+    fun refreshToday() {
+        _today.value = LocalDate.now()
+    }
+
+    /** Séances prévues par semaine : les jours enregistrés, à défaut l'objectif hebdomadaire. */
+    private fun plannedPerWeek(): Int = _dayPresets.value.size.takeIf { it > 0 } ?: _app.value.weeklyGoal
+
+    /** Semaine en cours du programme, null s'il est désactivé. */
+    val programWeek: StateFlow<ProgramWeek?> = combine(_program, repo.db.sessions().observe(), _today, _dayPresets, _app) { c, list, today, _, _ ->
+        Program.week(c, today, sessionDays(list), plannedPerWeek())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, Program.week(prefs.program, LocalDate.now()))
+
+    private fun sessionDays(list: List<SessionEntity>): List<Long> = list.filter { it.completed }
+        .map { Instant.ofEpochMilli(it.startedAt).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay() }
+
+    /** Réglages de la séance pour la semaine du programme (deload : plus court, sans bloc force). */
+    fun effective(s: SessionSettings): SessionSettings = Program.apply(s, programWeek.value)
+
+    private fun setProgram(c: ProgramConfig) {
+        prefs.program = c
+        _program.value = c
+        _app.value = prefs.snapshot()
+    }
+
+    /** Lundi de la semaine 1 tel que la semaine [week] soit celle en cours. */
+    private fun startFor(week: Int): Long = Program.monday(LocalDate.now()).minusWeeks((week - 1).toLong()).toEpochDay()
+
+    /** Active le programme (semaine 1 cette semaine) ou le désactive. */
+    fun setProgramEnabled(on: Boolean) {
+        val c = _program.value
+        setProgram(if (on) Program.start(c, LocalDate.now()).copy(enabled = true) else c.copy(enabled = false))
+    }
+
+    /** Durée du cycle (4 à 6 semaines) : la semaine en cours est gardée si elle existe encore. */
+    fun setProgramWeeks(n: Int) {
+        val c = _program.value
+        val w = (programWeek.value?.week ?: 1).coerceAtMost(n)
+        setProgram(c.copy(weeks = n, startDay = startFor(w), manualWeek = w))
+    }
+
+    /** Mode d'avancement ; la semaine en cours reste la même. */
+    fun setProgramAdvance(a: ProgramAdvance) {
+        val w = programWeek.value?.week ?: 1
+        setProgram(_program.value.copy(advance = a, startDay = startFor(w), manualWeek = w))
+    }
+
+    /** Progression des niveaux (facultative) : désactivée, le cycle garde seulement sa semaine de deload. */
+    fun setProgramProgression(on: Boolean) {
+        setProgram(_program.value.copy(progression = on))
+    }
+
+    /** Séances prévues par semaine, pour la bande de l'accueil. */
+    fun plannedSessions(): Int = plannedPerWeek()
+
+    /** Recommence le cycle à la semaine 1, cette semaine. */
+    fun restartProgram() {
+        setProgram(Program.start(_program.value, LocalDate.now()))
+    }
+
+    /** Mode « à la main » : semaine suivante (après la dernière, le cycle recommence). */
+    fun nextProgramWeek() {
+        val c = _program.value
+        setProgram(c.copy(manualWeek = c.manualWeek.coerceIn(1, c.cycleWeeks) % c.cycleWeeks + 1))
+    }
+
+    fun updateSettings(settings: SessionSettings) {
+        // Movement Pattern coché : matériel, zones, bloc force, niveaux, choix, effort et transition restent imposés.
+        val s = settings.withMovementPatternLocks()
+        _settings.value = s
+        prefs.settings = s
+    }
+
+    /** Puce de format : quitter Movement Pattern restaure d'abord les réglages d'avant, puis applique le format choisi. */
+    fun selectFormat(f: WorkoutFormat) {
+        updateSettings(_settings.value.withMovementPattern(false).copy(format = f))
+    }
+
+    /** Format « Movement Pattern » : cochée, impose ses réglages ; décochée, restaure ceux d'avant. */
+    fun setMovementPattern(on: Boolean) {
+        updateSettings(_settings.value.withMovementPattern(on))
+    }
+
+    // ── Bilan de l'attribution automatique des schémas (après la mise à jour de la base) ──
+
+    /** Bilan à montrer une fois : attribution des schémas, ou nettoyage de la bibliothèque ([cleanup]). */
+    data class LibraryReport(val text: String, val cleanup: Boolean)
+
+    private val _patternReport = MutableStateFlow<LibraryReport?>(null)
+    val patternReport: StateFlow<LibraryReport?> = _patternReport.asStateFlow()
+
+    private fun pendingReport(): LibraryReport? =
+        repo.pendingPatternReport()?.let { LibraryReport(it, cleanup = false) }
+            ?: repo.pendingCleanupReport()?.let { LibraryReport(it, cleanup = true) }
+
+    fun loadPatternReport() {
+        viewModelScope.launch {
+            repo.seedIfEmpty()
+            _patternReport.value = pendingReport()
+        }
+    }
+
+    fun dismissPatternReport() {
+        if (_patternReport.value?.cleanup == true) repo.clearCleanupReport() else repo.clearPatternReport()
+        _patternReport.value = pendingReport()
+    }
+
+    fun generate(onReady: () -> Unit = {}) {
+        viewModelScope.launch {
+            repo.seedIfEmpty()
+            val all = repo.allExercises()
+            _plan.value = generator.generate(all, effective(_settings.value), repo.rotation())
+            onReady()
+        }
+    }
+
+    // ── Aperçu ─────────────────────────────────────────────────────────────
+
+    fun swap(block: Int, position: Int) {
+        val p = _plan.value ?: return
+        viewModelScope.launch {
+            val replaced = generator.swap(p, block, position, repo.allExercises(), repo.rotation())
+            if (replaced == null) _message.value = str(R.string.msg_no_swap)
+            else _plan.value = replaced
+        }
+    }
+
+    fun swapForce(index: Int) {
+        val p = _plan.value ?: return
+        viewModelScope.launch {
+            val replaced = generator.swapForce(p, index, repo.allExercises(), repo.rotation())
+            if (replaced == null) _message.value = str(R.string.msg_no_swap_force)
+            else _plan.value = replaced
+        }
+    }
+
+    /** Relance une séance de l'historique, à l'identique. */
+    fun loadPlan(plan: WorkoutPlan) {
+        _plan.value = plan
+    }
+
+    fun start() {
+        val p = _plan.value ?: return
+        WorkoutEngine.pendingPlan = p
+        WorkoutService.send(getApplication(), WorkoutService.ACTION_START)
+    }
+
+    // ── Séance en cours ────────────────────────────────────────────────────
+
+    /**
+     * Bouton « Changer » pendant la séance : remplace l'exercice qui commence (ou qui suit pendant une transition)
+     * par un autre de la même zone et du même niveau, avec un matériel coché.
+     */
+    fun swapDuringSession() {
+        val st = WorkoutEngine.state.value
+        val plan = st.plan ?: return
+        val target = st.swapTarget ?: return
+        viewModelScope.launch {
+            val library = repo.allExercises()
+            val rotation = repo.rotation()
+            val forceIndex = plan.force.indexOfFirst { it.exercise.id == target.id }
+            var block = -1
+            var position = -1
+            plan.blocks.forEachIndexed { b, list ->
+                list.forEachIndexed { p, pe -> if (pe.exercise.id == target.id && block < 0) { block = b; position = p } }
+            }
+            val replaced = when {
+                forceIndex >= 0 -> generator.swapForce(plan, forceIndex, library, rotation)
+                block >= 0 -> generator.swap(plan, block, position, library, rotation)
+                else -> null
+            }
+            val now = WorkoutEngine.state.value
+            if (replaced == null) {
+                _message.value = str(R.string.msg_no_swap)
+                return@launch
+            }
+            // La séance a pu avancer pendant le calcul : on ne remplace que si l'exercice visé est toujours le même.
+            if (now.swapTarget?.id != target.id) return@launch
+            val newExercise = if (forceIndex >= 0) replaced.force[forceIndex].exercise else replaced.blocks[block][position].exercise
+            WorkoutEngine.replacePlan(replaced, newExercise)
+        }
+    }
+
+    /** Bouton « Trop dur » : premier appui, tiré moins souvent ; second appui, exclu. */
+    fun markTooHard(e: Exercise) {
+        viewModelScope.launch {
+            val current = repo.db.exercises().all().firstOrNull { it.id == e.id }?.tooHard ?: 0
+            val next = (current + 1).coerceAtMost(Exercise.TOO_HARD_EXCLUDED)
+            repo.setTooHard(e.id, next)
+            _message.value = str(if (next >= Exercise.TOO_HARD_EXCLUDED) R.string.msg_too_hard_excluded else R.string.msg_too_hard_less, e.name)
+        }
+    }
+
+    fun resetTooHard(id: Long) {
+        viewModelScope.launch { repo.setTooHard(id, 0) }
+    }
+
+    /** Effort ressenti de la séance qui vient de finir (null : passé). */
+    fun setRpe(rpe: Int?) {
+        val startedAt = WorkoutEngine.state.value.startedAt
+        if (startedAt == 0L) return
+        ctApp.appScope.launch { repo.setRpe(startedAt, rpe) }
+    }
+
+    // ── Exercices ──────────────────────────────────────────────────────────
+
+    fun saveExercise(e: ExerciseEntity) {
+        viewModelScope.launch { repo.db.exercises().upsert(e) }
+    }
+
+    fun toggleExerciseFavorite(id: Long) {
+        viewModelScope.launch { repo.db.exercises().toggleFavorite(id) }
+    }
+
+    fun deleteExercise(e: ExerciseEntity) {
+        viewModelScope.launch { repo.db.exercises().delete(e) }
+    }
+
+    fun previewImport(uri: Uri, fileName: String?) {
+        viewModelScope.launch {
+            try {
+                val text = repo.readText(uri)
+                val names = exerciseEntities.value.map { it.name }
+                _importPreview.value = ExerciseImporter.parse(text, names, fileName)
+            } catch (e: Exception) {
+                _message.value = str(R.string.msg_read_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun confirmImport() {
+        val r = _importPreview.value ?: return
+        _importPreview.value = null
+        viewModelScope.launch {
+            repo.db.exercises().insertAll(r.exercises.map { ExerciseEntity.from(it.copy(id = 0)) })
+            _message.value = str(R.string.msg_imported, r.exercises.size)
+        }
+    }
+
+    fun cancelImport() {
+        _importPreview.value = null
+    }
+
+    fun gaps(r: ImportResult): List<String> = r.gaps(exerciseEntities.value.map(ExerciseEntity::toModel))
+
+    // ── Paramètres ─────────────────────────────────────────────────────────
+
+    fun setVoice(v: VoiceSettings) {
+        _voice.value = v
+        prefs.voiceEnabled = v.enabled
+        prefs.voiceVolume = v.volume
+        prefs.voiceRate = v.rate
+        prefs.voiceName = v.name
+        _app.value = prefs.snapshot()
+    }
+
+    fun setTheme(mode: ThemeMode) {
+        prefs.theme = mode
+        _app.value = prefs.snapshot()
+    }
+
+    fun setBeeps(on: Boolean) {
+        prefs.beeps = on
+        _app.value = prefs.snapshot()
+    }
+
+    fun setVibrations(on: Boolean) {
+        prefs.vibrations = on
+        _app.value = prefs.snapshot()
+    }
+
+    fun setDucking(mode: DuckingMode) {
+        prefs.ducking = mode
+        _app.value = prefs.snapshot()
+    }
+
+    fun setWeeklyGoal(goal: Int) {
+        prefs.weeklyGoal = goal
+        _app.value = prefs.snapshot()
+    }
+
+    /** Langue choisie au premier lancement ou dans les paramètres ; l'écran est recréé dans la nouvelle langue. */
+    fun setLanguage(language: AppLanguage) {
+        prefs.voiceName = null
+        prefs.setLanguage(language)
+        _voice.value = _voice.value.copy(name = null)
+        _app.value = prefs.snapshot()
+        _languageChosen.value = true
+    }
+
+    fun backupFileName(): String = repo.backupFileName()
+
+    /** Exporte toutes les données dans le fichier choisi (exercices, historique, favoris, réglages, paramètres). */
+    fun exportBackup(uri: Uri) {
+        viewModelScope.launch {
+            _message.value = try {
+                val b = repo.exportBackup(uri, _settings.value, prefs.snapshot())
+                str(R.string.msg_exported, b.exercises.size, b.sessions.size)
+            } catch (e: Exception) {
+                str(R.string.msg_export_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun importBackup(uri: Uri) {
+        viewModelScope.launch {
+            _message.value = try {
+                val b = repo.importBackup(uri)
+                b.settings?.let { updateSettings(it.withCurrentForceDefaults()) }
+                b.prefs?.let { p ->
+                    prefs.restore(p)
+                    _voice.value = VoiceSettings(p.voiceEnabled, p.voiceVolume, p.voiceRate, p.voiceName)
+                    _app.value = prefs.snapshot()
+                    _dayPresets.value = prefs.dayPresets
+                    _program.value = prefs.program
+                    p.language?.let { tag -> if (AppLanguage.fromTag(tag) != prefs.language) prefs.setLanguage(AppLanguage.fromTag(tag)) }
+                }
+                str(R.string.msg_restored, b.exercises.size, b.sessions.size)
+            } catch (e: Exception) {
+                str(R.string.msg_restore_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun planName(plan: WorkoutPlan): String {
+        val app = getApplication<Application>()
+        return app.getString(formatRes(plan.format)) + " · " +
+            plan.settings.selected.joinToString(" · ") { app.getString(equipmentRes(it)) } + " · " +
+            app.getString(R.string.dur_min, plan.settings.totalMinutes) +
+            (plan.settings.program?.let { w -> " · S${w.week}/${w.weeks}" + if (w.deload) " Deload" else "" } ?: "")
+    }
+}

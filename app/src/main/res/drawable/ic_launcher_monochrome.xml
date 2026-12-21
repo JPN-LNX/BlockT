@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône « Néon Volt », version monochrome (icônes à thème d'Android 13) : chrono avec un éclair. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,29h8a2,2 0,0 1,2 2v2a2,2 0,0 1,-2 2h-8a2,2 0,0 1,-2 -2v-2a2,2 0,0 1,2 -2z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:fillColor="#00000000"
+        android:pathData="M54,40a19,19 0,1 1,0 38a19,19 0,1 1,0 -38z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,44L46,61H54L51,74L63,57H55Z" />
+</vector>

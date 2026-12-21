@@ -1,0 +1,577 @@
+package com.jpnlnx.ct.core
+
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.random.Random
+
+/**
+ * Historique utile à la rotation : les exercices des 2 dernières séances ([recentIds])
+ * et la date de dernière réalisation de chaque exercice ([lastDone], en millisecondes).
+ */
+data class Rotation(
+    val recentIds: Set<Long> = emptySet(),
+    val lastDone: Map<Long, Long> = emptyMap(),
+) {
+    companion object {
+        val NONE = Rotation()
+
+        /** [lastSessions] : les identifiants réalisés à chaque séance, de la plus récente à la plus ancienne. */
+        fun from(lastSessions: List<Collection<Long>>, lastDone: Map<Long, Long>) =
+            Rotation(lastSessions.take(2).flatten().toSet(), lastDone)
+    }
+}
+
+class SessionGenerator(private val random: Random = Random.Default) {
+
+    companion object {
+        const val WARMUP_COUNT = 10
+        const val WARMUP_SEC = 30
+        const val BLOCK_SIZE = 4
+        /** Durée d'un étirement du retour au calme (de chaque côté s'il est unilatéral). */
+        const val COOLDOWN_SEC = 30
+        const val COOLDOWN_MIN = 4
+        const val COOLDOWN_MAX = 6
+        /** « Trop dur » : un exercice marqué n'est gardé qu'une fois sur 4 dans le tirage. */
+        const val TOO_HARD_ODDS = 4
+
+        fun warmupSeconds(settings: SessionSettings) = if (settings.warmup) WARMUP_COUNT * WARMUP_SEC else 0
+
+        /** Temps réservé au retour au calme : 4 min (3 min pour une séance de moins de 30 min), transition comprise. */
+        fun cooldownSeconds(settings: SessionSettings): Int = when {
+            settings.cooldown == CooldownMode.OFF -> 0
+            settings.totalMinutes >= 30 -> 4 * 60
+            else -> 3 * 60
+        }
+
+        /** Durée d'un bloc du circuit, pause comprise. */
+        fun circuitBlockSeconds(settings: SessionSettings): Int =
+            BLOCK_SIZE * settings.effortSec + (BLOCK_SIZE - 1) * settings.transitionSec + settings.pauseSec
+
+        /** Temps que le bloc force peut prendre : la durée totale moins l'échauffement et au moins un bloc de circuit. */
+        fun forceAvailableSeconds(settings: SessionSettings, cooldownSec: Int = cooldownSeconds(settings)): Int =
+            settings.totalMinutes * 60 - warmupSeconds(settings) - cooldownSec - circuitBlockSeconds(settings)
+
+        /** Durée prévue du bloc force avec les réglages seuls (assez d'exercices Force supposés). */
+        fun plannedForceSeconds(settings: SessionSettings, cooldownSec: Int = cooldownSeconds(settings)): Int =
+            ForceBlock.format(settings, settings.forceExercises, forceAvailableSeconds(settings, cooldownSec))
+                ?.let { ForceBlock.seconds(it.count, it.sets, settings) } ?: 0
+
+        /**
+         * Nombre de blocs du circuit = (durée totale − échauffement − bloc force) ÷ (4 × effort + 3 × transition + pause),
+         * au moins 1.
+         */
+        fun blockCount(
+            settings: SessionSettings,
+            forceSeconds: Int = plannedForceSeconds(settings),
+            cooldownSec: Int = cooldownSeconds(settings),
+        ): Int {
+            val available = settings.totalMinutes * 60 - warmupSeconds(settings) - cooldownSec - forceSeconds
+            if (settings.format != WorkoutFormat.CIRCUIT) {
+                return (Formats.exerciseCount(settings, available) + BLOCK_SIZE - 1) / BLOCK_SIZE
+            }
+            return (available / circuitBlockSeconds(settings)).coerceAtLeast(1)
+        }
+
+        /** Nombre d'exercices de la partie principale (Tabata : un par exercice, sinon des blocs de 4). */
+        fun exerciseCount(settings: SessionSettings, cooldownSec: Int = cooldownSeconds(settings)): Int =
+            if (settings.format == WorkoutFormat.TABATA) {
+                Formats.exerciseCount(settings, settings.totalMinutes * 60 - warmupSeconds(settings) - cooldownSec)
+            } else BLOCK_SIZE * blockCount(settings, cooldownSec = cooldownSec)
+
+        /**
+         * Niveau de chaque bloc du circuit, en pyramide : montée 1, 2, 3, 4 jusqu'au milieu, puis redescente 4, 3, 2, 1.
+         * Moitié montante de h = ⌈n / 2⌉ blocs (le bloc du milieu compris si n est impair), la redescente en miroir.
+         * Circuit court (h < 4) : un niveau à la fois (6 blocs : 1, 2, 3, 3, 2, 1). Circuit long : paliers répartis
+         * régulièrement de 1 à 4 (10 blocs : 1, 2, 3, 3, 4, 4, 3, 3, 2, 1).
+         */
+        fun blockLevels(n: Int): List<Int> {
+            if (n <= 0) return emptyList()
+            val h = (n + 1) / 2
+            val up = (0 until h).map { i ->
+                if (h < 4) i + 1
+                else 1 + floor(3.0 * i / (h - 1) + 0.5).toInt()
+            }
+            val down = up.take(n - h).reversed()
+            return up + down
+        }
+
+        /** Mode alternance : bloc pair facile, difficile, facile, difficile ; bloc impair : l'inverse. */
+        fun isHardSlot(block: Int, position: Int): Boolean = (block + position) % 2 == 1
+
+        /** Niveaux à essayer pour une place de niveau [level] : le niveau exact, puis le plus proche, en dessous d'abord. */
+        fun levelOrder(level: Int): List<Int> = (1..4).sortedWith(compareBy({ abs(it - level) }, { it }))
+    }
+
+    /** Place du circuit : niveau du bloc en pyramide, ou place facile / difficile en alternance. */
+    data class Slot(
+        val block: Int,
+        val position: Int,
+        val level: Int,
+        val alternate: Boolean = false,
+        val light: Boolean = false,
+        /** Zones cochées, en boucle sur les places successives (les 4 zones : haut, bas, core, full body). */
+        val zones: List<Zone> = Zone.entries,
+    ) {
+        val zone: Zone get() = zones[(block * BLOCK_SIZE + position) % zones.size]
+        val hard: Boolean get() = when {
+            light -> false
+            alternate -> isHardSlot(block, position)
+            else -> level >= 3
+        }
+
+        /**
+         * Niveaux acceptés, par ordre de préférence. Pyramide : le niveau du bloc puis un voisin (± 1).
+         * Alternance : une place difficile prend un 3-4 ou, à défaut, un 1-2 ; une place facile un 1-2.
+         * Light Training : toutes les places sont faciles (1-2).
+         */
+        val accepted: List<Int>
+            get() = when {
+                light -> listOf(1, 2)
+                !alternate -> levelOrder(level).filter { abs(it - level) <= 1 }
+                hard -> listOf(3, 4, 1, 2)
+                else -> listOf(1, 2)
+            }
+
+        /** Clé de répartition des niveaux entre matériels. */
+        val levelKey: Int get() = if (alternate) (if (hard) 4 else 1) else level
+
+        /** Un favori va sur une place de sa zone et de son niveau (pyramide) ou de sa difficulté (alternance). */
+        fun fits(e: Exercise): Boolean = e.zone == zone && if (alternate) e.isHard == hard else e.level == level
+
+        /** Niveau enregistré dans le plan (0 en alternance). */
+        val planLevel: Int get() = if (alternate) 0 else level
+    }
+
+    fun generate(library: List<Exercise>, settings: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
+        if (settings.movementPattern) return generateMovementPattern(library, settings.withMovementPatternLocks(), rotation)
+        val s = if (settings.selected.isEmpty()) settings.copy(split = mapOf(Equipment.BODYWEIGHT to 100)) else settings
+        // Écarte les exercices dont tout le matériel n'est pas coché (ex. « Bar Band Assisted » sans élastique)
+        // et ceux exclus par « Trop dur ».
+        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allowsLevel(it) }
+        val zones = s.activeZones
+        // Temps du retour au calme réservé seulement s'il y a des étirements dans la bibliothèque.
+        val cooldownSec = if (available.any { it.category == Category.COOLDOWN }) cooldownSeconds(s) else 0
+        // Bloc force : exercices Force de niveau 3-4 du matériel coché (Poids du corps en complément).
+        // Zones choisies : seuls les exercices Force de ces zones (Haut seul : tirages et poussées, sans jambes).
+        val forcePool = available.filter { e -> e.forForceBlock && e.zone in zones && (s.selected + Equipment.BODYWEIGHT).any { it.accepts(e) } }
+        val forceFormat = ForceBlock.format(s, forcePool.distinctBy { it.key }.size, forceAvailableSeconds(s, cooldownSec))
+        val forceSkipped = s.forceActive && s.forceMinutes > 0 && forcePool.isEmpty()
+        val drawn = forceFormat?.let { ForceBlock.pick(forcePool, s, it.count, rotation, random) } ?: emptyList()
+        // Moins d'exercices trouvés que prévu (noms en double) : format recalculé.
+        val format = if (forceFormat != null && drawn.size < forceFormat.count) {
+            ForceBlock.format(s, drawn.size, forceAvailableSeconds(s, cooldownSec))
+        } else forceFormat
+        val force = if (format == null) emptyList() else drawn.take(format.count)
+        // Un exercice marqué Force sert aussi au circuit, sauf s'il est déjà dans le bloc force de la séance.
+        val forceKeys = force.map { it.exercise.key }.toSet()
+        val exercises = available.filter { it.key !in forceKeys }
+        val plannedForce = if (force.isEmpty()) 0 else ForceBlock.seconds(force.size, format!!.sets, s)
+        val blocks = blockCount(s, plannedForce, cooldownSec)
+        // Tabata : un exercice par Tabata, le dernier bloc peut être incomplet.
+        val count = if (s.format == WorkoutFormat.TABATA) exerciseCount(s, cooldownSec) else blocks * BLOCK_SIZE
+        // Light Training : places faciles uniquement, tirées comme les places faciles de l'alternance.
+        val light = s.circuitMode == CircuitMode.LIGHT
+        val alternate = s.circuitMode == CircuitMode.ALTERNATE || light
+        val levels = if (light) List(blocks) { 1 } else s.programLevels(blockLevels(blocks))
+        val slots = (0 until blocks).flatMap { b -> (0 until BLOCK_SIZE).map { Slot(b, it, levels[b], alternate, light, zones) } }
+        val targets = Split.allocate(s.split, slots.size)
+
+        // Les favoris d'abord, dans la part de leur matériel ; le reste des places est distribué ensuite.
+        // Choix aléatoire : aucun favori n'est placé d'avance, tous les exercices passent par le tirage.
+        val favorites = if (s.exerciseChoice == ExerciseChoice.RANDOM) emptyMap()
+        else placeFavorites(exercises, s.selected, slots, targets, rotation)
+        val actual = mutableMapOf<Equipment, Int>()
+        favorites.values.forEach { actual[it.equipment] = (actual[it.equipment] ?: 0) + 1 }
+        val free = slots.indices.filter { it !in favorites }
+        val left = targets.mapValues { (eq, n) -> n - (actual[eq] ?: 0) }
+        val seen = favorites.values.groupingBy { it.equipment to it.zone }.eachCount()
+        val capacity = Capacity.of(exercises, s.selected).apply { favorites.values.forEach { take(it.equipment, it.exercise) } }
+        val assigned = free.zip(assignEquipment(free.map { slots[it] }, left, seen, capacity)).toMap()
+
+        // Pas deux fois le même exercice, noms quasi identiques compris.
+        val used = favorites.values.map { it.exercise.key }.toMutableSet()
+        val planned = slots.mapIndexed { i, slot ->
+            favorites[i] ?: pick(exercises, s.selected, slot, assigned.getValue(i), targets, actual, used, rotation)
+                .also { p ->
+                    used += p.exercise.key
+                    actual[p.equipment] = (actual[p.equipment] ?: 0) + 1
+                }
+        }
+        val warm = if (s.warmup) warmup(exercises, rotation) else emptyList()
+        val main = planned.take(count)
+        val worked = force + main
+        return WorkoutPlan(
+            settings = s,
+            warmup = warm,
+            blocks = main.chunked(BLOCK_SIZE),
+            force = force,
+            forceSets = if (force.isEmpty()) 0 else format!!.sets,
+            forceSkipped = forceSkipped,
+            cooldown = if (cooldownSec > 0) cooldown(available, worked.map { it.exercise.zone }, cooldownSec, rotation) else emptyList(),
+        )
+    }
+
+    /**
+     * Format Movement Pattern : échauffement (s'il est coché), tours de 9 exercices (SQUAT, PULL_V, PUSH_H, HINGE,
+     * PULL_H, ROTATION, LUNGE, PUSH_V, CARRY), puis retour au calme. Pas de bloc force.
+     */
+    private fun generateMovementPattern(library: List<Exercise>, s: SessionSettings, rotation: Rotation): WorkoutPlan {
+        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allowsLevel(it) }
+        val cooldownSec = if (available.any { it.category == Category.COOLDOWN }) cooldownSeconds(s) else 0
+        val rounds = MovementPatternGenerator(random).rounds(available, s, rotation, cooldownSec)
+        val worked = rounds.flatten().map { it.exercise.zone }
+        return WorkoutPlan(
+            settings = s,
+            warmup = if (s.warmup) warmup(available, rotation) else emptyList(),
+            blocks = rounds,
+            cooldown = if (cooldownSec > 0) cooldown(available, worked, cooldownSec, rotation) else emptyList(),
+        )
+    }
+
+    /**
+     * Exercices distincts de chaque matériel, par zone et par niveau : une place se remplit avec un exercice
+     * de son niveau ou, à défaut, d'un niveau voisin (± 1) du même matériel.
+     */
+    internal class Capacity(private val counts: MutableMap<Pair<Equipment, Zone>, IntArray>) {
+        fun canServe(eq: Equipment, slot: Slot): Boolean {
+            val c = counts[eq to slot.zone] ?: return false
+            return slot.accepted.any { c[it] > 0 }
+        }
+
+        fun take(eq: Equipment, slot: Slot) {
+            val c = counts[eq to slot.zone] ?: return
+            (slot.accepted + levelOrder(slot.level)).firstOrNull { c[it] > 0 }?.let { c[it]-- }
+        }
+
+        fun total(eq: Equipment): Int = counts.filterKeys { it.first == eq }.values.sumOf { it.sum() }
+
+        fun take(eq: Equipment, e: Exercise) {
+            val c = counts[eq to e.zone] ?: return
+            val l = e.level.coerceIn(1, 4)
+            if (c[l] > 0) c[l]--
+        }
+
+        companion object {
+            /** Sans base (tests), toute place peut être tenue par tout matériel. */
+            val UNLIMITED: Capacity? = null
+
+            fun of(exercises: List<Exercise>, selected: List<Equipment>): Capacity {
+                val counts = mutableMapOf<Pair<Equipment, Zone>, IntArray>()
+                for (eq in selected) {
+                    exercises.filter { eq.accepts(it) }.distinctBy { it.key }.forEach { e ->
+                        counts.getOrPut(eq to e.zone) { IntArray(5) }[e.level.coerceIn(1, 4)]++
+                    }
+                }
+                return Capacity(counts)
+            }
+        }
+    }
+
+    /**
+     * Distribue les matériels sur les emplacements, en veillant à ce que chacun passe par toutes les zones
+     * et ne reçoive que des places qu'il peut tenir ([capacity]). Les matériels les plus contraints
+     * (peu d'exercices pour leur part, comme la barre) choisissent leurs places en premier ; chacun prend
+     * la place de la zone, puis de la difficulté, où il est le moins passé, le hasard départageant le reste.
+     * Les places qu'aucun matériel restant ne peut tenir vont au matériel qui a encore le plus de places.
+     */
+    internal fun assignEquipment(
+        slots: List<Slot>,
+        targets: Map<Equipment, Int>,
+        alreadySeen: Map<Pair<Equipment, Zone>, Int> = emptyMap(),
+        capacity: Capacity? = Capacity.UNLIMITED,
+    ): List<Equipment> {
+        val result = arrayOfNulls<Equipment>(slots.size)
+        val remaining = targets.filterValues { it > 0 }.toMutableMap()
+        val seenZone = alreadySeen.toMutableMap()
+        val seenLevel = mutableMapOf<Pair<Equipment, Int>, Int>()
+        fun canServe(eq: Equipment, slot: Slot) = capacity?.canServe(eq, slot) ?: true
+        fun give(i: Int, eq: Equipment) {
+            val slot = slots[i]
+            result[i] = eq
+            capacity?.take(eq, slot)
+            remaining[eq] = remaining.getValue(eq) - 1
+            if (remaining.getValue(eq) == 0) remaining.remove(eq)
+            seenZone[eq to slot.zone] = (seenZone[eq to slot.zone] ?: 0) + 1
+            seenLevel[eq to slot.levelKey] = (seenLevel[eq to slot.levelKey] ?: 0) + 1
+        }
+
+        // À chaque place, le matériel le plus à l'étroit passe d'abord : places libres qu'il peut tenir
+        // (bornées par ses exercices distincts restants) rapportées aux places qu'il lui reste à prendre.
+        // Recalculé à chaque tour, pour qu'un matériel limité à quelques zones (la barre) ne se fasse
+        // pas prendre ses places par les autres.
+        val tieBreak = remaining.keys.shuffled(random).withIndex().associate { it.value to it.index }
+        while (true) {
+            val free = slots.indices.filter { result[it] == null }
+            val margins = remaining.keys.associateWith { eq ->
+                val servable = free.count { canServe(eq, slots[it]) }
+                minOf(servable, capacity?.total(eq) ?: servable).toDouble() / remaining.getValue(eq)
+            }.filterValues { it > 0.0 }
+            val eq = margins.keys.minWithOrNull(compareBy<Equipment> { margins.getValue(it) }.thenBy { tieBreak.getValue(it) }) ?: break
+            val i = free
+                .filter { canServe(eq, slots[it]) }
+                .shuffled(random)
+                .minWith(
+                    compareBy<Int> { seenZone[eq to slots[it].zone] ?: 0 }
+                        .thenBy { seenLevel[eq to slots[it].levelKey] ?: 0 }
+                )
+            give(i, eq)
+        }
+        // Reste : places qu'aucun matériel n'a pu prendre (le choix de l'exercice se repliera ensuite).
+        for (i in slots.indices) {
+            if (result[i] != null) continue
+            val eq = remaining.keys.shuffled(random).maxByOrNull { remaining.getValue(it) }
+                ?: targets.keys.first()
+            if (eq in remaining) give(i, eq) else result[i] = eq
+        }
+        return result.map { it!! }
+    }
+
+    /**
+     * Place les favoris dont le matériel est coché, chacun sur une place de sa zone et de sa difficulté,
+     * dans la limite de la part de son matériel. Ils échappent à la rotation ; s'ils sont trop nombreux,
+     * les moins récents passent d'abord. Renvoie les places occupées (index de place → exercice).
+     */
+    internal fun placeFavorites(
+        exercises: List<Exercise>,
+        selected: List<Equipment>,
+        slots: List<Slot>,
+        targets: Map<Equipment, Int>,
+        rotation: Rotation,
+    ): Map<Int, PlannedExercise> {
+        val left = targets.toMutableMap()
+        val placed = mutableMapOf<Int, PlannedExercise>()
+        val keys = mutableSetOf<String>()
+        val favorites = exercises
+            .filter { it.favorite && !it.category.isRoutine }
+            .mapNotNull { e -> selected.firstOrNull { it.accepts(e) }?.let { e to it } }
+            .shuffled(random)
+            .sortedBy { rotation.lastDone[it.first.id] ?: Long.MIN_VALUE }
+        for ((e, eq) in favorites) {
+            if ((left[eq] ?: 0) <= 0 || e.key in keys) continue
+            val free = slots.indices.filter { it !in placed && slots[it].fits(e) }
+            if (free.isEmpty()) continue
+            val i = free.random(random)
+            placed[i] = PlannedExercise(e, eq, e.zone, slots[i].hard, level = slots[i].planLevel)
+            left[eq] = left.getValue(eq) - 1
+            keys += e.key
+        }
+        return placed
+    }
+
+    private fun pick(
+        exercises: List<Exercise>,
+        selected: List<Equipment>,
+        slot: Slot,
+        own: Equipment,
+        targets: Map<Equipment, Int>,
+        actual: Map<Equipment, Int>,
+        used: Set<String>,
+        rotation: Rotation,
+    ): PlannedExercise {
+        val zone = slot.zone
+        val level = slot.level
+        val hard = slot.hard
+        // Le matériel prévu, puis les autres matériels cochés du plus en retard au plus en avance sur leur part.
+        val order = listOf(own) + selected.filter { it != own }
+            .sortedByDescending { (targets[it] ?: 0) - (actual[it] ?: 0) }
+        val near = levelOrder(level).filter { abs(it - level) <= 1 }
+        val all = levelOrder(level)
+
+        fun candidates(eq: Equipment, wantLevel: Int?, allowRecent: Boolean) = exercises.filter {
+            eq.accepts(it) && it.zone == zone && it.key !in used &&
+                (wantLevel == null || it.level == wantLevel) &&
+                (allowRecent || it.id !in rotation.recentIds)
+        }
+        fun planned(e: Exercise, eq: Equipment, complement: Boolean = false) =
+            PlannedExercise(e, eq, zone, hard, complement, level = slot.planLevel)
+
+        if (slot.alternate) {
+            // Alternance : la difficulté passe avant la rotation ; une place difficile prend un facile du même
+            // matériel avant de passer à un autre matériel ; une place facile ne prend qu'un facile.
+            fun byHardness(eq: Equipment, wantHard: Boolean?, allowRecent: Boolean) = exercises.filter {
+                eq.accepts(it) && it.zone == zone && it.key !in used &&
+                    (wantHard == null || it.isHard == wantHard) &&
+                    (allowRecent || it.id !in rotation.recentIds)
+            }
+            val wanted = if (hard) listOf(true, false) else listOf(false)
+            for (eq in order) {
+                for (h in wanted) {
+                    for (allowRecent in listOf(false, true)) {
+                        val c = byHardness(eq, h, allowRecent)
+                        if (c.isNotEmpty()) return planned(choose(c, rotation), eq)
+                    }
+                }
+            }
+            val complement = Equipment.BODYWEIGHT !in selected
+            for (allowRecent in listOf(false, true)) {
+                // Light Training : jamais d'exercice difficile, même en complément.
+                for (h in if (slot.light) listOf(false) else listOf(hard, null)) {
+                    val c = byHardness(Equipment.BODYWEIGHT, h, allowRecent)
+                    if (c.isNotEmpty()) return planned(choose(c, rotation), Equipment.BODYWEIGHT, complement)
+                }
+            }
+            if (slot.light) {
+                // Plus aucun facile de la zone : un facile d'une autre zone, plutôt qu'un difficile.
+                val easy = exercises.filter { !it.category.isRoutine && !it.isHard && it.key !in used && it.zone in slot.zones }
+                if (easy.isNotEmpty()) {
+                    val e = choose(easy.filter { it.id !in rotation.recentIds }.ifEmpty { easy }, rotation)
+                    val eq = (selected + Equipment.BODYWEIGHT).firstOrNull { it.accepts(e) }
+                        ?: Equipment.entries.first { it.accepts(e) }
+                    return planned(e, eq, complement = eq !in selected)
+                }
+            }
+        }
+
+        // Le matériel prévu garde sa place : ses exercices récents reviennent avant de passer à un autre
+        // matériel, pour que la répartition suive les pourcentages. Le niveau du bloc passe avant la rotation :
+        // un exercice récent du bon niveau revient avant un niveau voisin (± 1, en dessous d'abord) ; un niveau
+        // plus éloigné ne vient qu'après tous les matériels cochés.
+        for (levels in listOf(near, all)) {
+            for (eq in order) {
+                for (l in levels) {
+                    for (allowRecent in listOf(false, true)) {
+                        val c = candidates(eq, l, allowRecent)
+                        if (c.isNotEmpty()) return planned(choose(c, rotation), eq)
+                    }
+                }
+            }
+        }
+        // Complément Poids du corps : même zone, niveau le plus proche, même si Poids du corps n'est pas coché.
+        val complement = Equipment.BODYWEIGHT !in selected
+        for (allowRecent in listOf(false, true)) {
+            for (l in all) {
+                val c = candidates(Equipment.BODYWEIGHT, l, allowRecent)
+                if (c.isNotEmpty()) return planned(choose(c, rotation), Equipment.BODYWEIGHT, complement)
+            }
+        }
+        // Base vide ou presque : on prend n'importe quel exercice hors échauffement.
+        val any = exercises.filter { !it.category.isRoutine && it.key !in used && it.zone in slot.zones }
+            .ifEmpty { exercises.filter { !it.category.isRoutine && it.key !in used } }
+            .ifEmpty { exercises.filter { !it.category.isRoutine } }
+        require(any.isNotEmpty()) { "Aucun exercice disponible" }
+        val e = choose(any, rotation)
+        val eq = Equipment.entries.first { it.accepts(e) }
+        return planned(e, eq, complement = eq !in selected)
+    }
+
+    /**
+     * Favorise les exercices faits il y a le plus longtemps (jamais faits en premier), le hasard départageant.
+     * Un exercice marqué « Trop dur » (premier appui) n'est gardé qu'une fois sur 4 quand il y a d'autres choix.
+     */
+    private fun choose(candidates: List<Exercise>, rotation: Rotation): Exercise {
+        val pool = candidates.filter { it.tooHard < Exercise.TOO_HARD_LESS || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
+        val oldest = pool.minOf { rotation.lastDone[it.id] ?: Long.MIN_VALUE }
+        return pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }.random(random)
+    }
+
+    /**
+     * Retour au calme : 4 à 6 étirements (30 s, ou 30 s par côté s'ils sont unilatéraux) tenant dans [budgetSec],
+     * transition comprise, répartis selon les zones travaillées ([worked]), les moins récents d'abord.
+     * Ordre : full body, haut, bas, puis core (au sol, pour finir).
+     */
+    fun cooldown(library: List<Exercise>, worked: List<Zone>, budgetSec: Int, rotation: Rotation = Rotation.NONE): List<Exercise> {
+        val stretches = library.filter { it.category == Category.COOLDOWN && !it.excluded }
+            .shuffled(random)
+            .sortedWith(compareBy({ it.id in rotation.recentIds }, { rotation.lastDone[it.id] ?: Long.MIN_VALUE }))
+        if (stretches.isEmpty()) return emptyList()
+        val budget = budgetSec - Timeline.GET_READY_SEC
+        // Parts par zone : proportionnelles aux exercices de chaque zone, full body réparti sur toutes les zones.
+        val weight = Zone.entries.associateWith { z -> worked.count { it == z } * 2.0 + worked.count { it == Zone.FULL } * 0.5 + 0.1 }
+        val picked = mutableListOf<Exercise>()
+        var used = 0
+        val taken = mutableMapOf<Zone, Int>()
+        while (picked.size < COOLDOWN_MAX) {
+            val fits = stretches.filter { it !in picked && used + Timeline.cooldownSeconds(it) <= budget }
+            if (fits.isEmpty()) break
+            // La zone la plus en retard sur sa part, parmi celles qui ont encore un étirement qui tient.
+            val zones = fits.map { it.zone }.toSet()
+            val zone = zones.maxBy { z -> weight.getValue(z) / (1 + (taken[z] ?: 0)) }
+            // Assez de place pour atteindre le minimum : un étirement de 30 s plutôt qu'un unilatéral si besoin.
+            val needShort = picked.size < COOLDOWN_MIN &&
+                budget - used - Timeline.cooldownSeconds(fits.first { it.zone == zone }) < (COOLDOWN_MIN - picked.size - 1) * COOLDOWN_SEC
+            val e = fits.firstOrNull { it.zone == zone && (!needShort || !it.unilateral) }
+                ?: fits.firstOrNull { !it.unilateral } ?: fits.first { it.zone == zone }
+            picked += e
+            used += Timeline.cooldownSeconds(e)
+            taken[e.zone] = (taken[e.zone] ?: 0) + 1
+        }
+        val order = listOf(Zone.FULL, Zone.UPPER, Zone.LOWER, Zone.CORE)
+        return picked.sortedBy { order.indexOf(it.zone) }
+    }
+
+    /**
+     * Échauffement : 10 exercices de la catégorie Échauffement couvrant les 4 zones,
+     * les mobilisations douces (niveau 1) d'abord, les plus dynamiques ensuite.
+     */
+    fun warmup(exercises: List<Exercise>, rotation: Rotation = Rotation.NONE): List<Exercise> {
+        val ordered = exercises.filter { it.category == Category.WARMUP && !it.excluded }
+            .shuffled(random)
+            .sortedWith(compareBy({ it.id in rotation.recentIds }, { rotation.lastDone[it.id] ?: Long.MIN_VALUE }))
+        val picked = mutableListOf<Exercise>()
+        for (z in Zone.entries) ordered.firstOrNull { it.zone == z }?.let(picked::add)
+        picked += ordered.filter { it !in picked }.take(WARMUP_COUNT - picked.size)
+        return picked.shuffled(random).sortedBy { it.level }
+    }
+
+    /**
+     * Bouton « Changer » du bloc force : un autre exercice Force du même mouvement (tirage, poussée, jambes)
+     * si possible, du matériel coché, absent de la séance, sans second exercice unilatéral dans le tri-set.
+     * Null s'il n'y en a pas d'autre.
+     */
+    fun swapForce(plan: WorkoutPlan, index: Int, library: List<Exercise>, rotation: Rotation = Rotation.NONE): WorkoutPlan? {
+        val current = plan.force.getOrNull(index) ?: return null
+        val selected = plan.settings.selected
+        val used = (plan.force + plan.blockExercises).map { it.exercise.key }.toSet()
+        val eqs = if (current.complement) listOf(Equipment.BODYWEIGHT) else selected
+        val zones = plan.settings.activeZones
+        val pool = library.filter { e -> e.forForceBlock && e.zone in zones && e.availableWith(selected) && !e.excluded && plan.settings.allowsLevel(e) && e.key !in used && eqs.any { it.accepts(e) } }
+            .filter { !(it.unilateral && ForceBlock.unilateralTakenAround(plan.force, index)) }
+        val movement = Movement.of(current.exercise)
+        val candidates = pool.filter { Movement.of(it) == movement }.ifEmpty { pool }
+        if (candidates.isEmpty()) return null
+        val e = candidates.filter { it.id !in rotation.recentIds }.ifEmpty { candidates }.random(random)
+        val eq = eqs.first { it.accepts(e) }
+        val replaced = current.copy(exercise = e, equipment = eq, zone = e.zone, hardSlot = e.isHard)
+        return plan.copy(force = plan.force.mapIndexed { i, x -> if (i == index) replaced else x })
+    }
+
+    /**
+     * Bouton « Changer » : remplace un exercice par un autre de la même zone et du même niveau (pyramide)
+     * ou de la même difficulté (alternance), pris dans le matériel coché et absent de la séance.
+     * Renvoie null s'il n'existe aucune autre possibilité.
+     */
+    fun swap(plan: WorkoutPlan, block: Int, position: Int, library: List<Exercise>, rotation: Rotation = Rotation.NONE): WorkoutPlan? {
+        if (plan.movementPattern) return MovementPatternGenerator(random).swap(plan, block, position, library, rotation)
+        val current = plan.blocks[block][position]
+        val used = (plan.force + plan.blockExercises).map { it.exercise.key }.toSet()
+        val selected = plan.settings.selected
+        val exercises = library.filter { it.availableWith(selected) && !it.excluded && plan.settings.allowsLevel(it) }
+        // Pyramide : même zone et niveau du bloc ; à défaut, niveau voisin (en dessous d'abord).
+        // Alternance (ou séance d'avant la pyramide) : même zone et même difficulté.
+        val level = current.targetLevel
+        fun pool(eqs: List<Equipment>): List<Exercise> {
+            val c = exercises.filter { e -> e.key !in used && e.zone == current.zone && eqs.any { it.accepts(e) } }
+            if (plan.settings.circuitMode == CircuitMode.LIGHT) return c.filter { !it.isHard }
+            if (current.level == 0) return c.filter { it.isHard == current.exercise.isHard }
+            for (l in levelOrder(level).filter { abs(it - level) <= 1 }) {
+                c.filter { it.level == l }.takeIf { it.isNotEmpty() }?.let { return it }
+            }
+            return emptyList()
+        }
+        var candidates = pool(selected)
+        var complement = false
+        if (candidates.isEmpty() && current.complement) {
+            candidates = pool(listOf(Equipment.BODYWEIGHT))
+            complement = true
+        }
+        if (candidates.isEmpty()) return null
+        val fresh = candidates.filter { it.id !in rotation.recentIds }.ifEmpty { candidates }
+        val e = fresh.random(random)
+        val eq = (if (complement) listOf(Equipment.BODYWEIGHT) else selected).first { it.accepts(e) }
+        val replaced = current.copy(exercise = e, equipment = eq, complement = complement)
+        val blocks = plan.blocks.mapIndexed { b, list ->
+            if (b != block) list else list.mapIndexed { p, x -> if (p == position) replaced else x }
+        }
+        return plan.copy(blocks = blocks)
+    }
+}

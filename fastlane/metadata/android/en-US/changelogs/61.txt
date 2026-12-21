@@ -1,0 +1,1 @@
+Movement patterns on every exercise (filter and badge in the Library) and a new "Movement Pattern" format option: rounds of 9 exercises, squat, vertical pull, horizontal push, hinge, horizontal pull, rotation, lunge, vertical push, carry.

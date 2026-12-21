@@ -1,0 +1,368 @@
+package com.jpnlnx.ct.data
+
+import android.content.ContentValues
+import android.content.Context
+import android.net.Uri
+import android.os.Environment
+import android.provider.MediaStore
+import android.util.Log
+import androidx.room.Room
+import com.jpnlnx.ct.R
+import androidx.room.withTransaction
+import com.jpnlnx.ct.core.Block
+import com.jpnlnx.ct.core.Category
+import com.jpnlnx.ct.core.DoneExercise
+import com.jpnlnx.ct.core.Exercise
+import com.jpnlnx.ct.core.ExerciseImporter
+import com.jpnlnx.ct.core.LibraryCleanup
+import com.jpnlnx.ct.core.Pattern
+import com.jpnlnx.ct.core.PatternRules
+import com.jpnlnx.ct.core.Rotation
+import com.jpnlnx.ct.core.SessionJson
+import com.jpnlnx.ct.core.SessionRecord
+import com.jpnlnx.ct.core.SessionSettings
+import com.jpnlnx.ct.core.SessionSummary
+import com.jpnlnx.ct.core.WorkoutPlan
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+val CtJson = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+/** Plan en JSON : chaque exercice porte son « block » et sa « section » (warmup, force, circuit). */
+fun WorkoutPlan.toJson(): String = SessionJson.encodePlan(this)
+fun planFromJson(text: String): WorkoutPlan = SessionJson.decodePlan(text)
+fun SessionEntity.plan(): WorkoutPlan = planFromJson(planJson)
+fun SessionEntity.done(): List<Exercise> = SessionJson.decodeDone(doneJson)
+
+/** 5 : schémas de mouvement « pattern » et « pattern2 » par exercice, option Movement Pattern dans les réglages. */
+const val BACKUP_VERSION = 5
+
+/** Range dans la catégorie Bar les exercices « Bar … » d'une base ou d'une sauvegarde antérieure. */
+fun ExerciseEntity.withBarCategory(): ExerciseEntity {
+    val cat = Category.fromCode(category) ?: return this
+    val resolved = Category.resolve(cat, name)
+    return if (resolved == cat) this else copy(category = resolved.code)
+}
+
+/** Schémas d'une sauvegarde antérieure à la version 5 (champs absents) : attribués d'après le nom. */
+fun ExerciseEntity.withAutoPatterns(): ExerciseEntity {
+    val p = PatternRules.of(name, Category.fromCode(category) ?: Category.BODYWEIGHT)
+    return copy(pattern = p.pattern.code, pattern2 = p.pattern2.code)
+}
+
+/** Bloc lu dans une sauvegarde : « force » ou « circuit », circuit pour un échauffement ou une valeur inconnue. */
+fun ExerciseEntity.withValidBlock(): ExerciseEntity {
+    val b = if (Category.fromCode(category)?.isRoutine == true) Block.CIRCUIT else Block.fromCode(block)
+    return if (b.code == block) this else copy(block = b.code)
+}
+
+/**
+ * Exercices d'une sauvegarde tels qu'ils sont importés, tous repris (y compris ceux que le nettoyage de la
+ * bibliothèque a supprimés). Sauvegarde 2 : pas de « block », tous en circuit ; un échauffement reste en circuit.
+ */
+fun Backup.importedExercises(): List<ExerciseEntity> =
+    (if (version < 2) exercises.map { it.withBarCategory() } else exercises)
+        .map { it.withValidBlock() }
+        .map { if (version < 5) it.withAutoPatterns() else it }
+
+@Serializable
+data class Backup(
+    val app: String = "BlockT",
+    /**
+     * 5 : champs « pattern » et « pattern2 » (exercices, en minuscules), absents d'une sauvegarde 4 : attribués
+     * d'après le nom ; « movementPattern » dans les réglages.
+     * 4 : champs « tooHard » (exercices), « rpe » et « rounds » (séances), et « prefs » (paramètres de l'appli),
+     * absents d'une sauvegarde 3 : valeurs par défaut.
+     * 3 : champ « block » sur chaque exercice (absent d'une sauvegarde 2 : circuit).
+     * 2 : catégorie Bar. Une sauvegarde 1 range les exercices « Bar … » en Poids du corps ou en Élastique.
+     */
+    val version: Int = BACKUP_VERSION,
+    val exportedAt: Long,
+    val exercises: List<ExerciseEntity>,
+    val sessions: List<SessionEntity>,
+    val favorites: List<FavoriteEntity>,
+    val settings: SessionSettings? = null,
+    val prefs: AppPrefs? = null,
+)
+
+class Repository(private val context: Context) {
+    private companion object {
+        /** Identifiants des exercices venus de l'Exercise Board intégré à l'APK. */
+        const val KEY_SYNCED = "syncedBoardIds"
+        /** Clés de nom de ces exercices, pour reconnaître ceux que la bibliothèque retire. */
+        const val KEY_SYNCED_KEYS = "syncedBoardKeys"
+        /** Empreinte de la bibliothèque intégrée appliquée en dernier. */
+        const val KEY_BOARD_HASH = "boardHash"
+        /** Clés de nom des exercices marqués Force dans la bibliothèque appliquée en dernier. */
+        const val KEY_BOARD_FORCE = "boardForceKeys"
+        /** « clé=schéma,schéma2 » de chaque exercice de la bibliothèque appliquée en dernier. */
+        const val KEY_BOARD_PATTERNS = "boardPatterns"
+        /** Bilan de l'attribution automatique des schémas, à montrer une fois. */
+        const val KEY_PATTERN_REPORT = "patternReport"
+        /** Nettoyage de la bibliothèque du 20 décembre 2026 déjà appliqué (ou base créée après). */
+        const val KEY_CLEANUP_DONE = "libraryCleanup20261220"
+        /** Rapport de ce nettoyage, à montrer une fois. */
+        const val KEY_CLEANUP_REPORT = "libraryCleanupReport"
+    }
+
+    val db: AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, "ct.db")
+        .addMigrations(
+            AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
+            AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7,
+        )
+        .build()
+
+    private val boardPrefs = context.getSharedPreferences("ct-board", Context.MODE_PRIVATE)
+
+    private fun boardText(): String = context.assets.open("exercise_board.json").bufferedReader().use { it.readText() }
+
+    /**
+     * Au premier lancement, charge l'Exercise Board intégré à l'APK. Quand une nouvelle version de l'APK
+     * apporte une bibliothèque modifiée, l'applique : noms, catégories, zones, niveaux et consignes sont mis
+     * à jour, les nouveaux exercices ajoutés et ceux que la bibliothèque retire supprimés. La date de
+     * dernière réalisation (rotation), les favoris, l'historique et les exercices ajoutés à la main sont gardés.
+     */
+    suspend fun seedIfEmpty() = seedLock.withLock { seed() }
+
+    /** Un seul chargement de la bibliothèque à la fois (lancement de l'appli, accueil, génération). */
+    private val seedLock = Mutex()
+
+    private suspend fun seed() = withContext(Dispatchers.IO) {
+        val text = boardText()
+        val hash = text.hashCode().toString()
+        val board = ExerciseImporter.parseBoardJson(text)
+        val fresh = db.exercises().count() == 0
+        if (fresh) {
+            db.exercises().insertAll(board.map { ExerciseEntity.from(it) })
+            // Bibliothèque intégrée déjà nettoyée : rien à faire.
+            boardPrefs.edit().putBoolean(KEY_CLEANUP_DONE, true).apply()
+        } else if (!boardPrefs.getBoolean(KEY_CLEANUP_DONE, false) && !cleanLibrary()) {
+            // Sans sauvegarde, rien n'est modifié (ni nettoyage, ni mise à jour de la bibliothèque) : nouvel essai au prochain lancement.
+            return@withContext
+        }
+        if (!fresh && boardPrefs.getString(KEY_BOARD_HASH, null) != hash) {
+            val prevIds = boardPrefs.getStringSet(KEY_SYNCED, null).orEmpty()
+            val prevKeys = boardPrefs.getStringSet(KEY_SYNCED_KEYS, null)
+            // Bibliothèque d'avant le bloc force : aucun exercice n'y était marqué Force.
+            val prevForce = boardPrefs.getStringSet(KEY_BOARD_FORCE, null).orEmpty()
+            // Bibliothèque d'avant les schémas : ceux que la migration a attribués d'après le nom.
+            val prevPatterns = boardPrefs.getStringSet(KEY_BOARD_PATTERNS, null)?.associate { it.substringBefore('=') to it.substringAfter('=') }
+            db.withTransaction {
+                val rows = db.exercises().all()
+                val byId = rows.associateBy { it.id }
+                val matched = mutableSetOf<Long>()
+                val found = mutableMapOf<Long, ExerciseEntity>()
+                fun claim(b: Exercise, row: ExerciseEntity?) {
+                    if (row == null || row.id in matched || b.id in found) return
+                    matched += row.id
+                    found[b.id] = row
+                }
+                // 1. Même nom (même identifiant d'abord, puis même catégorie, puis n'importe lequel).
+                for (b in board) claim(b, byId[b.id]?.takeIf { Exercise.nameKey(it.name) == b.key })
+                for (b in board) claim(b, rows.firstOrNull { it.id !in matched && it.category == b.category.code && Exercise.nameKey(it.name) == b.key })
+                for (b in board) claim(b, rows.firstOrNull { it.id !in matched && Exercise.nameKey(it.name) == b.key })
+                // 2. Exercice renommé : même identifiant, venu de la bibliothèque.
+                for (b in board) claim(b, byId[b.id]?.takeIf { it.id.toString() in prevIds })
+                for (b in board) {
+                    val row = found[b.id]
+                    if (row != null) {
+                        // L'annonce de mi-exercice réglée à la main est gardée, sauf si la bibliothèque change le drapeau unilatéral.
+                        val halfway = if (row.unilateral == b.unilateral) row.halfway else b.halfway
+                        // Le bloc réglé à la main est gardé, sauf si la bibliothèque change le bloc de cet exercice.
+                        val boardChanged = (b.block == Block.FORCE) != (b.key in prevForce)
+                        val block = if (boardChanged) b.block else Block.fromCode(row.block)
+                        // Les schémas réglés à la main sont gardés, sauf si la bibliothèque change ceux de cet exercice.
+                        val prevBoard = prevPatterns?.get(b.key) ?: PatternRules.of(b.name, b.category).let { "${it.pattern.code},${it.pattern2.code}" }
+                        val patternChanged = prevBoard != patternCodes(b)
+                        val pattern = if (patternChanged) b.pattern else Pattern.fromCode(row.pattern) ?: b.pattern
+                        val pattern2 = if (patternChanged) b.pattern2 else Pattern.fromCode(row.pattern2) ?: b.pattern2
+                        db.exercises().upsert(
+                            ExerciseEntity.from(b.copy(id = row.id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2), row.lastDone)
+                                .copy(favorite = row.favorite, tooHard = row.tooHard)
+                        )
+                    } else if (b.id.toString() !in prevIds || b.id in byId) {
+                        // Nouveau (un exercice de la bibliothèque que tu as supprimé n'est pas ramené).
+                        // Identifiant déjà pris par un exercice ajouté à la main : Room en attribue un libre.
+                        val id = if (b.id in byId) 0L else b.id
+                        matched += db.exercises().insert(ExerciseEntity.from(b.copy(id = id)))
+                    }
+                }
+                // Retirés de la bibliothèque : venus d'elle (identifiant et nom connus), et non retrouvés.
+                rows.filter { it.id !in matched && it.id.toString() in prevIds }
+                    .filter { prevKeys == null || Exercise.nameKey(it.name) in prevKeys }
+                    .forEach { db.exercises().delete(it) }
+            }
+        }
+        val synced = db.exercises().all().filter { e -> board.any { it.key == Exercise.nameKey(e.name) } }
+        boardPrefs.edit()
+            .putStringSet(KEY_SYNCED, synced.map { it.id.toString() }.toSet())
+            .putStringSet(KEY_SYNCED_KEYS, board.map { it.key }.toSet())
+            .putString(KEY_BOARD_HASH, hash)
+            .putStringSet(KEY_BOARD_FORCE, board.filter { it.block == Block.FORCE }.map { it.key }.toSet())
+            .putStringSet(KEY_BOARD_PATTERNS, board.map { "${it.key}=${patternCodes(it)}" }.toSet())
+            .apply()
+        AppDatabase.lastPatternReport?.let { report ->
+            boardPrefs.edit().putString(KEY_PATTERN_REPORT, report).apply()
+            AppDatabase.lastPatternReport = null
+        }
+    }
+
+    private fun patternCodes(e: Exercise) = "${e.pattern.code},${e.pattern2.code}"
+
+    /**
+     * Nettoyage de la bibliothèque du 20 décembre 2026 ([LibraryCleanup]), appliqué une fois : sauvegarde complète
+     * horodatée d'abord (dossier Téléchargements/BlockT), puis schémas remis à « none » et exercices supprimés
+     * (leur étoile de favori disparaît avec eux ; les préférences par jour et le programme ne citent aucun exercice).
+     * Séances (planJson, doneJson) et dates lastDone gardées. Renvoie false si la sauvegarde a échoué : rien n'est modifié.
+     */
+    private suspend fun cleanLibrary(): Boolean {
+        val backup = runCatching { autoBackup("avant-nettoyage") }
+            .onFailure { Log.e("BlockT", "Sauvegarde automatique impossible, nettoyage reporté", it) }
+            .getOrNull() ?: return false
+        val rows = db.exercises().all().map { LibraryCleanup.Row(it.id, it.name, it.pattern, it.pattern2) }
+        val result = LibraryCleanup.plan(rows)
+        db.withTransaction {
+            val sql = db.openHelper.writableDatabase
+            result.statements.forEach { (query, args) -> sql.execSQL(query, args) }
+        }
+        val report = LibraryCleanup.report(result, backup)
+        Log.i("BlockT", report)
+        boardPrefs.edit().putBoolean(KEY_CLEANUP_DONE, true).putString(KEY_CLEANUP_REPORT, report).apply()
+        return true
+    }
+
+    /**
+     * Sauvegarde complète automatique (même contenu qu'un export) dans Téléchargements/BlockT, ou à défaut dans
+     * le dossier privé de l'appli. Renvoie l'emplacement du fichier.
+     */
+    private suspend fun autoBackup(tag: String): String {
+        val prefs = Prefs(context)
+        val json = CtJson.encodeToString(backupOf(prefs.settings, prefs.snapshot()))
+        val name = "BlockT-auto-$tag-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
+        val downloads = runCatching {
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+                put(MediaStore.MediaColumns.MIME_TYPE, "application/json")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/BlockT")
+            }
+            val resolver = context.contentResolver
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("MediaStore")
+            (resolver.openOutputStream(uri, "wt") ?: error("MediaStore")).use { it.write(json.toByteArray()) }
+            "${Environment.DIRECTORY_DOWNLOADS}/BlockT/$name"
+        }.onFailure { Log.w("BlockT", "Sauvegarde dans Téléchargements impossible", it) }.getOrNull()
+        if (downloads != null) return downloads
+        val file = java.io.File(context.getExternalFilesDir(null) ?: context.filesDir, name)
+        file.writeText(json)
+        return file.absolutePath
+    }
+
+    /** Rapport du nettoyage de la bibliothèque, s'il n'a pas encore été montré. */
+    fun pendingCleanupReport(): String? = boardPrefs.getString(KEY_CLEANUP_REPORT, null)
+
+    fun clearCleanupReport() = boardPrefs.edit().remove(KEY_CLEANUP_REPORT).apply()
+
+    /** Bilan de l'attribution automatique des schémas, s'il n'a pas encore été montré. */
+    fun pendingPatternReport(): String? = boardPrefs.getString(KEY_PATTERN_REPORT, null)
+
+    fun clearPatternReport() = boardPrefs.edit().remove(KEY_PATTERN_REPORT).apply()
+
+    suspend fun allExercises(): List<Exercise> = db.exercises().all().map { it.toModel() }
+
+    suspend fun rotation(): Rotation {
+        val last = db.sessions().latest(2).map { s -> s.done().map { it.id } }
+        val lastDone = db.exercises().all().mapNotNull { e -> e.lastDone?.let { e.id to it } }.toMap()
+        return Rotation.from(last, lastDone)
+    }
+
+    suspend fun saveSession(
+        plan: WorkoutPlan, startedAt: Long, endedAt: Long, activeSec: Int, completed: Boolean, done: List<DoneExercise>,
+        rounds: List<Int> = emptyList(),
+    ) {
+        db.withTransaction {
+            db.sessions().insert(
+                SessionEntity(
+                    startedAt = startedAt,
+                    endedAt = endedAt,
+                    activeSec = activeSec,
+                    completed = completed,
+                    planJson = plan.toJson(),
+                    doneJson = SessionJson.encodeDone(done),
+                    rounds = rounds.takeIf { it.isNotEmpty() }?.joinToString(","),
+                )
+            )
+            if (done.isNotEmpty()) db.exercises().markDone(done.map { it.exercise.id }.distinct(), endedAt)
+        }
+    }
+
+    /** Effort ressenti de la séance commencée à [startedAt] ; attend l'enregistrement de la séance s'il est en cours. */
+    suspend fun setRpe(startedAt: Long, rpe: Int?) {
+        repeat(20) {
+            if (db.sessions().setRpe(startedAt, rpe) > 0) return
+            kotlinx.coroutines.delay(250)
+        }
+    }
+
+    suspend fun setTooHard(id: Long, value: Int) = db.exercises().setTooHard(id, value.coerceIn(0, Exercise.TOO_HARD_EXCLUDED))
+
+    suspend fun addFavorite(name: String, plan: WorkoutPlan): Long =
+        db.favorites().insert(FavoriteEntity(name = name, createdAt = System.currentTimeMillis(), planJson = plan.toJson()))
+
+    fun summaries(sessions: List<SessionEntity>) = sessions.map { s ->
+        SessionSummary(s.startedAt, s.activeSec, s.done().filter { !it.category.isRoutine }.map { it.name })
+    }
+
+    fun records(sessions: List<SessionEntity>) = sessions.map { s -> SessionRecord(s.startedAt, s.activeSec, s.done(), s.rpe) }
+
+    /** Nom proposé pour le fichier de sauvegarde. */
+    fun backupFileName(): String = "BlockT-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".json"
+
+    /** Écrit la sauvegarde (exercices, historique, favoris, réglages et paramètres) dans le fichier choisi. */
+    suspend fun exportBackup(uri: Uri, settings: SessionSettings, prefs: AppPrefs): Backup = withContext(Dispatchers.IO) {
+        val backup = backupOf(settings, prefs)
+        val out = context.contentResolver.openOutputStream(uri, "wt") ?: error(context.getString(R.string.backup_write_failed))
+        out.use { it.write(CtJson.encodeToString(backup).toByteArray()) }
+        backup
+    }
+
+    private suspend fun backupOf(settings: SessionSettings, prefs: AppPrefs) = Backup(
+        version = BACKUP_VERSION,
+        exportedAt = System.currentTimeMillis(),
+        exercises = db.exercises().all(),
+        sessions = db.sessions().all(),
+        favorites = db.favorites().all(),
+        settings = settings,
+        prefs = prefs,
+    )
+
+    /**
+     * Remplace toutes les données par celles de la sauvegarde. Les exercices sont repris tels quels, y compris
+     * ceux que le nettoyage de la bibliothèque a supprimés (pas de liste noire : le nettoyage ne s'applique qu'une fois).
+     */
+    suspend fun importBackup(uri: Uri): Backup = withContext(Dispatchers.IO) {
+        val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
+        val backup = runCatching { CtJson.decodeFromString<Backup>(text) }
+            .getOrElse { throw IllegalArgumentException(context.getString(R.string.backup_not_blockt)) }
+        require(backup.app == "BlockT" || backup.app == "CT") { context.getString(R.string.backup_not_blockt) }
+        db.withTransaction {
+            db.exercises().deleteAll()
+            db.sessions().deleteAll()
+            db.favorites().deleteAll()
+            db.exercises().insertAll(backup.importedExercises())
+            db.sessions().insertAll(backup.sessions)
+            db.favorites().insertAll(backup.favorites)
+        }
+        backup
+    }
+
+    suspend fun readText(uri: Uri): String = withContext(Dispatchers.IO) {
+        context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
+    }
+}
