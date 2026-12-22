@@ -170,6 +170,7 @@
     <string name="stat_sessions">Entrenamientos</string>
     <string name="stat_rpe">RPE medio</string>
     <string name="chart_time_week">Minutos por semana</string>
+    <string name="chart_sessions_week">Entrenamientos por semana</string>
     <string name="chart_sessions_month">Entrenamientos por mes</string>
     <string name="chart_zones">Ejercicios por zona</string>
     <string name="chart_equipment">Ejercicios por material</string>

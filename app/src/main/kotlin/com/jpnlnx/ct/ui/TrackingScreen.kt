@@ -1,6 +1,16 @@
 package com.jpnlnx.ct.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle as UiTextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import kotlin.math.roundToInt
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -256,12 +266,12 @@ private fun StatsPanel(st: Insights, period: StatsPeriod, onPeriod: (StatsPeriod
                 .forEach { (p, label) -> FilterChip(selected = period == p, onClick = { onPeriod(p) }, label = { Text(stringResource(label)) }) }
         }
         Spacer(Modifier.height(8.dp))
-        Row {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StatTile(stringResource(R.string.stat_total), formatDuration(st.totalSec), Modifier.weight(1f))
             StatTile(stringResource(R.string.stat_per_week), formatDuration(st.weeklyAverageSec), Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
-        Row {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StatTile(stringResource(R.string.stat_sessions), "${st.sessions}", Modifier.weight(1f))
             StatTile(stringResource(R.string.stat_rpe), st.averageRpe?.let { "%.1f / 10".format(locale, it) } ?: "–", Modifier.weight(1f))
         }
@@ -272,19 +282,31 @@ private fun StatsPanel(st: Insights, period: StatsPeriod, onPeriod: (StatsPeriod
             labels = st.weeks.map { it.monday.format(DateTimeFormatter.ofPattern("dd/MM")) },
             valueText = { if (it == 0) "" else "${(it + 30) / 60}" },
         )
-        ChartTitle(stringResource(R.string.chart_sessions_month))
-        BarChart(
-            values = st.months.map { it.sessions },
-            labels = st.months.map { it.month.format(DateTimeFormatter.ofPattern("LLL", locale)) },
-            valueText = { if (it == 0) "" else "$it" },
-        )
+        // Sur une période courte (2 mois ou moins), des barres par mois n'apprennent rien : séances par semaine.
+        if (st.months.size <= 2) {
+            ChartTitle(stringResource(R.string.chart_sessions_week))
+            BarChart(
+                values = st.weeks.map { it.sessions },
+                labels = st.weeks.map { it.monday.format(DateTimeFormatter.ofPattern("dd/MM")) },
+                valueText = { if (it == 0) "" else "$it" },
+            )
+        } else {
+            ChartTitle(stringResource(R.string.chart_sessions_month))
+            BarChart(
+                values = st.months.map { it.sessions },
+                labels = st.months.map { it.month.format(DateTimeFormatter.ofPattern("LLL", locale)) },
+                valueText = { if (it == 0) "" else "$it" },
+            )
+        }
         ChartTitle(stringResource(R.string.chart_zones))
         val zoneMax = (st.zones.values.maxOrNull() ?: 0).coerceAtLeast(1)
-        Zone.entries.forEach { z -> HBar(z.text(), st.zones[z] ?: 0, zoneMax) }
+        val zoneTotal = st.zones.values.sum()
+        Zone.entries.forEach { z -> HBar(z.text(), st.zones[z] ?: 0, zoneMax, zoneTotal) }
         if (st.equipment.isNotEmpty()) {
             ChartTitle(stringResource(R.string.chart_equipment))
             val eqMax = st.equipment.values.max().coerceAtLeast(1)
-            st.equipment.forEach { (c, n) -> HBar(c.text(), n, eqMax) }
+            val eqTotal = st.equipment.values.sum()
+            st.equipment.forEach { (c, n) -> HBar(c.text(), n, eqMax, eqTotal) }
         }
         if (st.most.isNotEmpty()) {
             ChartTitle(stringResource(R.string.most_drawn))
@@ -294,7 +316,7 @@ private fun StatsPanel(st: Insights, period: StatsPeriod, onPeriod: (StatsPeriod
         if (st.least.isNotEmpty()) {
             ChartTitle(stringResource(R.string.least_drawn))
             st.least.forEach { (name, count) ->
-                Row(Modifier.padding(top = 4.dp)) {
+                Row(Modifier.padding(top = 6.dp)) {
                     Text(name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
                     Text("$count", color = TextMuted, style = MaterialTheme.typography.bodyMedium)
                 }
@@ -305,68 +327,117 @@ private fun StatsPanel(st: Insights, period: StatsPeriod, onPeriod: (StatsPeriod
 
 @Composable
 private fun ChartTitle(text: String) {
-    Spacer(Modifier.height(16.dp))
-    Text(text, color = TextMuted, style = MaterialTheme.typography.bodyMedium)
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(20.dp))
+    Text(text, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
+    Spacer(Modifier.height(8.dp))
 }
 
-/** Barres verticales dessinées sans bibliothèque. */
+/**
+ * Barres verticales dessinées dans un seul Canvas : valeur au-dessus de chaque barre, date dessous,
+ * ligne de base commune. Rien n'est rogné, même avec une grande taille de police système.
+ */
 @Composable
 private fun BarChart(values: List<Int>, labels: List<String>, valueText: (Int) -> String) {
+    if (values.isEmpty()) return
     val max = (values.maxOrNull() ?: 0).coerceAtLeast(1)
-    Row(
+    val measurer = rememberTextMeasurer()
+    val accent = Accent
+    val baseline = MaterialTheme.colorScheme.outlineVariant
+    val valueStyle = UiTextStyle(fontSize = 11.sp, color = TextMuted, fontWeight = FontWeight.Medium)
+    val labelStyle = UiTextStyle(fontSize = 10.sp, color = TextMuted)
+    val density = LocalDensity.current
+    val valueH = with(density) { measurer.measure("0", valueStyle).size.height.toDp() }
+    val labelH = with(density) { measurer.measure("0", labelStyle).size.height.toDp() }
+    val showValues = values.size <= 14
+    val barsH = 96.dp
+    Canvas(
         Modifier
             .fillMaxWidth()
-            .height(120.dp),
-        horizontalArrangement = Arrangement.spacedBy(if (values.size > 14) 2.dp else 6.dp),
-        verticalAlignment = Alignment.Bottom,
+            .height((if (showValues) valueH + 4.dp else 0.dp) + barsH + 6.dp + labelH)
     ) {
+        val n = values.size
+        val gap = (if (n > 14) 3.dp else 8.dp).toPx()
+        val slot = (size.width - gap * (n - 1)) / n
+        val barW = minOf(slot, 40.dp.toPx())
+        val top = if (showValues) valueH.toPx() + 4.dp.toPx() else 0f
+        val bottom = top + barsH.toPx()
+        val radius = minOf(6.dp.toPx(), barW / 2)
+        // Étiquettes une sur deux (ou moins) quand il y a beaucoup de barres.
+        val step = when {
+            n > 14 -> 4
+            n > 7 -> 2
+            else -> 1
+        }
+        drawLine(baseline, Offset(0f, bottom), Offset(size.width, bottom), strokeWidth = 1.dp.toPx())
         values.forEachIndexed { i, v ->
-            Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
-                if (values.size <= 14) Text(valueText(v), fontSize = 10.sp, color = TextMuted, maxLines = 1)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height((80 * v / max).dp.coerceAtLeast(2.dp))
-                        .background(if (v > 0) Accent else SoftGrey, RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
-                )
-                // Étiquettes une sur deux (ou moins) quand il y a beaucoup de barres.
-                val step = when {
-                    values.size > 14 -> 4
-                    values.size > 8 -> 2
-                    else -> 1
+            val cx = i * (slot + gap) + slot / 2
+            if (v > 0) {
+                val h = maxOf(barsH.toPx() * v / max, 3.dp.toPx())
+                val path = Path().apply {
+                    addRoundRect(
+                        RoundRect(
+                            left = cx - barW / 2, top = bottom - h, right = cx + barW / 2, bottom = bottom,
+                            topLeftCornerRadius = CornerRadius(radius), topRightCornerRadius = CornerRadius(radius),
+                        )
+                    )
                 }
-                Text(if (i % step == 0 || i == values.lastIndex) labels[i] else "", fontSize = 9.sp, color = TextMuted, maxLines = 1, softWrap = false)
+                drawPath(path, accent)
+                if (showValues) {
+                    val t = measurer.measure(valueText(v), valueStyle)
+                    drawText(t, topLeft = Offset(cx - t.size.width / 2f, bottom - h - 4.dp.toPx() - t.size.height))
+                }
+            }
+            // Comptées depuis la fin : la semaine (ou le mois) en cours a toujours son étiquette.
+            if ((n - 1 - i) % step == 0) {
+                val t = measurer.measure(labels[i], labelStyle)
+                val x = (cx - t.size.width / 2f).coerceIn(0f, size.width - t.size.width)
+                drawText(t, topLeft = Offset(x, bottom + 6.dp.toPx()))
             }
         }
     }
 }
 
-/** Barre horizontale : libellé, valeur et longueur proportionnelle. */
+/** Barre horizontale : libellé, valeur (et part du total si [total] > 0), longueur proportionnelle. */
 @Composable
-private fun HBar(label: String, value: Int, max: Int) {
-    Column(Modifier.padding(top = 6.dp)) {
-        Row {
+private fun HBar(label: String, value: Int, max: Int, total: Int = 0) {
+    Column(Modifier.padding(top = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
-            Text("$value", color = TextMuted, style = MaterialTheme.typography.bodyMedium)
+            Text("$value", fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
+            if (total > 0) {
+                Text(
+                    "  ${(100.0 * value / total).roundToInt()} %",
+                    color = TextMuted,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
-        Box(Modifier.fillMaxWidth().height(6.dp).background(SoftGrey, RoundedCornerShape(3.dp))) {
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(SoftGrey)) {
             if (value > 0) {
                 Box(
                     Modifier
                         .fillMaxWidth(value.toFloat() / max)
-                        .height(6.dp)
-                        .background(Accent, RoundedCornerShape(3.dp))
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(Accent)
                 )
             }
         }
     }
 }
 
+/** Chiffre clé dans une tuile teintée. */
 @Composable
 private fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(value, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-        Text(label, color = TextMuted, fontSize = 12.sp)
+    Column(
+        modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(SoftGrey)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+    ) {
+        Text(value, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, color = Accent, maxLines = 1)
+        Spacer(Modifier.height(2.dp))
+        Text(label, color = TextMuted, fontSize = 12.sp, maxLines = 2)
     }
 }

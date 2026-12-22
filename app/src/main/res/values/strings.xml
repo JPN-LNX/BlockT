@@ -171,6 +171,7 @@
     <string name="stat_sessions">Workouts</string>
     <string name="stat_rpe">Average RPE</string>
     <string name="chart_time_week">Minutes per week</string>
+    <string name="chart_sessions_week">Workouts per week</string>
     <string name="chart_sessions_month">Workouts per month</string>
     <string name="chart_zones">Exercises by zone</string>
     <string name="chart_equipment">Exercises by equipment</string>

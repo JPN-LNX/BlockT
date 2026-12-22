@@ -170,6 +170,7 @@
     <string name="stat_sessions">Séances</string>
     <string name="stat_rpe">RPE moyen</string>
     <string name="chart_time_week">Minutes par semaine</string>
+    <string name="chart_sessions_week">Séances par semaine</string>
     <string name="chart_sessions_month">Séances par mois</string>
     <string name="chart_zones">Exercices par zone</string>
     <string name="chart_equipment">Exercices par matériel</string>
