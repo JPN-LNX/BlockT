@@ -78,6 +78,8 @@ object WorkoutEngine {
 
     var phrases: Phrases = Phrases.EN
     var speak: (Spoken) -> Unit = {}
+    /** Coupe la voix en cours et vide sa file (changement de phase demandé par l'utilisateur). */
+    var silence: () -> Unit = {}
     var signal: (Signal) -> Unit = {}
     var onEnd: (State) -> Unit = {}
 
@@ -175,7 +177,10 @@ object WorkoutEngine {
 
     fun skip() {
         val s = _state.value
-        if (s.running) goTo(s.index + 1)
+        if (!s.running) return
+        // Passage rapide : les annonces des phases quittées ne s'empilent pas, seule la nouvelle est dite.
+        silence()
+        goTo(s.index + 1)
     }
 
     /** Revient au début de la phase, ou à la précédente si elle vient de commencer. */
@@ -184,6 +189,7 @@ object WorkoutEngine {
         if (!s.running) return
         val phase = s.phase ?: return
         val elapsedMs = phase.durationSec * 1000L - s.remainingMs
+        silence()
         goTo(if (elapsedMs > 2000 || s.index == 0) s.index else s.index - 1)
     }
 
@@ -199,7 +205,10 @@ object WorkoutEngine {
     /** Retour au calme proposé : « Passer » termine la séance, comptée comme complète. */
     fun skipCooldown() {
         val s = _state.value
-        if (s.running && s.phase?.section == Section.COOLDOWN) finish(s, completed = true)
+        if (s.running && s.phase?.section == Section.COOLDOWN) {
+            silence()
+            finish(s, completed = true)
+        }
     }
 
     /**
@@ -215,12 +224,14 @@ object WorkoutEngine {
         _state.value = s.copy(plan = plan, phases = phases)
         val p = phases[s.index]
         val text = if (p.type == PhaseType.EFFORT) phrases.go(replaced.name) else phrases.next(replaced.name)
+        silence()
         speak(Spoken(text))
     }
 
     fun stop() {
         val s = _state.value
         if (s.running) {
+            silence()
             // Un effort arrêté après sa moitié compte comme réalisé.
             val p = s.phase
             val half = p != null && p.exercise != null && s.remainingMs <= p.durationSec * 500L

@@ -74,6 +74,8 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
     private var ttsReady = false
     private val pending = mutableListOf<Spoken>()
     private var utterance = 0
+    /** Les phrases numérotées en dessous ont été coupées par [silence] : leurs fins tardives sont ignorées. */
+    private var silencedBefore = 0
     private val prefs by lazy { (application as CtApp).prefs }
 
     /** Langue de la voix ; l'anglais si la voix de la langue de l'appli n'est pas installée. */
@@ -125,12 +127,12 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {}
             override fun onDone(utteranceId: String?) {
-                handler.post { utteranceEnded() }
+                handler.post { if (!isSilenced(utteranceId)) utteranceEnded() }
             }
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
-                handler.post { utteranceEnded() }
+                handler.post { if (!isSilenced(utteranceId)) utteranceEnded() }
             }
         })
         val language = prefs.language
@@ -169,6 +171,20 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         val params = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, prefs.voiceVolume) }
         if (t.speak(line.text, TextToSpeech.QUEUE_ADD, params, "ct-${utterance++}") != TextToSpeech.SUCCESS) utteranceEnded()
     }
+
+    /** Coupe la phrase en cours et oublie celles en attente ; la musique remonte si rien ne suit. */
+    private fun silence() {
+        pending.clear()
+        if (speaking == 0) return
+        tts?.stop()
+        silencedBefore = utterance
+        speaking = 0
+        handler.removeCallbacks(releaseFocus)
+        handler.postDelayed(releaseFocus, 400)
+    }
+
+    private fun isSilenced(id: String?): Boolean =
+        (id?.removePrefix("ct-")?.toIntOrNull() ?: Int.MAX_VALUE) < silencedBefore
 
     // ── Musique baissée (ou en pause) pendant la voix ──────────────────────
 
@@ -235,6 +251,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
                 WorkoutEngine.pendingPlan = null
                 acquireWakeLock()
                 WorkoutEngine.speak = ::speak
+                WorkoutEngine.silence = ::silence
                 WorkoutEngine.signal = ::signal
                 WorkoutEngine.onEnd = ::onEnd
                 WorkoutEngine.start(plan, scope)
