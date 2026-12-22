@@ -1,5 +1,19 @@
 <p>BlockT builds a complete circuit training workout from the equipment you have, then coaches you through it by voice, from warm-up to the last exercise.</p>
 
+<p><b>Principles</b></p>
+<p>Movements, not muscles: BlockT does not train muscles in isolation. It favours compound, multi-joint exercises built around the fundamental movement patterns.</p>
+<ol>
+<li><b>Movements, not muscles</b>: squat, hip hinge, lunge, push, pull, carry and rotation come first. Isolation stays marginal (a few useful shoulder, forearm or hip exercises) and never enters the Movement Pattern format.</li>
+<li><b>Functional training</b>: build strength that is useful in daily life and sport; standing, single-leg and single-arm work, all three planes of motion, core stability and anti-rotation rather than looks.</li>
+<li><b>Whole body, balanced</b>: every workout covers upper body, lower body, core and full body, or the 9 movement patterns, with as much pulling as pushing.</li>
+<li><b>Variety without improvising</b>: exercises from your last 2 workouts are set aside, so each workout is new but always built by the same rules.</li>
+<li><b>Step-by-step progress</b>: levels 1 to 4 in a pyramid, an optional programme with a deload week, a "Too hard" button. Intensity rises and falls within the workout and the cycle, with no level to pick.</li>
+<li><b>Train for the long run</b>: built-in warm-up and cool-down, a Mobility format, back-unfriendly moves (sit-ups, crunches) removed. Consistency beats exhaustion.</li>
+<li><b>Time leads</b>: pick a duration and the app fills it; everything is timed (except For Time), guided by voice and beeps, no need to look at the screen.</li>
+<li><b>Little equipment, many combinations</b>: bodyweight, dumbbells and kettlebell, suspension straps, resistance band, pull-up bar. Tick what you have, set the shares, and the app fills any gap.</li>
+<li><b>Quick to start</b>: ready-made base settings for each format, saved preferences per day. Tick, Generate, Start.</li>
+<li><b>Respect for the user</b>: fully offline, no account, no ads, no data collection, free software (GPL-3.0).</li>
+</ol>
 <p><b>Workouts that fit you</b></p>
 <ul>
 <li>Tick your equipment: bodyweight, dumbbells and kettlebell, pull-up bar, suspension straps, resistance band. Set each one's share in 10 % steps.</li>
