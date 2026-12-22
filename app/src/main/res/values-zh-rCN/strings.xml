@@ -170,6 +170,7 @@
     <string name="stat_sessions">训练次数</string>
     <string name="stat_rpe">平均 RPE</string>
     <string name="chart_time_week">每周分钟数</string>
+    <string name="chart_sessions_week">每周训练次数</string>
     <string name="chart_sessions_month">每月训练次数</string>
     <string name="chart_zones">各部位动作数</string>
     <string name="chart_equipment">各器械动作数</string>

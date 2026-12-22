@@ -170,6 +170,7 @@
     <string name="stat_sessions">वर्कआउट</string>
     <string name="stat_rpe">औसत RPE</string>
     <string name="chart_time_week">प्रति हफ़्ता मिनट</string>
+    <string name="chart_sessions_week">प्रति सप्ताह वर्कआउट</string>
     <string name="chart_sessions_month">प्रति महीना वर्कआउट</string>
     <string name="chart_zones">ज़ोन के अनुसार एक्सरसाइज़</string>
     <string name="chart_equipment">उपकरण के अनुसार एक्सरसाइज़</string>
