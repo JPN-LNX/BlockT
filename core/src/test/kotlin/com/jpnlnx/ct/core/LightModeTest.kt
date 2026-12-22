@@ -32,8 +32,8 @@ class LightModeTest {
             assertTrue(plan.blockExercises.none { it.hardSlot })
             // Ordre des zones conservé : haut, bas, core, full body.
             plan.blocks.forEach { b -> assertTrue(b.map { it.zone } == Zone.entries.toList() || b.any { it.complement }) }
-            // Pas de doublon.
-            assertTrue(plan.blockExercises.map { it.exercise.key }.toSet().size == plan.blockExercises.size)
+            // Pas de doublon tant que le matériel coché a d'autres exercices faciles dans la zone.
+            assertRepeatsOnlyWhenExhausted(plan, board) { _, e -> !e.isHard }
         }
     }
 
@@ -47,6 +47,36 @@ class LightModeTest {
                 plan = gen.swap(plan, k % plan.blocks.size, k % 4, board) ?: plan
             }
             assertTrue(plan.blockExercises.none { it.exercise.isHard })
+        }
+    }
+
+    @Test
+    fun `sangles seules - pas assez de faciles, les sangles se repetent au lieu du poids du corps`() {
+        val straps = mapOf(Equipment.STRAPS to 100)
+        for (seed in 0 until 20) {
+            val plan = SessionGenerator(Random(seed)).generate(board, settings(straps, 60))
+            val list = plan.blockExercises
+            assertTrue(list.size > board.count { it.category == Category.STRAPS && !it.isHard })
+            assertTrue(list.map { it.exercise.name }.toString(), list.all { it.exercise.category == Category.STRAPS && !it.complement })
+            assertRepeatsOnlyWhenExhausted(plan, board) { _, e -> !e.isHard }
+            // Répétitions espacées : jamais le même exercice dans deux blocs voisins.
+            list.withIndex().groupBy({ it.value.exercise.key }, { it.index }).values.forEach { idx ->
+                idx.zipWithNext().forEach { (a, b) -> assertTrue("$a $b", b - a > SessionGenerator.BLOCK_SIZE) }
+            }
+        }
+    }
+
+    @Test
+    fun `jamais un materiel non coche, meme quand les faciles manquent`() {
+        // Plus aucun facile full body aux sangles ni au poids du corps : avant, un Kettlebell sortait.
+        val base = board.filter { !(it.zone == Zone.FULL && !it.isHard && it.category in setOf(Category.STRAPS, Category.BODYWEIGHT)) }
+        for (split in splits + listOf(mapOf(Equipment.STRAPS to 100))) for (seed in 0 until 20) {
+            val plan = SessionGenerator(Random(seed)).generate(base, settings(split, 90))
+            val allowed = split.keys + Equipment.BODYWEIGHT
+            plan.blockExercises.forEach { p ->
+                assertTrue("$split : ${p.exercise.name}", allowed.any { it.accepts(p.exercise) })
+                assertTrue(!p.exercise.isHard)
+            }
         }
     }
 }

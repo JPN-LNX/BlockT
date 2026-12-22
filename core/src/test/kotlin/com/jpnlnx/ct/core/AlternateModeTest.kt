@@ -88,13 +88,13 @@ class AlternateModeTest {
     }
 
     @Test
-    fun `pas deux fois le meme exercice dans une seance`() {
+    fun `pas deux fois le meme exercice tant que le materiel coche en a d'autres`() {
         repeat(30) { seed ->
             val plan = SessionGenerator(Random(seed)).generate(
                 board, settings(Equipment.BAND to 50, Equipment.PULLUP_BAR to 50, minutes = 90)
             )
-            val ids = plan.blockExercises.map { it.exercise.id }
-            assertEquals(ids.size, ids.toSet().size)
+            // Barre et élastique n'ont pas assez d'exercices pour 90 min : répétition seulement une fois la zone épuisée.
+            assertRepeatsOnlyWhenExhausted(plan, board) { p, e -> p.hardSlot || !e.isHard }
         }
     }
 
@@ -315,8 +315,8 @@ class AlternateModeTest {
         // La base contient « Spiderman Push-Ups » et « Spider-Man Push-Ups ».
         repeat(50) { seed ->
             val plan = SessionGenerator(Random(seed)).generate(board, settings(Equipment.BODYWEIGHT to 100, minutes = 120))
-            val keys = plan.blockExercises.map { it.exercise.key }
-            assertEquals(keys.size, keys.toSet().size)
+            // Une place facile ne prend que des faciles : elle répète un facile avant de prendre un difficile.
+            assertRepeatsOnlyWhenExhausted(plan, board) { p, e -> p.hardSlot || !e.isHard }
         }
     }
 

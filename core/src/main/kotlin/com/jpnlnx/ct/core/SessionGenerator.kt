@@ -188,12 +188,14 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val capacity = Capacity.of(exercises, s.selected).apply { favorites.values.forEach { take(it.equipment, it.exercise) } }
         val assigned = free.zip(assignEquipment(free.map { slots[it] }, left, seen, capacity)).toMap()
 
-        // Pas deux fois le même exercice, noms quasi identiques compris.
-        val used = favorites.values.map { it.exercise.key }.toMutableSet()
+        // Pas deux fois le même exercice, noms quasi identiques compris, tant que le matériel coché en a d'autres.
+        // Places de chaque exercice dans la séance, pour espacer les répétitions quand il faut en faire.
+        val placedAt = mutableMapOf<String, MutableList<Int>>()
+        favorites.forEach { (i, p) -> placedAt.getOrPut(p.exercise.key) { mutableListOf() } += i }
         val planned = slots.mapIndexed { i, slot ->
-            favorites[i] ?: pick(exercises, s.selected, slot, assigned.getValue(i), targets, actual, used, rotation)
+            favorites[i] ?: pick(exercises, s.selected, slot, assigned.getValue(i), targets, actual, Placed(i, placedAt), rotation)
                 .also { p ->
-                    used += p.exercise.key
+                    placedAt.getOrPut(p.exercise.key) { mutableListOf() } += i
                     actual[p.equipment] = (actual[p.equipment] ?: 0) + 1
                 }
         }
@@ -358,6 +360,25 @@ class SessionGenerator(private val random: Random = Random.Default) {
         return placed
     }
 
+    /** Exercices déjà placés dans la séance ([at] : clé du nom → places) et place [index] en cours de tirage. */
+    private class Placed(val index: Int, val at: Map<String, List<Int>>) {
+        operator fun contains(key: String) = key in at
+        fun count(key: String) = at[key]?.size ?: 0
+        /** Écart avec la place la plus proche du même exercice. */
+        fun distance(key: String) = at[key]?.minOf { abs(it - index) } ?: Int.MAX_VALUE
+    }
+
+    /**
+     * Répétition, quand le matériel n'a plus d'exercice inédit pour la place : le moins répété d'abord,
+     * puis le plus éloigné de sa dernière place dans la séance, puis le moins récent.
+     */
+    private fun chooseRepeat(candidates: List<Exercise>, used: Placed, rotation: Rotation): Exercise {
+        val fewest = candidates.minOf { used.count(it.key) }
+        val least = candidates.filter { used.count(it.key) == fewest }
+        val farthest = least.maxOf { used.distance(it.key) }
+        return choose(least.filter { used.distance(it.key) == farthest }, rotation)
+    }
+
     private fun pick(
         exercises: List<Exercise>,
         selected: List<Equipment>,
@@ -365,7 +386,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         own: Equipment,
         targets: Map<Equipment, Int>,
         actual: Map<Equipment, Int>,
-        used: Set<String>,
+        used: Placed,
         rotation: Rotation,
     ): PlannedExercise {
         val zone = slot.zone
@@ -402,6 +423,14 @@ class SessionGenerator(private val random: Random = Random.Default) {
                     }
                 }
             }
+            // Plus d'exercice inédit de la bonne difficulté dans le matériel coché : on en répète un, espacé
+            // au maximum, plutôt que de passer au Poids du corps non coché.
+            for (eq in order) {
+                for (h in wanted) {
+                    val c = exercises.filter { eq.accepts(it) && it.zone == zone && it.isHard == h }
+                    if (c.isNotEmpty()) return planned(chooseRepeat(c, used, rotation), eq)
+                }
+            }
             val complement = Equipment.BODYWEIGHT !in selected
             for (allowRecent in listOf(false, true)) {
                 // Light Training : jamais d'exercice difficile, même en complément.
@@ -411,12 +440,20 @@ class SessionGenerator(private val random: Random = Random.Default) {
                 }
             }
             if (slot.light) {
-                // Plus aucun facile de la zone : un facile d'une autre zone, plutôt qu'un difficile.
-                val easy = exercises.filter { !it.category.isRoutine && !it.isHard && it.key !in used && it.zone in slot.zones }
-                if (easy.isNotEmpty()) {
-                    val e = choose(easy.filter { it.id !in rotation.recentIds }.ifEmpty { easy }, rotation)
-                    val eq = (selected + Equipment.BODYWEIGHT).firstOrNull { it.accepts(e) }
-                        ?: Equipment.entries.first { it.accepts(e) }
+                // Poids du corps facile de la zone déjà pris : on en répète un plutôt que de changer de zone.
+                val bodyweight = exercises.filter { Equipment.BODYWEIGHT.accepts(it) && it.zone == zone && !it.isHard }
+                if (bodyweight.isNotEmpty()) return planned(chooseRepeat(bodyweight, used, rotation), Equipment.BODYWEIGHT, complement)
+                // Plus aucun facile de la zone : un facile d'une autre zone, plutôt qu'un difficile,
+                // du matériel coché ou du Poids du corps, jamais d'un matériel non coché.
+                val allowed = selected + Equipment.BODYWEIGHT
+                val easyAll = exercises.filter { e ->
+                    !e.category.isRoutine && !e.isHard && e.zone in slot.zones && allowed.any { it.accepts(e) }
+                }
+                val easy = easyAll.filter { it.key !in used }
+                if (easyAll.isNotEmpty()) {
+                    val e = if (easy.isNotEmpty()) choose(easy.filter { it.id !in rotation.recentIds }.ifEmpty { easy }, rotation)
+                    else chooseRepeat(easyAll, used, rotation)
+                    val eq = allowed.first { it.accepts(e) }
                     return planned(e, eq, complement = eq !in selected)
                 }
             }
@@ -436,7 +473,18 @@ class SessionGenerator(private val random: Random = Random.Default) {
                 }
             }
         }
-        // Complément Poids du corps : même zone, niveau le plus proche, même si Poids du corps n'est pas coché.
+        // Plus d'exercice inédit dans le matériel coché : on en répète un (niveau voisin d'abord), espacé au maximum.
+        for (levels in listOf(near, all)) {
+            for (eq in order) {
+                val c = exercises.filter { eq.accepts(it) && it.zone == zone && it.level in levels }
+                if (c.isNotEmpty()) {
+                    val best = levels.first { l -> c.any { it.level == l } }
+                    return planned(chooseRepeat(c.filter { it.level == best }, used, rotation), eq)
+                }
+            }
+        }
+        // Complément Poids du corps : le matériel coché n'a aucun exercice pour la zone. Même zone, niveau le plus
+        // proche, même si Poids du corps n'est pas coché.
         val complement = Equipment.BODYWEIGHT !in selected
         for (allowRecent in listOf(false, true)) {
             for (l in all) {
@@ -444,13 +492,19 @@ class SessionGenerator(private val random: Random = Random.Default) {
                 if (c.isNotEmpty()) return planned(choose(c, rotation), Equipment.BODYWEIGHT, complement)
             }
         }
-        // Base vide ou presque : on prend n'importe quel exercice hors échauffement.
-        val any = exercises.filter { !it.category.isRoutine && it.key !in used && it.zone in slot.zones }
+        // Base vide ou presque : un exercice hors échauffement du matériel coché ou du Poids du corps ;
+        // un autre matériel seulement si la base n'a rien d'autre.
+        val allowed = selected + Equipment.BODYWEIGHT
+        val own = exercises.filter { e -> !e.category.isRoutine && allowed.any { it.accepts(e) } }
+        val any = own.filter { it.key !in used && it.zone in slot.zones }
+            .ifEmpty { own.filter { it.key !in used } }
+            .ifEmpty { own }
+            .ifEmpty { exercises.filter { !it.category.isRoutine && it.key !in used && it.zone in slot.zones } }
             .ifEmpty { exercises.filter { !it.category.isRoutine && it.key !in used } }
             .ifEmpty { exercises.filter { !it.category.isRoutine } }
         require(any.isNotEmpty()) { "Aucun exercice disponible" }
-        val e = choose(any, rotation)
-        val eq = Equipment.entries.first { it.accepts(e) }
+        val e = chooseRepeat(any, used, rotation)
+        val eq = allowed.firstOrNull { it.accepts(e) } ?: Equipment.entries.first { it.accepts(e) }
         return planned(e, eq, complement = eq !in selected)
     }
 
