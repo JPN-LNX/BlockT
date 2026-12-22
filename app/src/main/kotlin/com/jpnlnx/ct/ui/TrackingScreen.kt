@@ -7,7 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.TextStyle as UiTextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import kotlin.math.roundToInt
@@ -343,8 +343,8 @@ private fun BarChart(values: List<Int>, labels: List<String>, valueText: (Int) -
     val measurer = rememberTextMeasurer()
     val accent = Accent
     val baseline = MaterialTheme.colorScheme.outlineVariant
-    val valueStyle = TextStyle(fontSize = 11.sp, color = TextMuted, fontWeight = FontWeight.Medium)
-    val labelStyle = TextStyle(fontSize = 10.sp, color = TextMuted)
+    val valueStyle = UiTextStyle(fontSize = 11.sp, color = TextMuted, fontWeight = FontWeight.Medium)
+    val labelStyle = UiTextStyle(fontSize = 10.sp, color = TextMuted)
     val density = LocalDensity.current
     val valueH = with(density) { measurer.measure("0", valueStyle).size.height.toDp() }
     val labelH = with(density) { measurer.measure("0", labelStyle).size.height.toDp() }
