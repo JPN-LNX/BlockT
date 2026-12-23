@@ -13,7 +13,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.random.Random
 
-/** Formats Tabata, EMOM, AMRAP et pyramide, retour au calme, « Trop dur », voix en 5 langues, statistiques. */
+/** Formats Tabata, EMOM, AMRAP et pyramide, retour au calme, « Trop dur », voix en 6 langues, statistiques. */
 class NewFeaturesTest {
     private val board: List<Exercise> = ExerciseImporter.parseBoardJson(File("../app/src/main/assets/exercise_board.json").readText())
 
@@ -162,6 +162,9 @@ class NewFeaturesTest {
         assertEquals(AppLanguage.ZH, AppLanguage.fromTag("zh-Hans-CN"))
         assertEquals(AppLanguage.FR, AppLanguage.fromTag("fr-FR"))
         assertEquals(AppLanguage.EN, AppLanguage.fromTag("de"))
+        assertEquals(AppLanguage.AR, AppLanguage.fromTag("ar"))
+        assertEquals(AppLanguage.AR, AppLanguage.fromTag("ar-u-nu-latn"))
+        assertEquals(AppLanguage.AR, AppLanguage.fromTag("ar-MA"))
     }
 
     @Test

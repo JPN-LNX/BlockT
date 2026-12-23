@@ -59,6 +59,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
             AppLanguage.ES -> Locale("es", "ES")
             AppLanguage.ZH -> Locale.SIMPLIFIED_CHINESE
             AppLanguage.HI -> Locale("hi", "IN")
+            AppLanguage.AR -> Locale("ar")
         }
         private const val CHANNEL = "workout"
         private const val NOTIF_ID = 1

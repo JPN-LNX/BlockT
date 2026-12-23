@@ -35,8 +35,8 @@ fun LanguageScreen(vm: MainViewModel) {
         ) {
             Text("BlockT", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Accent)
             Spacer(Modifier.height(8.dp))
-            // Titre dans les 5 langues : l'interface n'a pas encore de langue choisie.
-            Text("Language · Langue · Idioma · 语言 · भाषा", style = MaterialTheme.typography.titleMedium, color = TextMuted)
+            // Titre dans les 6 langues : l'interface n'a pas encore de langue choisie.
+            Text("Language · Langue · Idioma · 语言 · भाषा · اللغة", style = MaterialTheme.typography.titleMedium, color = TextMuted)
             Spacer(Modifier.height(24.dp))
             AppLanguage.entries.forEach { lang ->
                 LanguageRow(lang, selected = lang == current) { vm.setLanguage(lang) }

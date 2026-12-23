@@ -7,7 +7,7 @@ for f in sorted(glob.glob(os.path.join(here, "strings_*.py"))):
         assert k not in S, k
         S[k] = v
 res = os.path.join(here, "..", "..", "app", "src", "main", "res")
-folders = ["values", "values-fr", "values-es", "values-zh-rCN", "values-hi"]
+folders = ["values", "values-fr", "values-es", "values-zh-rCN", "values-hi", "values-ar"]
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -6,7 +6,10 @@ enum class AppLanguage(val tag: String, val nativeName: String) {
     FR("fr", "Français"),
     ES("es", "Español"),
     ZH("zh-CN", "简体中文"),
-    HI("hi", "हिन्दी");
+    HI("hi", "हिन्दी"),
+
+    /** Arabe, avec les chiffres latins (comme au Maghreb) pour rester cohérent avec les chiffres écrits dans les textes. */
+    AR("ar-u-nu-latn", "العربية");
 
     companion object {
         /** Langue d'un code BCP 47 (« fr-FR », « zh-Hans-CN »…), anglais par défaut. */
@@ -147,12 +150,34 @@ data class Phrases(
             switchSides = "साइड बदलें",
         )
 
+        val AR = Phrases(
+            getReady = "استعد.",
+            next = { "التالي: $it" },
+            go = { "$it، انطلق!" },
+            rest = "راحة.",
+            restBack = { "راحة. نعود بعد $it ثانية" },
+            breakBack = { "راحة. استراحة، نعود بعد $it ثانية" },
+            nextRound = { n, r -> "التالي: $n، الجولة $r" },
+            round = { "الجولة $it. " },
+            strengthBlock = "مجموعة القوة. ",
+            circuitBlock = "التمرين الدائري. ",
+            halfway = "المنتصف!",
+            switchIn3 = "بدّل الجانب بعد 3",
+            complete = "انتهت الحصة",
+            minute = { "الدقيقة $it. " },
+            amrap = { "AMRAP، $it دقيقة. أكبر عدد ممكن من الجولات. انطلق!" },
+            oneMinuteLeft = "بقيت دقيقة واحدة",
+            coolDown = "التهدئة. ",
+            switchSides = "بدّل الجانب",
+        )
+
         fun of(language: AppLanguage): Phrases = when (language) {
             AppLanguage.EN -> EN
             AppLanguage.FR -> FR
             AppLanguage.ES -> ES
             AppLanguage.ZH -> ZH
             AppLanguage.HI -> HI
+            AppLanguage.AR -> AR
         }
     }
 }
