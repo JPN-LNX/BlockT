@@ -8,7 +8,9 @@ plugins {
 
 // Builds GitHub Actions personnels : versionCode = numéro de build s'il est plus grand,
 // pour que chaque APK s'installe par-dessus le précédent.
-val ciBuildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
+// + 1000 : les builds de ce dépôt passent au-dessus des builds de l'ancien dépôt privé CT (environ 210),
+// pour qu'un APK de BlockT s'installe par-dessus une version construite dans CT.
+val ciBuildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.plus(1000)
 
 // Clé de signature hors du dépôt : fournie par les secrets GitHub (voir README).
 // Sans clé, l'APK release n'est pas signé (cas de F-Droid, qui signe avec sa propre clé).
