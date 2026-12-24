@@ -1,8 +1,12 @@
 # BlockT – circuit training
 
 Application Android qui génère des séances de circuit training selon le matériel coché
-et guide la séance à la voix (en anglais). Interface en français, 100 % hors ligne, sans compte,
-sans publicité ni traqueur. Licence GPL-3.0 ou ultérieure (voir `LICENSE`).
+et guide la séance à la voix. Interface en 6 langues (anglais, français, espagnol, chinois, hindi, arabe),
+100 % hors ligne, sans compte, sans publicité ni traqueur. Licence GPL-3.0 ou ultérieure (voir `LICENSE`).
+
+*Android circuit training app: workouts built from your equipment, voice coaching, fully offline,
+no account, no ads, no trackers. Download the latest APK from the
+[Releases](https://github.com/JPN-LNX/BlockT/releases) page.*
 
 ## Installer l'APK
 
@@ -11,7 +15,7 @@ Chaque push lance le workflow **Build APK** (onglet *Actions*) :
 - chaque build est publié dans une **release** (`build-N`, en préversion hors de `main`) avec le `.apk` en téléchargement direct ;
 - le dernier APK construit est aussi seul sur la branche `apk` (et dans les artefacts du run).
 
-Sur le téléphone (Android 13 ou plus), ouvrez le fichier `.apk` et autorisez l'installation depuis
+Sur le téléphone (Android 8.0 ou plus), ouvrez le fichier `.apk` et autorisez l'installation depuis
 cette source. Toutes les versions sont signées avec la même clé : une nouvelle version s'installe
 par-dessus l'ancienne sans perdre les données.
 
