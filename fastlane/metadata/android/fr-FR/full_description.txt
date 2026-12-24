@@ -1,0 +1,39 @@
+<p>BlockT compose pour vous une séance de circuit training complète à partir du matériel dont vous disposez, puis la guide à la voix, du premier échauffement au dernier exercice.</p>
+
+<p><b>Principes</b></p>
+<p>Des mouvements, pas des muscles : BlockT ne propose pas un entraînement par muscle isolé. Il privilégie les exercices polyarticulaires, organisés autour des grands schémas de mouvement.</p>
+<ol>
+<li><b>Des mouvements, pas des muscles</b> : squat, charnière de hanche, fente, poussée, tirage, porté et core d'abord. L'isolation reste marginale (quelques exercices utiles d'épaules, d'avant-bras ou de bassin) et n'entre jamais dans le format Movement Pattern.</li>
+<li><b>Un entraînement fonctionnel</b> : gagner une force utile au quotidien et au sport ; travail debout, sur une jambe ou un bras, dans les 3 plans de mouvement, gainage et anti-rotation plutôt qu'esthétique.</li>
+<li><b>Tout le corps, équilibré</b> : chaque séance couvre haut du corps, bas du corps, gainage et full body, ou les 9 schémas de mouvement, avec autant de tirage que de poussée.</li>
+<li><b>Varier sans improviser</b> : les exercices des 2 dernières séances sont écartés ; chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</li>
+<li><b>Progresser par paliers</b> : niveaux 1 à 4 en pyramide, programme facultatif avec semaine de deload, bouton « Trop dur ». L'intensité monte et descend dans la séance et dans le cycle, sans niveau à choisir.</li>
+<li><b>S'entraîner longtemps</b> : échauffement et retour au calme intégrés, format Mobilité, mouvements défavorables au dos (sit-ups, crunchs) retirés. La régularité prime sur l'épuisement.</li>
+<li><b>Le temps commande</b> : vous choisissez une durée, l'appli remplit la séance ; tout est au temps (sauf For Time), guidé à la voix et aux bips, sans regarder l'écran.</li>
+<li><b>Peu de matériel, beaucoup de combinaisons</b> : poids du corps, haltères et kettlebell, sangles de suspension, élastique, barre de traction. Cochez ce que vous avez, réglez les parts, l'appli complète si un matériel manque.</li>
+<li><b>Simple à lancer</b> : réglages de base prêts pour chaque format, préférences par jour. Cocher, Générer, Démarrer.</li>
+<li><b>Respect de l'utilisateur</b> : 100 % hors ligne, sans compte, sans publicité, sans collecte de données, logiciel libre (GPL-3.0).</li>
+</ol>
+<p><b>Une séance sur mesure</b></p>
+<ul>
+<li>Cochez votre matériel : poids du corps, haltères et kettlebell, barre de traction, sangles de suspension, élastique. Réglez la part de chacun par pas de 10 %.</li>
+<li>Choisissez la durée totale, le temps d'effort, la transition et la pause entre blocs.</li>
+<li>La séance commence par un échauffement d'environ 5 minutes, propose un bloc force en option, puis enchaîne des blocs de 4 exercices : haut du corps, bas du corps, gainage, full body.</li>
+<li>Niveaux en pyramide, en alternance facile / difficile ou en mode léger.</li>
+<li>Les exercices des dernières séances sont écartés, pour varier sans y penser.</li>
+</ul>
+
+<p><b>Guidé à la voix</b></p>
+<ul>
+<li>Annonce de chaque exercice, conseil technique, mi-parcours, changement de côté et compte à rebours, en anglais, avec la synthèse vocale du téléphone.</li>
+<li>Chrono qui continue écran éteint, avec une notification Pause / Passer.</li>
+</ul>
+
+<p><b>Bibliothèque et suivi</b></p>
+<ul>
+<li>Plus de 300 exercices classés par matériel, zone et niveau, modifiables, avec import de vos propres listes.</li>
+<li>Calendrier des séances, statistiques et favoris.</li>
+<li>Sauvegarde et restauration en JSON.</li>
+</ul>
+
+<p>100 % hors ligne, sans compte, sans publicité ni traqueur. Interface en français, voix et noms d'exercices en anglais.</p>

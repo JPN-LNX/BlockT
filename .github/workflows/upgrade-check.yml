@@ -1,0 +1,75 @@
+name: Contrôle de mise à jour
+
+# Mise à jour de l'appli par-dessus d'anciens APK publiés, dans un émulateur : chaque ancien APK reçoit des données
+# fictives (séances, favoris, étoiles, réglages), puis l'APK cible est installé par-dessus et on vérifie que rien
+# n'est perdu (tools/upgrade/upgrade-check.sh). Résultats dans l'artefact « controle-mise-a-jour ».
+# À la demande seulement (minutes Actions) : bouton « Run workflow », ou un commit dont le message contient [upgrade].
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: APK cible (tag de release ; vide = dernier build de main)
+        default: ""
+      old-builds:
+        description: Anciens APK (tags de release, séparés par des espaces)
+        default: v1.0.51 build-57 build-70 build-89 build-95 build-99 build-120 build-144 build-161
+  push:
+    branches-ignore: [apk, ui-tour]
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[upgrade]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TARGET: ${{ inputs.target }}
+      OLD_BUILDS: ${{ inputs.old-builds || 'v1.0.51 build-57 build-70 build-89 build-95 build-99 build-120 build-144 build-161' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anciens APK et APK cible (releases du dépôt)
+        run: |
+          mkdir -p apks
+          if [ -z "$TARGET" ]; then
+            # Dernier build publié de main (release qui n'est pas une préversion).
+            TARGET=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '[.[] | select(.prerelease == false and (.tag_name | startswith("build-")))][0].tag_name')
+            echo "TARGET=$TARGET" >> "$GITHUB_ENV"
+          fi
+          for tag in $OLD_BUILDS $TARGET; do
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir "dl-$tag"
+            mv dl-$tag/*.apk "apks/$tag.apk"
+          done
+          ls -la apks
+
+      - name: Place disque
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/local/lib/node_modules
+
+      - name: Accélération matérielle (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Image google_apis (sans Play Store) : adb root permet de lire et d'écrire les données de l'appli.
+      - name: Mises à jour dans l'émulateur
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          disk-size: 3000M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: ./tools/upgrade/upgrade-check.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle-mise-a-jour
+          path: upgrade-check/

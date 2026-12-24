@@ -1,0 +1,364 @@
+package com.jpnlnx.ct.ui
+
+import android.app.Activity
+import android.app.SearchManager
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jpnlnx.ct.R
+import com.jpnlnx.ct.core.Category
+import com.jpnlnx.ct.core.CooldownMode
+import com.jpnlnx.ct.core.Exercise
+import com.jpnlnx.ct.core.ForTime
+import com.jpnlnx.ct.core.PhaseType
+import com.jpnlnx.ct.core.Section
+import com.jpnlnx.ct.core.Pattern
+import com.jpnlnx.ct.core.MovementPattern
+import com.jpnlnx.ct.core.WorkoutFormat
+import com.jpnlnx.ct.workout.WorkoutEngine
+import com.jpnlnx.ct.workout.WorkoutService
+
+/** Recherche web du tutoriel d'un exercice, avec le moteur de recherche du téléphone. */
+fun openVideoSearch(context: Context, e: Exercise, onFail: () -> Unit) = openVideoSearch(context, e.name, onFail)
+
+/** Même recherche à partir du nom seul (liste de la bibliothèque). */
+fun openVideoSearch(context: Context, name: String, onFail: () -> Unit) {
+    val intent = Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, "$name tutorial")
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        onFail()
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SessionScreen(vm: MainViewModel) {
+    val context = LocalContext.current
+    val s by WorkoutEngine.state.collectAsStateWithLifecycle()
+    val entities by vm.exerciseEntities.collectAsStateWithLifecycle()
+    val favoriteIds = remember(entities) { entities.filter { it.favorite }.map { it.id }.toSet() }
+    val tooHard = remember(entities) { entities.associate { it.id to it.tooHard } }
+    var confirmStop by remember { mutableStateOf(false) }
+    BackHandler(enabled = s.running) { confirmStop = true }
+
+    // L'écran reste allumé et en portrait tant que la séance est affichée.
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        val activity = context as? Activity
+        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        onDispose {
+            view.keepScreenOn = false
+            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    val phase = s.phase
+    if (phase == null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(R.string.session_preparing), color = TextMuted) }
+        return
+    }
+    val color = phaseColor(phase.type)
+    val plan = s.plan
+    val blocks = plan?.blocks?.size ?: 0
+    val exercising = phase.type == PhaseType.EFFORT || phase.type == PhaseType.WARMUP || phase.type == PhaseType.COOLDOWN
+    val amrap = phase.type == PhaseType.AMRAP
+    val forTime = phase.type == PhaseType.FOR_TIME
+    val steps = s.forTimeSteps
+    val stepEx = s.stepExercise
+
+    // Toucher n'importe où (hors boutons, qui gardent leur action) met en pause ou reprend.
+    val tapToPause = stringResource(if (s.paused) R.string.resume else R.string.pause)
+    Column(
+        Modifier
+            .fillMaxSize()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClickLabel = tapToPause,
+            ) { WorkoutService.send(context, WorkoutService.ACTION_PAUSE) }
+    ) {
+        // Bandeau coloré par phase.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(color)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    phaseLabel(phase).uppercase() + if (s.paused) " · " + stringResource(R.string.paused_upper) else "",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                // Temps restant avant la fin de la séance.
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(stringResource(R.string.ends_in), color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
+                    Text(formatClock(s.totalRemainingSec), color = Color.White, fontWeight = FontWeight.Medium, fontSize = 20.sp)
+                }
+            }
+            val hasForce = plan?.force?.isNotEmpty() == true
+            val where = when {
+                phase.type == PhaseType.WARMUP -> stringResource(R.string.where_exercise, phase.position + 1, plan?.warmup?.size ?: 0)
+                phase.type == PhaseType.COOLDOWN -> stringResource(R.string.where_stretch, phase.position + 1, plan?.cooldown?.size ?: 0)
+                // Movement Pattern : « Tour 2/4 – HINGE (4/9) » (pendant une transition : l'exercice qui suit).
+                phase.pattern != Pattern.NONE && phase.block >= 0 ->
+                    stringResource(R.string.where_round_pattern, phase.block + 1, blocks, phase.pattern.displayName, phase.position + 1, MovementPattern.ROUND_SIZE)
+                phase.section == Section.FORCE && phase.set > 0 -> stringResource(R.string.where_force_round, phase.set, plan?.forceSets ?: 0)
+                phase.section == Section.FORCE -> stringResource(R.string.where_force)
+                phase.format == WorkoutFormat.TABATA && phase.round > 0 ->
+                    stringResource(R.string.where_tabata, phase.round, phase.rounds) + " · " +
+                        stringResource(R.string.where_exercise, phase.block * 4 + phase.position + 1, plan?.blockExercises?.size ?: 0)
+                phase.format == WorkoutFormat.EMOM && phase.round > 0 ->
+                    stringResource(R.string.where_block, phase.block + 1, blocks) + " · " + stringResource(R.string.where_minute, phase.round, phase.rounds)
+                phase.format == WorkoutFormat.MOBILITY && phase.block >= 0 -> stringResource(
+                    if (plan?.blocks?.getOrNull(phase.block)?.firstOrNull()?.exercise?.category == Category.COOLDOWN) R.string.where_mobility_stretch
+                    else R.string.where_mobility_joint,
+                    phase.position + 1, plan?.blocks?.getOrNull(phase.block)?.size ?: 0,
+                )
+                phase.format == WorkoutFormat.HIIT && phase.round > 0 ->
+                    stringResource(R.string.where_block, phase.block + 1, blocks) + " · " + stringResource(R.string.where_tabata, phase.round, phase.rounds)
+                phase.format == WorkoutFormat.PYRAMID && phase.round > 0 ->
+                    stringResource(R.string.where_pyramid, phase.block / 2 + 1, blocks / 2) + " · " + stringResource(R.string.where_step, phase.round, phase.rounds)
+                amrap -> stringResource(R.string.where_block, phase.block + 1, blocks)
+                forTime -> stringResource(R.string.where_block, phase.block + 1, blocks) + " · " +
+                    stringResource(R.string.where_tabata, s.step / phase.group.size.coerceAtLeast(1) + 1, phase.rounds) + " · " +
+                    stringResource(R.string.where_exercise, s.step % phase.group.size.coerceAtLeast(1) + 1, phase.group.size)
+                hasForce && phase.section == Section.CIRCUIT && phase.block >= 0 -> stringResource(R.string.where_circuit_block, phase.block + 1, blocks) +
+                    if (phase.type == PhaseType.EFFORT) " · " + stringResource(R.string.where_exercise, phase.position + 1, 4) else ""
+                phase.block >= 0 && phase.type == PhaseType.EFFORT ->
+                    stringResource(R.string.where_block, phase.block + 1, blocks) + " · " + stringResource(R.string.where_exercise, phase.position + 1, 4)
+                phase.block >= 0 -> stringResource(R.string.where_block, phase.block + 1, blocks)
+                else -> ""
+            }
+            if (where.isNotEmpty()) Text(where, color = Color.White.copy(alpha = 0.9f))
+        }
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (forTime && stepEx != null) {
+                // For Time : l'exercice à faire et son objectif ; le bouton « Fait » passe au suivant.
+                Text(stepEx.name, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                val t = ForTime.target(stepEx)
+                Text(
+                    if (t.timed) stringResource(R.string.for_time_hold, s.holdRemainingSec ?: t.seconds)
+                    else stringResource(if (t.perSide) R.string.for_time_reps_side else R.string.for_time_reps, t.reps),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Accent,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            } else if (amrap) {
+                Text(stringResource(R.string.amrap_help), color = TextMuted, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(8.dp))
+                phase.group.forEach { e ->
+                    Text(e.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                }
+            } else {
+                if (!exercising) Text(stringResource(R.string.next), color = TextMuted, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    (if (exercising) phase.exercise?.name else phase.next?.name) ?: "",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            // Actions sur l'exercice affiché : favori, vidéo, changer, trop dur.
+            val shown = if (forTime) stepEx else if (exercising || amrap) phase.exercise else phase.next
+            val noVideo = stringResource(R.string.msg_no_video_app)
+            if (shown != null) {
+                FlowRow(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
+                    val routine = shown.category.isRoutine
+                    if (!routine && !amrap) {
+                        val fav = shown.id in favoriteIds
+                        TextButton(onClick = { vm.toggleExerciseFavorite(shown.id) }) {
+                            Text(if (fav) "★ " + stringResource(R.string.favorite) else "☆ " + stringResource(R.string.add_favorite), color = Accent)
+                        }
+                    }
+                    if (!amrap) {
+                        TextButton(onClick = { openVideoSearch(context, shown) { vm.toast(noVideo) } }) {
+                            Text("▶ " + stringResource(R.string.watch_video), color = Accent)
+                        }
+                    }
+                    if (s.swapTarget != null) {
+                        TextButton(onClick = vm::swapDuringSession) { Text("⇄ " + stringResource(R.string.swap), color = Accent) }
+                    }
+                    if (!routine && phase.type == PhaseType.EFFORT) {
+                        val level = tooHard[shown.id] ?: 0
+                        TextButton(onClick = { vm.markTooHard(shown) }, enabled = level < Exercise.TOO_HARD_EXCLUDED) {
+                            Text(
+                                stringResource(if (level >= 1) R.string.too_hard_again else R.string.too_hard),
+                                color = if (level < Exercise.TOO_HARD_EXCLUDED) DangerRed else TextMuted,
+                            )
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            // For Time : le chrono monte, plafond affiché dessous.
+            Text(
+                if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
+                fontSize = if (amrap || forTime) 80.sp else 120.sp,
+                fontWeight = FontWeight.Light,
+                color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
+            )
+            if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted)
+            LinearProgressIndicator(
+                progress = { if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress },
+                color = color,
+                trackColor = SoftGrey,
+                drawStopIndicator = {},
+                gapSize = 0.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(12.dp)
+                    .clip(RoundedCornerShape(6.dp)),
+            )
+            Spacer(Modifier.height(16.dp))
+            if (forTime) {
+                Button(
+                    onClick = { WorkoutEngine.stepDone() },
+                    enabled = !s.paused,
+                    modifier = Modifier.fillMaxWidth().height(72.dp),
+                ) { Text(stringResource(R.string.for_time_done), fontSize = 24.sp) }
+                steps.getOrNull(s.step + 1)?.let { n ->
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.next_name, n.name), color = TextMuted, textAlign = TextAlign.Center)
+                }
+            } else if (amrap) {
+                val rounds = s.rounds[phase.block] ?: 0
+                Text(stringResource(R.string.amrap_rounds), color = TextMuted)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = { WorkoutEngine.addRound(-1) }, enabled = rounds > 0) { Text("−", fontSize = 24.sp) }
+                    Text("$rounds", fontSize = 48.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 24.dp))
+                    Button(
+                        onClick = { WorkoutEngine.addRound(1) },
+                        modifier = Modifier.size(width = 120.dp, height = 64.dp),
+                    ) { Text(stringResource(R.string.amrap_plus_one), fontSize = 20.sp) }
+                }
+            } else if ((exercising || phase.type == PhaseType.EFFORT) && phase.next != null && phase.next != phase.exercise) {
+                Text(stringResource(R.string.next_name, phase.next!!.name), color = TextMuted, textAlign = TextAlign.Center)
+            }
+            if (phase.section == Section.COOLDOWN && plan?.settings?.cooldown == CooldownMode.OFFER) {
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(onClick = { WorkoutService.send(context, WorkoutService.ACTION_SKIP_COOLDOWN) }) {
+                    Text(stringResource(R.string.skip_cooldown))
+                }
+            }
+        }
+
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ControlButton("⏮", stringResource(R.string.go_back)) { WorkoutEngine.back() }
+            ControlButton(if (s.paused) "▶" else "⏸", stringResource(if (s.paused) R.string.resume else R.string.pause), big = true) {
+                WorkoutService.send(context, WorkoutService.ACTION_PAUSE)
+            }
+            ControlButton("⏭", stringResource(R.string.skip)) { WorkoutService.send(context, WorkoutService.ACTION_SKIP) }
+        }
+        TextButton(
+            onClick = { confirmStop = true },
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = 16.dp),
+            colors = ButtonDefaults.textButtonColors(contentColor = DangerRed),
+        ) { Text(stringResource(R.string.stop_session)) }
+    }
+
+    if (confirmStop) {
+        AlertDialog(
+            onDismissRequest = { confirmStop = false },
+            title = { Text(stringResource(R.string.stop_title)) },
+            text = { Text(stringResource(R.string.stop_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmStop = false
+                    WorkoutService.send(context, WorkoutService.ACTION_STOP)
+                }) { Text(stringResource(R.string.stop)) }
+            },
+            dismissButton = { TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.keep_going)) } },
+        )
+    }
+}
+
+@Composable
+private fun ControlButton(symbol: String, label: String, big: Boolean = false, onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedButton(
+            onClick = onClick,
+            modifier = Modifier.size(if (big) 84.dp else 64.dp),
+            shape = RoundedCornerShape(50),
+            contentPadding = PaddingValues(0.dp),
+        ) { Text(symbol, fontSize = if (big) 32.sp else 24.sp) }
+        Text(label, style = MaterialTheme.typography.labelMedium, color = TextMuted, modifier = Modifier.padding(top = 4.dp))
+    }
+}
+
+/** 754 → « 12:34 », 3754 → « 1:02:34 ». */
+fun formatClock(totalSec: Int): String {
+    val t = totalSec.coerceAtLeast(0)
+    val h = t / 3600
+    val m = (t % 3600) / 60
+    val sec = t % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
+}

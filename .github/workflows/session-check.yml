@@ -1,0 +1,97 @@
+name: Séances complètes
+
+# Une séance entière par format, en temps réel dans un émulateur Android (un émulateur par format, en parallèle),
+# avec un appel entrant au milieu ; plus une séance coupée net puis rouverte. Rapport de chaque format dans le
+# journal de l'étape « Séance » (bloc RAPPORT) et en artefact.
+# À la demande seulement (minutes Actions) : bouton « Run workflow », ou un commit dont le message contient [seances].
+on:
+  workflow_dispatch:
+    inputs:
+      formats:
+        description: Formats à tester (expression régulière, vide = tous), parmi CIRCUIT TABATA EMOM AMRAP PYRAMID HIIT MOBILITY FOR_TIME MOVEMENT_PATTERN COUPURE
+        default: ""
+      minutes:
+        description: Durée réglée de chaque séance (minutes)
+        default: "20"
+  push:
+    branches-ignore: [apk, ui-tour]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seances]')
+    runs-on: ubuntu-latest
+    outputs:
+      formats: ${{ steps.formats.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Construction de l'APK de test
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-test
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+      - name: Formats à tester
+        id: formats
+        env:
+          ONLY: ${{ inputs.formats || '' }}
+        run: |
+          all="CIRCUIT TABATA EMOM AMRAP PYRAMID HIIT MOBILITY FOR_TIME MOVEMENT_PATTERN COUPURE"
+          list=$(for f in $all; do echo "$f"; done | grep -E "${ONLY:-.}" | jq -R . | jq -sc .)
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+  seance:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        format: ${{ fromJson(needs.build.outputs.formats) }}
+    env:
+      FORMAT: ${{ matrix.format }}
+      MINUTES: ${{ inputs.minutes || '20' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-test
+          path: app/build/outputs/apk
+      - name: Place disque
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/local/lib/node_modules
+      - name: Accélération matérielle (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Séance
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          disk-size: 3000M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: ./tools/session-run.sh
+      - name: Résultat
+        if: always()
+        run: |
+          cat seances/$FORMAT/report.txt 2>/dev/null || { echo "pas de rapport"; exit 1; }
+          grep -q "RÉSULTAT OK" seances/$FORMAT/report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seance-${{ matrix.format }}
+          path: seances/

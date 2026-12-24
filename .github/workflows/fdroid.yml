@@ -1,0 +1,155 @@
+name: Contrôle F-Droid
+
+# Construit l'appli comme le ferait F-Droid, depuis le code source seul, avec la fiche fdroid/com.jpnlnx.ct.yml :
+# même image que le serveur de build de F-Droid (CI de fdroiddata), fdroidserver à jour, fdroid lint,
+# scanner de sources et fdroid build. Lancé quand la configuration de build change, ou à la main.
+# Seule différence voulue : le dépôt cloné est ce checkout (au commit poussé) et non le dépôt public BlockT.
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [apk]
+    paths:
+      - .github/workflows/fdroid.yml
+      - fdroid/**
+      - build.gradle.kts
+      - settings.gradle.kts
+      - gradle.properties
+      - gradle/**
+      - app/build.gradle.kts
+      - app/proguard-rules.pro
+      - core/build.gradle.kts
+
+permissions:
+  contents: read
+
+jobs:
+  fdroid-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+    env:
+      ANDROID_HOME: /opt/android-sdk
+      APPID: com.jpnlnx.ct
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Préparer l'environnement du serveur de build
+        shell: bash
+        run: |
+          set -ex
+          source /etc/profile.d/bsenv.sh
+          echo "home_vagrant=$home_vagrant" >> "$GITHUB_ENV"
+          echo "fdroidserver=$fdroidserver" >> "$GITHUB_ENV"
+          apt-get update -q
+          apt-get install -qy sudo openjdk-21-jdk-headless
+          update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+          # Paquets présents sur le serveur de build de production.
+          sdkmanager "platform-tools" "build-tools;31.0.0"
+          rm -rf "$fdroidserver"
+          git clone --depth 1 https://gitlab.com/fdroid/fdroidserver.git "$fdroidserver"
+          git -C "$home_vagrant/gradlew-fdroid" pull || true
+
+      - name: Fiche F-Droid pointée sur ce commit
+        shell: bash
+        run: |
+          set -ex
+          vercode=$(sed -n 's/^    versionCode: \([0-9]*\)$/\1/p' fdroid/$APPID.yml | tail -1)
+          echo "VERCODE=$vercode" >> "$GITHUB_ENV"
+          mkdir -p data/metadata data/config
+          # Catégories admises par fdroiddata (sans les icônes, inutiles ici).
+          curl -fsSL https://gitlab.com/fdroid/fdroiddata/-/raw/master/config/categories.yml | grep -v '^ *icon:' > data/config/categories.yml
+          # Fiche telle qu'elle sera proposée, sauf l'adresse du dépôt et le commit.
+          sed -e "s#^Repo: .*#Repo: $GITHUB_WORKSPACE#" \
+              -e "s#^    commit: .*#    commit: $GITHUB_SHA#" \
+              fdroid/$APPID.yml > data/metadata/$APPID.yml
+          cat data/metadata/$APPID.yml
+
+      - name: fdroid lint et rewritemeta (format de la fiche)
+        shell: bash
+        run: |
+          set -ex
+          export PATH="$fdroidserver:$PATH" PYTHONPATH="$fdroidserver:$fdroidserver/examples"
+          mkdir -p lint/metadata lint/config
+          cp data/config/categories.yml lint/config/
+          cp fdroid/$APPID.yml lint/metadata/
+          cd lint
+          fdroid lint "$APPID"
+          fdroid rewritemeta "$APPID"
+          diff -u ../fdroid/$APPID.yml metadata/$APPID.yml
+
+      - name: Détection de version (checkupdates)
+        shell: bash
+        run: |
+          set -ex
+          export PYTHONPATH="$fdroidserver"
+          python3 - <<'EOF'
+          import os, sys
+          from pathlib import Path
+          from fdroidserver import common, metadata
+          common.config = {}
+          app = metadata.App(); app.id = os.environ['APPID']
+          name, code, appid = common.parse_androidmanifests(
+              [Path('app/build.gradle.kts'), Path('app/src/main/AndroidManifest.xml')], app)
+          print('Version lue par F-Droid :', name, code, appid)
+          if code != int(os.environ['VERCODE']) or appid != app.id:
+              sys.exit('versionCode lu dans app/build.gradle.kts différent de la fiche F-Droid')
+          EOF
+
+      - name: fdroid build (scanner compris)
+        shell: bash
+        run: |
+          set -ex
+          source /etc/profile.d/bsenv.sh
+          for d in "$home_vagrant/build" "$home_vagrant/metadata" "$home_vagrant/tmp" "$home_vagrant/unsigned" \
+                   "$home_vagrant/logs" "$home_vagrant/.android" "$home_vagrant/.gradle"; do
+            mkdir -p "$d"
+          done
+          cp data/metadata/$APPID.yml "$home_vagrant/metadata/"
+          cp -r data/config "$home_vagrant/"
+          # Le dépôt local (ce checkout) doit être lisible par l'utilisateur vagrant du serveur de build.
+          git config --system --add safe.directory '*'
+          git config --system protocol.file.allow always
+          chmod -R a+rX "$GITHUB_WORKSPACE"
+          chown -R vagrant "$home_vagrant"
+          cd "$home_vagrant"
+          # Variables propres à GitHub Actions absentes chez F-Droid (GITHUB_RUN_NUMBER change la version).
+          for v in $(env | sed -n 's/^\(GITHUB_[A-Z_]*\|RUNNER_[A-Z_]*\|CI\)=.*/\1/p'); do unset "$v"; done
+          sudo --preserve-env --user vagrant \
+            env PATH="$fdroidserver:$(sudo --user vagrant -i printenv PATH)" \
+            env PYTHONPATH="$fdroidserver:$fdroidserver/examples" \
+            env PYTHONUNBUFFERED=true HOME="$home_vagrant" GRADLE_USER_HOME="$home_vagrant/.gradle" \
+            fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APPID:$VERCODE"
+          ls -l tmp unsigned || true
+
+      - name: Contrôles de l'APK produit
+        shell: bash
+        run: |
+          set -ex
+          apk=
+          for f in "$home_vagrant"/tmp/${APPID}_${VERCODE}.apk "$home_vagrant"/unsigned/${APPID}_${VERCODE}.apk; do
+            if [ -f "$f" ]; then apk=$f; break; fi
+          done
+          test -n "$apk"
+          cp "$apk" "fdroid-${APPID}_${VERCODE}-unsigned.apk"
+          aapt=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt
+          badging=$($aapt dump badging "$apk")
+          printf '%s\n' "$badging" | sed -n '1,3p'
+          # Version de l'APK = version de la fiche (nom compris).
+          vername=$(sed -n 's/^  - versionName: //p' fdroid/$APPID.yml | tail -1)
+          case "$badging" in
+            *"versionCode='$VERCODE' versionName='$vername'"*) echo "Version $vername ($VERCODE) conforme à la fiche" ;;
+            *) echo "::error::Version de l'APK différente de la fiche ($vername / $VERCODE)"; exit 1 ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fdroid-build
+          path: |
+            fdroid-*.apk
+            /home/vagrant/logs/
+          if-no-files-found: ignore

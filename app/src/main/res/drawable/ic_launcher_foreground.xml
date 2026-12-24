@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône « Néon Volt » : chrono vert fluo avec un éclair, sur fond aubergine. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Halo néon (traits plus larges et transparents) -->
+    <path
+        android:strokeColor="#39FF14"
+        android:strokeAlpha="0.28"
+        android:strokeWidth="11"
+        android:fillColor="#00000000"
+        android:pathData="M54,40a19,19 0,1 1,0 38a19,19 0,1 1,0 -38z" />
+    <path
+        android:fillColor="#39FF14"
+        android:fillAlpha="0.28"
+        android:pathData="M47,27h14a2,2 0,0 1,2 2v6a2,2 0,0 1,-2 2h-14a2,2 0,0 1,-2 -2v-6a2,2 0,0 1,2 -2z" />
+    <path
+        android:strokeColor="#39FF14"
+        android:strokeAlpha="0.28"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:fillColor="#39FF14"
+        android:fillAlpha="0.28"
+        android:pathData="M58,44L46,61H54L51,74L63,57H55Z" />
+    <!-- Bouton du chrono -->
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M50,29h8a2,2 0,0 1,2 2v2a2,2 0,0 1,-2 2h-8a2,2 0,0 1,-2 -2v-2a2,2 0,0 1,2 -2z" />
+    <!-- Cadran (anneau) -->
+    <path
+        android:strokeColor="#39FF14"
+        android:strokeWidth="5"
+        android:fillColor="#00000000"
+        android:pathData="M54,40a19,19 0,1 1,0 38a19,19 0,1 1,0 -38z" />
+    <!-- Éclair -->
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M58,44L46,61H54L51,74L63,57H55Z" />
+</vector>

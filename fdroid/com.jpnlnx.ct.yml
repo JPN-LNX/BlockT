@@ -1,0 +1,26 @@
+Categories:
+  - Sports & Health
+  - Workout
+License: GPL-3.0-or-later
+AuthorName: JPN
+SourceCode: https://github.com/JPN-LNX/BlockT
+IssueTracker: https://github.com/JPN-LNX/BlockT/issues
+Donate: https://github.com/sponsors/JPN-LNX
+
+AutoName: BlockT
+
+RepoType: git
+Repo: https://github.com/JPN-LNX/BlockT.git
+
+Builds:
+  - versionName: 1.2.0
+    versionCode: 61
+    commit: v1.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.2.0
+CurrentVersionCode: 61

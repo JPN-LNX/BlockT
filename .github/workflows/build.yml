@@ -1,0 +1,101 @@
+name: Build APK
+
+on:
+  push:
+    branches-ignore: [apk]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Tests de la génération de séance
+        run: ./gradlew --no-daemon :core:test
+
+      - name: Tests de l'application (sauvegardes)
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest
+
+      # Clé de signature stockée dans les secrets du dépôt (Settings > Secrets and variables > Actions) :
+      # CT_KEYSTORE_BASE64 (fichier .keystore encodé en base64) et CT_KEYSTORE_PASSWORD.
+      - name: Clé de signature
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            # Sans clé, l'APK est construit (vérification du build) mais ni signé ni publié.
+            echo "::warning::Secret CT_KEYSTORE_BASE64 absent : APK non signé, non publié. Voir le README."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "CT_KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          echo "SIGNED=true" >> "$GITHUB_ENV"
+
+      - name: Compatibilité Android (lint NewApi)
+        run: ./gradlew --no-daemon :app:lintDebug
+
+      - name: Construction de l'APK
+        env:
+          CT_KEYSTORE_PASSWORD: ${{ secrets.CT_KEYSTORE_PASSWORD }}
+        run: ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Renommer l'APK
+        if: env.SIGNED == 'true'
+        run: cp app/build/outputs/apk/release/app-release.apk "BlockT-build.${{ github.run_number }}.apk"
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - uses: actions/upload-artifact@v4
+        if: env.SIGNED == 'true'
+        with:
+          name: BlockT-build.${{ github.run_number }}
+          path: BlockT-*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rapports-tests
+          path: |
+            core/build/reports/tests/
+            app/build/reports/tests/
+
+      # Dernier APK construit, seul sur la branche « apk » (écrasée à chaque build), en morceaux.
+      - name: Publier l'APK sur la branche apk
+        if: env.SIGNED == 'true'
+        run: |
+          mkdir out
+          # GitHub refuse les fichiers de plus de 100 Mo dans git : l'APK est découpé en morceaux de 90 Mo
+          # (à recoller avec « cat BlockT-x.apk.part-* > BlockT-x.apk »). La release garde l'APK entier.
+          for f in BlockT-*.apk; do split -b 90m "$f" "out/$f.part-"; done
+          cd out
+          git init -q -b apk
+          git add .
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "BlockT build ${{ github.run_number }} (${{ github.ref_name }})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk
+
+      # Chaque build est publié en release (préversion hors de main) : lien de téléchargement direct de l'APK.
+      - name: Publier la release
+        if: github.event_name == 'push' && env.SIGNED == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          # Tags « build-N » : les tags « vX.Y.Z » sont réservés aux versions publiées sur F-Droid.
+          tag_name: build-${{ github.run_number }}
+          name: BlockT build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          files: BlockT-*.apk
+          body: APK de l'application BlockT. Sur le téléphone, ouvrez le fichier .apk et autorisez l'installation depuis cette source.

@@ -1,0 +1,101 @@
+[
+ {
+  "name": "v1",
+  "version": 1,
+  "from": "CT-1.0.3",
+  "identityHash": "caceb97e72bff0b292fe37909017c811",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `lastDone` INTEGER)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL)"
+  ]
+ },
+ {
+  "name": "v2",
+  "version": 2,
+  "from": "CT-1.0.6",
+  "identityHash": "0a387dec8ca9cf5eb6e0a18a6a5b2b9c",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL)"
+  ]
+ },
+ {
+  "name": "v3",
+  "version": 3,
+  "from": "CT-1.0.6",
+  "identityHash": "0a387dec8ca9cf5eb6e0a18a6a5b2b9c",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL)"
+  ]
+ },
+ {
+  "name": "v4",
+  "version": 4,
+  "from": "CT-1.0.31",
+  "identityHash": "a8158992923ffdc75a1619ef8ae215d1",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL)"
+  ]
+ },
+ {
+  "name": "v5",
+  "version": 5,
+  "from": "CT-1.0.35",
+  "identityHash": "bb89c99c0c500b11f8ccc37b43a458f0",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0, `block` TEXT NOT NULL DEFAULT 'circuit')",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL)"
+  ]
+ },
+ {
+  "name": "v6",
+  "version": 6,
+  "from": "BlockT-build.57",
+  "identityHash": "ed65aa555d0cb37a287da22c62311392",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0, `block` TEXT NOT NULL DEFAULT 'circuit', `tooHard` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL, `rpe` INTEGER, `rounds` TEXT)"
+  ]
+ },
+ {
+  "name": "v7",
+  "version": 7,
+  "from": "BlockT-build.70",
+  "identityHash": "7a863abf0575eb14b281d3262b3e1949",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0, `block` TEXT NOT NULL DEFAULT 'circuit', `tooHard` INTEGER NOT NULL DEFAULT 0, `pattern` TEXT NOT NULL DEFAULT 'none', `pattern2` TEXT NOT NULL DEFAULT 'none')",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL, `rpe` INTEGER, `rounds` TEXT)"
+  ]
+ },
+ {
+  "name": "v8-build95",
+  "version": 8,
+  "from": "BlockT-build.95",
+  "identityHash": "9900cb7c144619eb9c35d4d63967d617",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0, `block` TEXT NOT NULL DEFAULT 'circuit', `tooHard` INTEGER NOT NULL DEFAULT 0, `pattern` TEXT NOT NULL DEFAULT 'none', `pattern2` TEXT NOT NULL DEFAULT 'none', `mob` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL, `rpe` INTEGER, `rounds` TEXT)"
+  ]
+ },
+ {
+  "name": "v8",
+  "version": 8,
+  "from": "BlockT-build.96",
+  "identityHash": "671df7c26dfb987626567efda2edfa29",
+  "tables": [
+   "CREATE TABLE IF NOT EXISTS `exercises` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `zone` INTEGER NOT NULL, `level` INTEGER NOT NULL, `cues` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, `halfway` INTEGER NOT NULL DEFAULT 1, `lastDone` INTEGER, `favorite` INTEGER NOT NULL DEFAULT 0, `block` TEXT NOT NULL DEFAULT 'circuit', `tooHard` INTEGER NOT NULL DEFAULT 0, `pattern` TEXT NOT NULL DEFAULT 'none', `pattern2` TEXT NOT NULL DEFAULT 'none', `mob` INTEGER NOT NULL DEFAULT 0)",
+   "CREATE TABLE IF NOT EXISTS `favorites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `planJson` TEXT NOT NULL)",
+   "CREATE TABLE IF NOT EXISTS `sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `activeSec` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `planJson` TEXT NOT NULL, `doneJson` TEXT NOT NULL, `rpe` INTEGER, `rounds` TEXT, `forTimes` TEXT)"
+  ]
+ }
+]
