@@ -419,7 +419,8 @@ class SessionGenerator(private val random: Random = Random.Default) {
     /**
      * Hauteur des sangles dans chaque bloc du circuit, pour régler les sangles le moins souvent possible : un exercice
      * aux sangles reprend la hauteur de l'exercice aux sangles qui le précède dans le bloc, quand son matériel, sa
-     * zone, son niveau et la rotation laissent le choix (ces règles passent avant). Sinon, il prend la hauteur qui
+     * zone, son niveau et la rotation laissent le choix (ces règles passent avant ; la hauteur passe avant les moins
+     * récents). Sinon, il prend la hauteur qui
      * laisse le plus de choix aux places Sangles suivantes du bloc.
      */
     internal class HeightPlan(
@@ -623,11 +624,12 @@ class SessionGenerator(private val random: Random = Random.Default) {
      * Un exercice marqué « Trop dur » ou « Trop facile » (premier appui) n'est gardé qu'une fois sur 4 quand il y a d'autres choix.
      */
     private fun choose(candidates: List<Exercise>, rotation: Rotation, prefer: ((List<Exercise>) -> List<Exercise>)? = null): Exercise {
-        val pool = candidates.filter { !it.lessOften || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
+        val all = candidates.filter { !it.lessOften || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
+        // [prefer] (hauteur des sangles) passe avant les moins récents (choix de JPN du 25 décembre 2026) ; la séance
+        // précédente reste écartée en amont, par la rotation.
+        val pool = prefer?.invoke(all)?.ifEmpty { all } ?: all
         val oldest = pool.minOf { rotation.lastDone[it.id] ?: Long.MIN_VALUE }
-        val ties = pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }
-        // [prefer] (hauteur des sangles) départage seulement les exercices les moins récents.
-        return (prefer?.invoke(ties)?.ifEmpty { ties } ?: ties).random(random)
+        return pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }.random(random)
     }
 
     /**
