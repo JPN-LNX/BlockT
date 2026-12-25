@@ -518,4 +518,35 @@
     <string name="big_display">Large display</string>
     <string name="big_display_help">Timer and exercise name readable from 2 to 3 m, phone on the floor</string>
     <string name="resume_in">Resuming</string>
+    <string name="quiet_mode">Apartment mode (no jumping)</string>
+    <string name="quiet_mode_help">Leaves out jumps and impacts (jump, hop, burpee, skater, running on the spot…), warm-up included</string>
+    <string name="quiet_short">No jumping</string>
+    <string name="gear_title">Equipment to set out</string>
+    <string name="gear_dumbbells">Dumbbells</string>
+    <string name="gear_kettlebell">Kettlebell</string>
+    <string name="gear_bar">Pull-up bar</string>
+    <string name="gear_band">Band, attached to the bar</string>
+    <string name="gear_straps">Suspension straps</string>
+    <string name="gear_straps_low">Suspension straps, set low to start</string>
+    <string name="gear_straps_mid">Suspension straps, set mid-height to start</string>
+    <string name="gear_straps_high">Suspension straps, set high to start</string>
+    <string name="pull_push_ratio">Pulls %1$d · pushes %2$d: %3$s pull for 1 push</string>
+    <string name="pull_push_no_push">Pulls %1$d · no push yet</string>
+    <string name="pull_push_help">Pull = horizontal and vertical pulls; push = horizontal and vertical pushes. Aim for about 1 to 1.</string>
+    <string name="csv_export">Export history (CSV)</string>
+    <string name="csv_export_help">One row per workout (date, format, duration, RPE, exercises), to open in a spreadsheet. Not a backup: it cannot be restored.</string>
+    <string name="msg_csv_exported">History exported: %1$d workouts</string>
+    <string name="backup_folder">Folder: %1$s</string>
+    <string name="backup_folder_downloads">Downloads/BlockT</string>
+    <string name="backup_folder_choose">Choose a folder</string>
+    <string name="backup_folder_reset">Back to Downloads</string>
+    <string name="backup_folder_help">For example a Syncthing folder or an SD card, to keep a copy off the phone. If the folder can no longer be reached, the copy goes to Downloads/BlockT.</string>
+    <string name="auto_backups_title">Weekly copies</string>
+    <string name="format_endurance">Easy endurance</string>
+    <string name="format_endurance_help">Long efforts (90 s) of easy exercises (levels 1-2), linked without breaks: active recovery</string>
+    <string name="source_note_endurance">The NSCA reference describes aerobic endurance training: long efforts at moderate intensity. BlockT applies this principle to a circuit of easy exercises rather than to running or cycling.</string>
+    <string name="pros_endurance">Moves the whole body for a long time without exhaustion. Good for recovery days, beginners and returning after a break. Works the joints and breathing gently.</string>
+    <string name="cons_endurance">Little strength gain, since the exercises stay easy. Long efforts can feel monotonous. Not a substitute for real cardio work (running, cycling, swimming).</string>
+    <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · no break</string>
+    <string name="endurance_no_pause">no break between blocks</string>
 </resources>

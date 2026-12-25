@@ -49,6 +49,11 @@ enum class WorkoutFormat {
     MOBILITY,
     /** For Time : chaque bloc de 4 exercices fait 3 fois le plus vite possible, plafond de 10 min, « Fait » à chaque exercice. */
     FOR_TIME,
+    /**
+     * Endurance douce : efforts longs (60 à 120 s, 90 s de base) d'exercices faciles (niveaux 1-2), enchaînés par la
+     * transition sans pause, en blocs de 4 (haut, bas, core, full body) ; une récupération active.
+     */
+    ENDURANCE,
 }
 
 /** Format tel que l'utilisateur le choisit : un [WorkoutFormat], ou Movement Pattern (qui joue au format circuit). */
@@ -62,7 +67,8 @@ enum class FormatKey(val format: WorkoutFormat) {
     HIIT(WorkoutFormat.HIIT),
     MOBILITY(WorkoutFormat.MOBILITY),
     FOR_TIME(WorkoutFormat.FOR_TIME),
-    MOVEMENT_PATTERN(WorkoutFormat.CIRCUIT);
+    MOVEMENT_PATTERN(WorkoutFormat.CIRCUIT),
+    ENDURANCE(WorkoutFormat.ENDURANCE);
 
     companion object {
         fun of(format: WorkoutFormat): FormatKey = entries.first { it != MOVEMENT_PATTERN && it.format == format }
@@ -88,7 +94,7 @@ object FormatPresets {
     /** Réglages de base de la version 1 (21 décembre 2026, 45 s d'effort), pour passer ceux restés tels quels à la version 2. */
     fun baseV1(key: FormatKey): FormatTiming = when (key) {
         FormatKey.CIRCUIT -> FormatTiming(45, 45, 15, 75, forceEnabled = false, amrapMinutes = 10)
-        FormatKey.HIIT, FormatKey.MOBILITY -> base(key)
+        FormatKey.HIIT, FormatKey.MOBILITY, FormatKey.ENDURANCE -> base(key)
         else -> base(key).copy(effortSec = 45)
     }
 
@@ -112,6 +118,8 @@ object FormatPresets {
         // 45 s / 15 s, pas de pause : 4 tours complets de 9 exercices.
         FormatKey.MOVEMENT_PATTERN -> FormatTiming(45, SessionSettings.MOVEMENT_EFFORT_SEC, SessionSettings.MOVEMENT_TRANSITION_SEC, 0,
             forceEnabled = false, amrapMinutes = 10)
+        // 90 s d'effort, 15 s de transition, pas de pause : 5 blocs de 4 exercices faciles (20 exercices).
+        FormatKey.ENDURANCE -> FormatTiming(45, SessionSettings.ENDURANCE_EFFORT_SEC, 15, 0, forceEnabled = false, amrapMinutes = 10)
     }
 }
 
@@ -309,6 +317,12 @@ data class Exercise(
 
     val isHard: Boolean get() = level >= 3
 
+    /**
+     * Saut ou impact au sol, écarté en mode appartement : jump, hop, burpee, sprawl, squat thrust, skater (hors
+     * Skater Squat), course sur place (hors suspendu à la barre), butt kicks, shuffle (hors Lateral Shuffle Push-Up), sprinter start.
+     */
+    val impact: Boolean get() = IMPACT.containsMatchIn(name) && !NOT_IMPACT.containsMatchIn(name)
+
     /** Clé de comparaison des noms : « Spiderman Push-Ups » et « Spider-Man Push-Ups » sont le même exercice. */
     val key: String get() = nameKey(name)
     val isBar: Boolean get() = category == Category.BAR
@@ -333,6 +347,10 @@ data class Exercise(
     companion object {
         const val TOO_HARD_LESS = 1
         const val TOO_HARD_EXCLUDED = 2
+
+        /** Mots d'un exercice à saut ou impact (mode appartement). */
+        val IMPACT = Regex("jump|\\bhops?\\b|burpee|sprawl|squat thrust|skater|running|butt kicks|shuffle|sprinter start", RegexOption.IGNORE_CASE)
+        val NOT_IMPACT = Regex("skater squat|hanging running|shuffle push", RegexOption.IGNORE_CASE)
         const val TOO_EASY_LESS = -1
         const val TOO_EASY_EXCLUDED = -2
 
@@ -417,6 +435,8 @@ data class SessionSettings(
     val formatMemory: Map<FormatKey, FormatTiming> = emptyMap(),
     /** Version des réglages de base par format déjà appliquée (0 : réglages enregistrés avant). */
     val formatDefaults: Int = 0,
+    /** Mode appartement : sauts et impacts écartés de la séance (voir [Exercise.impact]). */
+    val quiet: Boolean = false,
 ) {
     /** Format choisi, Movement Pattern compris. */
     val formatKey: FormatKey get() = if (movementPattern) FormatKey.MOVEMENT_PATTERN else FormatKey.of(format)
@@ -463,8 +483,12 @@ data class SessionSettings(
         }
     }
 
-    /** Niveau de l'exercice permis par la semaine du programme (deload : pas de niveau 4 hors échauffement). */
-    fun allowsLevel(e: Exercise): Boolean = e.category.isRoutine || e.level <= (program?.maxLevel ?: 4)
+    /**
+     * Exercice permis par la séance : niveau autorisé par la semaine du programme (deload : pas de niveau 4 hors
+     * échauffement), et sans saut ni impact en mode appartement (échauffement compris).
+     */
+    fun allows(e: Exercise): Boolean =
+        (e.category.isRoutine || e.level <= (program?.maxLevel ?: 4)) && !(quiet && e.impact)
 
     /** Pyramide de la semaine du programme : niveaux décalés vers le haut, plafonnés en deload. */
     fun programLevels(levels: List<Int>): List<Int> =
@@ -518,6 +542,20 @@ data class SessionSettings(
     /** Format Mobilité : ni échauffement ni retour au calme en plus, ni bloc force. */
     val mobility: Boolean get() = format == WorkoutFormat.MOBILITY && !movementPattern
 
+    /** Format Endurance douce. */
+    val endurance: Boolean get() = format == WorkoutFormat.ENDURANCE && !movementPattern
+
+    /**
+     * Endurance douce : niveaux 1-2 seulement (comme Light Training), pas de pause entre blocs, pas de bloc force,
+     * effort entre 60 et 120 s.
+     */
+    fun withEnduranceLocks(): SessionSettings = if (!endurance) this else copy(
+        circuitMode = CircuitMode.LIGHT,
+        pauseSec = 0,
+        forceEnabled = false,
+        effortSec = effortSec.coerceIn(ENDURANCE_EFFORT_MIN, ENDURANCE_EFFORT_MAX),
+    )
+
     /** Bloc force réellement joué : seulement en format circuit. */
     val forceActive: Boolean get() = forceEnabled && format == WorkoutFormat.CIRCUIT
 
@@ -533,6 +571,10 @@ data class SessionSettings(
         const val FORMAT_DEFAULTS = 2
         const val MOVEMENT_EFFORT_SEC = 50
         const val MOVEMENT_TRANSITION_SEC = 15
+        /** Endurance douce : effort de base, et plage du curseur (pas de 15 s). */
+        const val ENDURANCE_EFFORT_SEC = 90
+        const val ENDURANCE_EFFORT_MIN = 60
+        const val ENDURANCE_EFFORT_MAX = 120
     }
 }
 

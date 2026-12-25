@@ -516,4 +516,35 @@
     <string name="big_display">عرض كبير</string>
     <string name="big_display_help">المؤقت واسم التمرين مقروءان من 2 إلى 3 م والهاتف على الأرض</string>
     <string name="resume_in">استئناف</string>
+    <string name="quiet_mode">وضع الشقة (بدون قفز)</string>
+    <string name="quiet_mode_help">يستبعد القفز والارتطام (jump وhop وburpee وskater والجري في المكان…)، بما في ذلك الإحماء</string>
+    <string name="quiet_short">بدون قفز</string>
+    <string name="gear_title">المعدات المطلوب تجهيزها</string>
+    <string name="gear_dumbbells">دمبلز</string>
+    <string name="gear_kettlebell">كيتلبل</string>
+    <string name="gear_bar">عقلة</string>
+    <string name="gear_band">شريط مطاطي، مثبت على العقلة</string>
+    <string name="gear_straps">أحزمة التعليق</string>
+    <string name="gear_straps_low">أحزمة التعليق، منخفضة في البداية</string>
+    <string name="gear_straps_mid">أحزمة التعليق، على ارتفاع متوسط في البداية</string>
+    <string name="gear_straps_high">أحزمة التعليق، مرتفعة في البداية</string>
+    <string name="pull_push_ratio">سحب %1$d · دفع %2$d: %3$s سحب مقابل 1 دفع</string>
+    <string name="pull_push_no_push">سحب %1$d · لا دفع حتى الآن</string>
+    <string name="pull_push_help">السحب = السحب الأفقي والعمودي؛ الدفع = الدفع الأفقي والعمودي. الهدف نحو 1 مقابل 1.</string>
+    <string name="csv_export">تصدير السجل (CSV)</string>
+    <string name="csv_export_help">سطر لكل حصة (التاريخ، الصيغة، المدة، RPE، التمارين) لفتحه في جدول بيانات. ليس نسخة احتياطية ولا يمكن استعادته.</string>
+    <string name="msg_csv_exported">تم تصدير السجل: %1$d حصة</string>
+    <string name="backup_folder">المجلد: %1$s</string>
+    <string name="backup_folder_downloads">التنزيلات/BlockT</string>
+    <string name="backup_folder_choose">اختيار مجلد</string>
+    <string name="backup_folder_reset">العودة إلى التنزيلات</string>
+    <string name="backup_folder_help">مثل مجلد Syncthing أو بطاقة SD للاحتفاظ بنسخة خارج الهاتف. إذا تعذر الوصول إلى المجلد، تُحفظ النسخة في التنزيلات/BlockT.</string>
+    <string name="auto_backups_title">النسخ الأسبوعية</string>
+    <string name="format_endurance">تحمّل خفيف</string>
+    <string name="format_endurance_help">جهود طويلة (90 ث) لتمارين سهلة (المستويان 1-2) متتالية بلا استراحة: تعافٍ نشط</string>
+    <string name="source_note_endurance">يصف مرجع NSCA تدريب التحمّل الهوائي: جهود طويلة بشدة معتدلة. يطبّق BlockT هذا المبدأ على دائرة من التمارين السهلة بدلًا من الجري أو الدراجة.</string>
+    <string name="pros_endurance">يحرّك الجسم كله لفترة طويلة دون إنهاك. مناسب لأيام التعافي والمبتدئين والعودة بعد انقطاع. يعمل بلطف على المفاصل والتنفس.</string>
+    <string name="cons_endurance">مكسب قليل في القوة لأن التمارين تبقى سهلة. قد تبدو الجهود الطويلة رتيبة. لا يغني عن تدريب قلبي حقيقي (الجري، الدراجة، السباحة).</string>
+    <string name="endurance_rhythm">جهد %1$d ث · انتقال %2$d ث · بلا استراحة</string>
+    <string name="endurance_no_pause">لا استراحة بين الكتل</string>
 </resources>

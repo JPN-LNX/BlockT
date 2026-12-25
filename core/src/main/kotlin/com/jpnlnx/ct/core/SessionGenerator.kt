@@ -84,7 +84,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
             cooldownSec: Int = cooldownSeconds(settings),
         ): Int {
             val available = settings.totalMinutes * 60 - warmupSeconds(settings) - cooldownSec - forceSeconds
-            if (settings.format != WorkoutFormat.CIRCUIT) {
+            if (settings.format != WorkoutFormat.CIRCUIT && settings.format != WorkoutFormat.ENDURANCE) {
                 return (Formats.exerciseCount(settings, available) + BLOCK_SIZE - 1) / BLOCK_SIZE
             }
             if (settings.pauseSec == 0) {
@@ -167,7 +167,9 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val planLevel: Int get() = if (alternate) 0 else level
     }
 
-    fun generate(library: List<Exercise>, settings: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
+    fun generate(library: List<Exercise>, settingsIn: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
+        // Endurance douce : blocs de circuit sans pause, exercices faciles seulement.
+        val settings = settingsIn.withEnduranceLocks()
         if (settings.movementPattern) return generateMovementPattern(library, settings.withMovementPatternLocks(), rotation)
         if (settings.mobility) return Mobility.Generator(random).plan(library, settings, rotation)
         // Transitions allongées pour régler les sangles : comptées dans la durée totale (reprises sur les pauses). Si
@@ -188,7 +190,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val s = if (settings.selected.isEmpty()) settings.copy(split = mapOf(Equipment.BODYWEIGHT to 100)) else settings
         // Écarte les exercices dont tout le matériel n'est pas coché (ex. « Bar Band Assisted » sans élastique)
         // et ceux exclus par « Trop dur ».
-        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allowsLevel(it) }
+        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allows(it) }
         val zones = s.activeZones
         // Temps du retour au calme réservé seulement s'il y a des étirements dans la bibliothèque.
         val cooldownSec = if (available.any { it.category == Category.COOLDOWN }) cooldownSeconds(s) else 0
@@ -246,8 +248,8 @@ class SessionGenerator(private val random: Random = Random.Default) {
                     actual[p.equipment] = (actual[p.equipment] ?: 0) + 1
                 }
         }
-        val warm = if (s.warmup) warmup(exercises, rotation) else emptyList()
         val main = planned
+        val warm = if (s.warmup) warmup(exercises, rotation, (force + main).map { it.exercise }) else emptyList()
         val worked = force + main
         return WorkoutPlan(
             settings = s,
@@ -265,13 +267,13 @@ class SessionGenerator(private val random: Random = Random.Default) {
      * PULL_H, ROTATION, LUNGE, PUSH_V, CARRY), puis retour au calme. Pas de bloc force.
      */
     private fun generateMovementPattern(library: List<Exercise>, s: SessionSettings, rotation: Rotation): WorkoutPlan {
-        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allowsLevel(it) }
+        val available = library.filter { it.availableWith(s.selected) && !it.excluded && s.allows(it) }
         val cooldownSec = if (available.any { it.category == Category.COOLDOWN }) cooldownSeconds(s) else 0
         val rounds = MovementPatternGenerator(random).rounds(available, s, rotation, cooldownSec)
         val worked = rounds.flatten().map { it.exercise.zone }
         return WorkoutPlan(
             settings = s,
-            warmup = if (s.warmup) warmup(available, rotation) else emptyList(),
+            warmup = if (s.warmup) warmup(available, rotation, rounds.flatten().map { it.exercise }) else emptyList(),
             blocks = rounds,
             cooldown = if (cooldownSec > 0) cooldown(available, worked, cooldownSec, rotation) else emptyList(),
         )
@@ -706,12 +708,19 @@ class SessionGenerator(private val random: Random = Random.Default) {
 
     /**
      * Échauffement : 10 exercices de la catégorie Échauffement couvrant les 4 zones,
-     * les mobilisations douces (niveau 1) d'abord, les plus dynamiques ensuite.
+     * les mobilisations douces (niveau 1) d'abord, les plus dynamiques ensuite. Accordé à la séance : parmi les
+     * échauffements hors séance précédente, ceux qui préparent les articulations les plus sollicitées par [worked]
+     * passent avant les autres (voir [WarmupFocus]), les moins récents d'abord dans chaque groupe.
      */
-    fun warmup(exercises: List<Exercise>, rotation: Rotation = Rotation.NONE): List<Exercise> {
+    fun warmup(exercises: List<Exercise>, rotation: Rotation = Rotation.NONE, worked: List<Exercise> = emptyList()): List<Exercise> {
+        val focus = WarmupFocus.main(worked)
         val ordered = exercises.filter { it.category == Category.WARMUP && !it.excluded }
             .shuffled(random)
-            .sortedWith(compareBy({ it.id in rotation.recentIds }, { rotation.lastDone[it.id] ?: Long.MIN_VALUE }))
+            .sortedWith(compareBy(
+                { it.id in rotation.recentIds },
+                { focus.isNotEmpty() && WarmupFocus.prepares(it).none(focus::contains) },
+                { rotation.lastDone[it.id] ?: Long.MIN_VALUE },
+            ))
         val picked = mutableListOf<Exercise>()
         for (z in Zone.entries) ordered.firstOrNull { it.zone == z }?.let(picked::add)
         picked += ordered.filter { it !in picked }.take(WARMUP_COUNT - picked.size)
@@ -729,7 +738,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val used = (plan.force + plan.blockExercises).map { it.exercise.key }.toSet()
         val eqs = if (current.complement) listOf(Equipment.BODYWEIGHT) else selected
         val zones = plan.settings.activeZones
-        val pool = library.filter { e -> e.forForceBlock && e.zone in zones && e.availableWith(selected) && !e.excluded && plan.settings.allowsLevel(e) && e.key !in used && eqs.any { it.accepts(e) } }
+        val pool = library.filter { e -> e.forForceBlock && e.zone in zones && e.availableWith(selected) && !e.excluded && plan.settings.allows(e) && e.key !in used && eqs.any { it.accepts(e) } }
             .filter { !(it.unilateral && ForceBlock.unilateralTakenAround(plan.force, index)) }
         val movement = Movement.of(current.exercise)
         val candidates = pool.filter { Movement.of(it) == movement }.ifEmpty { pool }
@@ -759,7 +768,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
             })
         }
         val selected = plan.settings.selected
-        val exercises = library.filter { it.availableWith(selected) && !it.excluded && plan.settings.allowsLevel(it) }
+        val exercises = library.filter { it.availableWith(selected) && !it.excluded && plan.settings.allows(it) }
         // Pyramide : même zone et niveau du bloc ; à défaut, niveau voisin (en dessous d'abord).
         // Alternance (ou séance d'avant la pyramide) : même zone et même difficulté.
         val level = current.targetLevel

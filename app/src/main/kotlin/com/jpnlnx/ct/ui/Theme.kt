@@ -213,6 +213,7 @@ fun formatRes(f: WorkoutFormat) = when (f) {
     WorkoutFormat.HIIT -> R.string.format_hiit
     WorkoutFormat.MOBILITY -> R.string.format_mobility
     WorkoutFormat.FOR_TIME -> R.string.format_for_time
+    WorkoutFormat.ENDURANCE -> R.string.format_endurance
 }
 
 fun formatHelpRes(f: WorkoutFormat) = when (f) {
@@ -224,6 +225,7 @@ fun formatHelpRes(f: WorkoutFormat) = when (f) {
     WorkoutFormat.HIIT -> R.string.format_hiit_help
     WorkoutFormat.MOBILITY -> R.string.format_mobility_help
     WorkoutFormat.FOR_TIME -> R.string.format_for_time_help
+    WorkoutFormat.ENDURANCE -> R.string.format_endurance_help
 }
 
 fun circuitModeRes(m: CircuitMode) = when (m) {

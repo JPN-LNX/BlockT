@@ -1,6 +1,7 @@
 package com.jpnlnx.ct.ui
 
 import android.app.Application
+import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,6 +28,7 @@ import com.jpnlnx.ct.core.Stats
 import com.jpnlnx.ct.core.WorkoutPlan
 import com.jpnlnx.ct.core.Zone
 import com.jpnlnx.ct.data.AppPrefs
+import com.jpnlnx.ct.data.AutoBackupFile
 import com.jpnlnx.ct.data.DuckingMode
 import com.jpnlnx.ct.data.ExerciseEntity
 import com.jpnlnx.ct.data.SessionEntity
@@ -547,9 +549,57 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Sauvegarde automatique hebdomadaire : activée, date et emplacement de la dernière. */
-    data class WeeklyBackupState(val enabled: Boolean, val last: Long?, val place: String?)
+    data class WeeklyBackupState(
+        val enabled: Boolean,
+        val last: Long?,
+        val place: String?,
+        /** Dossier choisi (nom lisible), null pour Téléchargements/BlockT. */
+        val folder: String? = null,
+    )
 
-    private fun weeklyBackupState() = WeeklyBackupState(prefs.weeklyBackup, prefs.lastWeeklyBackup, prefs.lastWeeklyBackupPlace)
+    private fun weeklyBackupState() = WeeklyBackupState(
+        prefs.weeklyBackup, prefs.lastWeeklyBackup, prefs.lastWeeklyBackupPlace,
+        prefs.backupFolder?.let { runCatching { repo.folderLabel(Uri.parse(it)) }.getOrNull() },
+    )
+
+    /** Sauvegardes hebdomadaires trouvées sur le téléphone, les plus récentes d'abord (restauration en un appui). */
+    private val _autoBackups = MutableStateFlow<List<AutoBackupFile>>(emptyList())
+    val autoBackups: StateFlow<List<AutoBackupFile>> = _autoBackups.asStateFlow()
+
+    /**
+     * Dossier de la sauvegarde hebdomadaire choisi avec le sélecteur d'Android (null : Téléchargements/BlockT). La
+     * permission d'écrire y est gardée ; une copie y est faite tout de suite.
+     */
+    fun setBackupFolder(tree: Uri?) {
+        val resolver = getApplication<Application>().contentResolver
+        val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        prefs.backupFolder?.let { old -> runCatching { resolver.releasePersistableUriPermission(Uri.parse(old), flags) } }
+        if (tree != null) runCatching { resolver.takePersistableUriPermission(tree, flags) }
+        prefs.backupFolder = tree?.toString()
+        // Nouvelle copie dans le nouvel emplacement.
+        prefs.lastWeeklyBackup = null
+        refreshWeeklyBackup()
+        launchDb {
+            repo.weeklyBackupIfDue()
+            refreshWeeklyBackup()
+        }
+    }
+
+    /** Export de l'historique en CSV dans le fichier choisi. */
+    fun exportCsv(uri: Uri) {
+        launchDb {
+            _message.value = try {
+                val n = repo.exportCsv(uri) { plan ->
+                    if (plan.movementPattern) str(R.string.format_movement_pattern) else str(formatRes(plan.format))
+                }
+                str(R.string.msg_csv_exported, n)
+            } catch (e: Exception) {
+                str(R.string.msg_export_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun csvFileName(): String = repo.backupFileName().removeSuffix(".json") + "-historique.csv"
 
     private val _weeklyBackup = MutableStateFlow(weeklyBackupState())
     val weeklyBackup: StateFlow<WeeklyBackupState> = _weeklyBackup.asStateFlow()
@@ -557,6 +607,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** Relit l'état (une sauvegarde a pu être écrite au lancement ou après une séance). */
     fun refreshWeeklyBackup() {
         _weeklyBackup.value = weeklyBackupState()
+        viewModelScope.launch { _autoBackups.value = runCatching { repo.weeklyBackups() }.getOrDefault(emptyList()) }
     }
 
     fun setWeeklyBackup(on: Boolean) {

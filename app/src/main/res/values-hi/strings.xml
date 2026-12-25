@@ -516,4 +516,35 @@
     <string name="big_display">बड़ा डिस्प्ले</string>
     <string name="big_display_help">फ़ोन ज़मीन पर रखा हो तो 2–3 मीटर से टाइमर और एक्सरसाइज़ का नाम पढ़ सकें</string>
     <string name="resume_in">फिर से शुरू</string>
+    <string name="quiet_mode">अपार्टमेंट मोड (बिना कूद)</string>
+    <string name="quiet_mode_help">कूद और झटके वाली एक्सरसाइज़ हटाता है (jump, hop, burpee, skater, जगह पर दौड़…), वार्म-अप सहित</string>
+    <string name="quiet_short">बिना कूद</string>
+    <string name="gear_title">तैयार रखने का सामान</string>
+    <string name="gear_dumbbells">डम्बल</string>
+    <string name="gear_kettlebell">केटलबेल</string>
+    <string name="gear_bar">पुल-अप बार</string>
+    <string name="gear_band">बैंड, बार से बंधा हुआ</string>
+    <string name="gear_straps">सस्पेंशन स्ट्रैप्स</string>
+    <string name="gear_straps_low">सस्पेंशन स्ट्रैप्स, शुरुआत में नीचे</string>
+    <string name="gear_straps_mid">सस्पेंशन स्ट्रैप्स, शुरुआत में बीच की ऊँचाई पर</string>
+    <string name="gear_straps_high">सस्पेंशन स्ट्रैप्स, शुरुआत में ऊपर</string>
+    <string name="pull_push_ratio">खींचना %1$d · धकेलना %2$d: 1 धकेलने पर %3$s खींचना</string>
+    <string name="pull_push_no_push">खींचना %1$d · अभी तक कोई धकेलना नहीं</string>
+    <string name="pull_push_help">खींचना = क्षैतिज और ऊर्ध्वाधर खींचना; धकेलना = क्षैतिज और ऊर्ध्वाधर धकेलना। लगभग 1:1 रखें।</string>
+    <string name="csv_export">इतिहास एक्सपोर्ट करें (CSV)</string>
+    <string name="csv_export_help">हर वर्कआउट की एक पंक्ति (तारीख, फ़ॉर्मेट, अवधि, RPE, एक्सरसाइज़), स्प्रेडशीट में खोलने के लिए। यह बैकअप नहीं है: इसे रीस्टोर नहीं किया जा सकता।</string>
+    <string name="msg_csv_exported">इतिहास एक्सपोर्ट हुआ: %1$d वर्कआउट</string>
+    <string name="backup_folder">फ़ोल्डर: %1$s</string>
+    <string name="backup_folder_downloads">डाउनलोड/BlockT</string>
+    <string name="backup_folder_choose">फ़ोल्डर चुनें</string>
+    <string name="backup_folder_reset">डाउनलोड पर वापस</string>
+    <string name="backup_folder_help">जैसे Syncthing फ़ोल्डर या SD कार्ड, ताकि फ़ोन से बाहर एक कॉपी रहे। अगर फ़ोल्डर तक पहुँच न हो, तो कॉपी डाउनलोड/BlockT में जाती है।</string>
+    <string name="auto_backups_title">साप्ताहिक कॉपियाँ</string>
+    <string name="format_endurance">हल्का एंड्योरेंस</string>
+    <string name="format_endurance_help">आसान एक्सरसाइज़ (लेवल 1-2) की लंबी मेहनत (90 सेकंड), बिना ब्रेक के: सक्रिय रिकवरी</string>
+    <string name="source_note_endurance">NSCA की संदर्भ पुस्तक एरोबिक एंड्योरेंस ट्रेनिंग बताती है: मध्यम तीव्रता पर लंबी मेहनत। BlockT यह सिद्धांत दौड़ने या साइकिल के बजाय आसान एक्सरसाइज़ के सर्किट पर लागू करता है।</string>
+    <string name="pros_endurance">बिना थके लंबे समय तक पूरे शरीर को चलाता है। रिकवरी के दिनों, शुरुआती लोगों और ब्रेक के बाद वापसी के लिए अच्छा। जोड़ों और साँस पर हल्का काम करता है।</string>
+    <string name="cons_endurance">एक्सरसाइज़ आसान रहने से ताक़त कम बढ़ती है। लंबी मेहनत एकरस लग सकती है। असली कार्डियो (दौड़, साइकिल, तैराकी) का विकल्प नहीं।</string>
+    <string name="endurance_rhythm">मेहनत %1$d सेकंड · ट्रांज़िशन %2$d सेकंड · बिना ब्रेक</string>
+    <string name="endurance_no_pause">ब्लॉकों के बीच कोई ब्रेक नहीं</string>
 </resources>

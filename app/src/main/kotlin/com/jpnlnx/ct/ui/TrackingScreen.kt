@@ -337,6 +337,18 @@ private fun StatsPanel(st: Insights, period: StatsPeriod, onPeriod: (StatsPeriod
             val pMax = st.patterns.values.max().coerceAtLeast(1)
             // Pas de % : un exercice à deux patterns compte deux fois.
             st.patterns.forEach { (p, n) -> HBar(p.displayName, n, pMax) }
+            // Équilibre tirage / poussée (principe 3 : autant de tirage que de poussée).
+            val pulls = (st.patterns[Pattern.PULL_H] ?: 0) + (st.patterns[Pattern.PULL_V] ?: 0)
+            val pushes = (st.patterns[Pattern.PUSH_H] ?: 0) + (st.patterns[Pattern.PUSH_V] ?: 0)
+            if (pulls + pushes > 0) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    if (pushes == 0) stringResource(R.string.pull_push_no_push, pulls)
+                    else stringResource(R.string.pull_push_ratio, pulls, pushes, "%.1f".format(pulls.toDouble() / pushes)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(stringResource(R.string.pull_push_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
         }
         if (st.most.isNotEmpty()) {
             ChartTitle(stringResource(R.string.most_drawn))

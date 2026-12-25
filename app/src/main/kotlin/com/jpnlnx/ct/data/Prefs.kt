@@ -146,6 +146,14 @@ class Prefs(private val context: Context) {
         get() = sp.getBoolean("weeklyBackup", true)
         set(value) = sp.edit().putBoolean("weeklyBackup", value).apply()
 
+    /**
+     * Dossier choisi pour la sauvegarde hebdomadaire (adresse d'arborescence du sélecteur d'Android, avec une
+     * permission gardée), null pour Téléchargements/BlockT. Propre au téléphone, hors sauvegarde JSON.
+     */
+    var backupFolder: String?
+        get() = sp.getString("backupFolder", null)
+        set(value) = sp.edit().putString("backupFolder", value).apply()
+
     /** Date de la dernière sauvegarde hebdomadaire (ms), null s'il n'y en a pas encore eu. */
     var lastWeeklyBackup: Long?
         get() = sp.getLong("lastWeeklyBackup", 0L).takeIf { it > 0 }

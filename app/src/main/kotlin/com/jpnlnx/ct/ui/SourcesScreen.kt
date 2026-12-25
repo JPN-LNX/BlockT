@@ -164,6 +164,7 @@ fun topicTitleRes(t: SourceTopic) = when (t) {
     SourceTopic.MOVEMENT_PATTERN -> R.string.format_movement_pattern
     SourceTopic.MOBILITY -> R.string.format_mobility
     SourceTopic.FOR_TIME -> R.string.format_for_time
+    SourceTopic.ENDURANCE -> R.string.format_endurance
     SourceTopic.FORCE_BLOCK -> R.string.sources_force_block
 }
 
@@ -177,6 +178,7 @@ private fun topicNoteRes(t: SourceTopic) = when (t) {
     SourceTopic.MOVEMENT_PATTERN -> R.string.source_note_movement_pattern
     SourceTopic.MOBILITY -> R.string.source_note_mobility
     SourceTopic.FOR_TIME -> R.string.source_note_for_time
+    SourceTopic.ENDURANCE -> R.string.source_note_endurance
     SourceTopic.FORCE_BLOCK -> R.string.source_note_force_block
 }
 
@@ -196,6 +198,7 @@ private fun topicProsRes(t: SourceTopic) = when (t) {
     SourceTopic.MOVEMENT_PATTERN -> R.string.pros_movement_pattern
     SourceTopic.MOBILITY -> R.string.pros_mobility
     SourceTopic.FOR_TIME -> R.string.pros_for_time
+    SourceTopic.ENDURANCE -> R.string.pros_endurance
     SourceTopic.FORCE_BLOCK -> R.string.pros_force_block
 }
 
@@ -209,5 +212,6 @@ private fun topicConsRes(t: SourceTopic) = when (t) {
     SourceTopic.MOVEMENT_PATTERN -> R.string.cons_movement_pattern
     SourceTopic.MOBILITY -> R.string.cons_mobility
     SourceTopic.FOR_TIME -> R.string.cons_for_time
+    SourceTopic.ENDURANCE -> R.string.cons_endurance
     SourceTopic.FORCE_BLOCK -> R.string.cons_force_block
 }

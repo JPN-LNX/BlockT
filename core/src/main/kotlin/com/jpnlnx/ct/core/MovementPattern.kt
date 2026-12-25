@@ -170,7 +170,7 @@ internal class MovementPatternGenerator(private val random: Random) {
         val used = plan.blockExercises.map { it.exercise.key }.toSet()
         val last = block == plan.blocks.lastIndex
         val place = Place(block, position, current.pattern, current.targetLevels, last)
-        val pool = library.filter { it.availableWith(selected) && !it.excluded && plan.settings.allowsLevel(it) && !it.category.isRoutine }
+        val pool = library.filter { it.availableWith(selected) && !it.excluded && plan.settings.allows(it) && !it.category.isRoutine }
         val byEq = options(pool, selected, place, used)
         if (byEq.isEmpty()) return null
         val all = byEq.flatMap { (eq, list) -> list.map { it to eq } }

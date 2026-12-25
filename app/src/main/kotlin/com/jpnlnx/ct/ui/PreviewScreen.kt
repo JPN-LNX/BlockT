@@ -40,6 +40,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.R
 import com.jpnlnx.ct.core.Category
+import com.jpnlnx.ct.core.Gear
+import com.jpnlnx.ct.core.StrapHeight
+import com.jpnlnx.ct.core.GearItem
 import com.jpnlnx.ct.core.Equipment
 import com.jpnlnx.ct.core.Exercise
 import com.jpnlnx.ct.core.Formats
@@ -72,6 +75,34 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { PlanSummary(p) }
+            // Matériel à sortir avant Démarrer (rien pour une séance au poids du corps).
+            val gear = Gear.of(p)
+            if (gear.items.isNotEmpty()) {
+                item {
+                    Panel {
+                        Text(stringResource(R.string.gear_title), fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(4.dp))
+                        gear.items.forEach { g ->
+                            Text(
+                                "• " + stringResource(
+                                    when (g) {
+                                        GearItem.DUMBBELLS -> R.string.gear_dumbbells
+                                        GearItem.KETTLEBELL -> R.string.gear_kettlebell
+                                        GearItem.PULLUP_BAR -> R.string.gear_bar
+                                        GearItem.BAND -> R.string.gear_band
+                                        GearItem.STRAPS -> when (gear.firstStraps) {
+                                            StrapHeight.LOW -> R.string.gear_straps_low
+                                            StrapHeight.MID -> R.string.gear_straps_mid
+                                            StrapHeight.HIGH -> R.string.gear_straps_high
+                                            else -> R.string.gear_straps
+                                        }
+                                    }
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
             if (p.warmup.isNotEmpty()) {
                 item {
                     Panel {
@@ -112,6 +143,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                     val level = block.firstOrNull()?.level ?: 0
                     val ctx = LocalContext.current
                     val title = if (p.movementPattern) stringResource(R.string.round_n, b + 1, p.blocks.size) else when (p.format) {
+                        WorkoutFormat.ENDURANCE -> stringResource(R.string.block_n, b + 1)
                         WorkoutFormat.CIRCUIT -> if (p.force.isNotEmpty()) stringResource(R.string.where_circuit_block_n, b + 1) else stringResource(R.string.block_n, b + 1)
                         WorkoutFormat.TABATA -> stringResource(R.string.block_n, b + 1) + " · " + stringResource(R.string.format_tabata)
                         WorkoutFormat.EMOM -> stringResource(R.string.block_n, b + 1) + " · " + stringResource(R.string.emom_block_detail)
@@ -184,6 +216,7 @@ fun PlanSummary(p: WorkoutPlan) {
         Text(
             if (p.movementPattern) stringResource(R.string.movement_pattern_rhythm, s.effortSec, s.transitionSec) else when (p.format) {
                 WorkoutFormat.CIRCUIT -> stringResource(R.string.rhythm_detail, s.effortSec, s.transitionSec, formatSeconds(s.pauseSec))
+                WorkoutFormat.ENDURANCE -> stringResource(R.string.endurance_rhythm, s.effortSec, s.transitionSec)
                 WorkoutFormat.TABATA -> stringResource(R.string.tabata_fixed)
                 WorkoutFormat.EMOM -> stringResource(R.string.format_emom_help)
                 WorkoutFormat.AMRAP -> stringResource(R.string.format_amrap_help)

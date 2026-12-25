@@ -516,4 +516,35 @@
     <string name="big_display">大字显示</string>
     <string name="big_display_help">手机放在地上时，2 到 3 米外也能看清计时和动作名称</string>
     <string name="resume_in">即将继续</string>
+    <string name="quiet_mode">公寓模式（不跳跃）</string>
+    <string name="quiet_mode_help">排除跳跃和冲击动作（jump、hop、burpee、skater、原地跑……），热身也包括在内</string>
+    <string name="quiet_short">不跳跃</string>
+    <string name="gear_title">需要准备的器材</string>
+    <string name="gear_dumbbells">哑铃</string>
+    <string name="gear_kettlebell">壶铃</string>
+    <string name="gear_bar">引体向上杆</string>
+    <string name="gear_band">弹力带，挂在杆上</string>
+    <string name="gear_straps">悬挂训练带</string>
+    <string name="gear_straps_low">悬挂训练带，开始时调低</string>
+    <string name="gear_straps_mid">悬挂训练带，开始时调到中间</string>
+    <string name="gear_straps_high">悬挂训练带，开始时调高</string>
+    <string name="pull_push_ratio">拉 %1$d 次 · 推 %2$d 次：每 1 次推对应 %3$s 次拉</string>
+    <string name="pull_push_no_push">拉 %1$d 次 · 还没有推</string>
+    <string name="pull_push_help">拉 = 水平拉和垂直拉；推 = 水平推和垂直推。目标约为 1 比 1。</string>
+    <string name="csv_export">导出历史记录（CSV）</string>
+    <string name="csv_export_help">每次训练一行（日期、形式、时长、RPE、动作），可用电子表格打开。这不是备份，无法恢复。</string>
+    <string name="msg_csv_exported">已导出历史记录：%1$d 次训练</string>
+    <string name="backup_folder">文件夹：%1$s</string>
+    <string name="backup_folder_downloads">下载/BlockT</string>
+    <string name="backup_folder_choose">选择文件夹</string>
+    <string name="backup_folder_reset">改回下载</string>
+    <string name="backup_folder_help">例如 Syncthing 文件夹或 SD 卡，以便在手机之外保留一份副本。若该文件夹无法访问，副本会保存到 下载/BlockT。</string>
+    <string name="auto_backups_title">每周副本</string>
+    <string name="format_endurance">轻松耐力</string>
+    <string name="format_endurance_help">简单动作（1-2 级）长时间练习（90 秒），连续进行不休息：主动恢复</string>
+    <string name="source_note_endurance">NSCA 的参考书介绍了有氧耐力训练：中等强度的长时间运动。BlockT 把这一原则用于简单动作组成的循环，而不是跑步或骑车。</string>
+    <string name="pros_endurance">长时间活动全身而不精疲力竭。适合恢复日、初学者和中断后重新开始。温和地锻炼关节和呼吸。</string>
+    <string name="cons_endurance">由于动作保持简单，力量提升有限。长时间练习可能显得单调。不能替代真正的有氧训练（跑步、骑车、游泳）。</string>
+    <string name="endurance_rhythm">运动 %1$d 秒 · 过渡 %2$d 秒 · 不休息</string>
+    <string name="endurance_no_pause">组间不休息</string>
 </resources>
