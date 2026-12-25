@@ -193,6 +193,8 @@ object PatternRules {
         "suspensionssplitjump" to Patterns(Pattern.LUNGE, Pattern.NONE), // Suspensions Split Jump
         "suspensionshamstringrunner" to Patterns(Pattern.HINGE, Pattern.NONE), // Suspensions Hamstring Runner
         "suspensionssinglelegsquattorow" to Patterns(Pattern.LUNGE, Pattern.PULL_H), // Suspensions Single-Leg Squat to Row
+        "suspensionsproneironcross" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Suspensions Prone Iron Cross
+        "suspensionssinglelegexcursion" to Patterns(Pattern.LUNGE, Pattern.NONE), // Suspensions Single-Leg Excursion
     )
 
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)

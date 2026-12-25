@@ -54,7 +54,8 @@ class LightModeTest {
     fun `sangles seules - pas assez de faciles, les sangles se repetent au lieu du poids du corps`() {
         val straps = mapOf(Equipment.STRAPS to 100)
         for (seed in 0 until 20) {
-            val plan = SessionGenerator(Random(seed)).generate(board, settings(straps, 60))
+            // 90 min : depuis les ajouts du 25 décembre 2026 (41 sangles faciles), 60 min ne manque plus de faciles.
+            val plan = SessionGenerator(Random(seed)).generate(board, settings(straps, 90))
             val list = plan.blockExercises
             assertTrue(list.size > board.count { it.category == Category.STRAPS && !it.isHard })
             assertTrue(list.map { it.exercise.name }.toString(), list.all { it.exercise.category == Category.STRAPS && !it.complement })
