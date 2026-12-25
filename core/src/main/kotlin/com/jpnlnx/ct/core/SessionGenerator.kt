@@ -527,10 +527,10 @@ class SessionGenerator(private val random: Random = Random.Default) {
 
     /**
      * Favorise les exercices faits il y a le plus longtemps (jamais faits en premier), le hasard départageant.
-     * Un exercice marqué « Trop dur » (premier appui) n'est gardé qu'une fois sur 4 quand il y a d'autres choix.
+     * Un exercice marqué « Trop dur » ou « Trop facile » (premier appui) n'est gardé qu'une fois sur 4 quand il y a d'autres choix.
      */
     private fun choose(candidates: List<Exercise>, rotation: Rotation): Exercise {
-        val pool = candidates.filter { it.tooHard < Exercise.TOO_HARD_LESS || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
+        val pool = candidates.filter { !it.lessOften || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
         val oldest = pool.minOf { rotation.lastDone[it.id] ?: Long.MIN_VALUE }
         return pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }.random(random)
     }

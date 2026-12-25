@@ -237,7 +237,7 @@ private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Uni
                 Tag(levelLabel(pe.exercise.level), color = if (pe.exercise.isHard) HardRed else EffortGreen)
                 if (pe.equipment != Equipment.BODYWEIGHT || pe.complement) Tag(pe.equipment.text(), color = Accent)
                 if (pe.exercise.favorite) Tag("★ " + stringResource(R.string.favorite_lower), color = Accent)
-                if (pe.exercise.tooHard > 0) Tag(stringResource(R.string.too_hard_less), color = TransitionOrange)
+                if (pe.exercise.lessOften) Tag(stringResource(R.string.too_hard_less), color = TransitionOrange)
                 if (pe.complement) Tag(stringResource(R.string.complement), color = TransitionOrange)
                 if (pe.section == Section.CIRCUIT && pe.level in 1..4 && pe.exercise.level !in pe.targetLevels) {
                     Tag(stringResource(R.string.level_requested, pe.level), color = TransitionOrange)

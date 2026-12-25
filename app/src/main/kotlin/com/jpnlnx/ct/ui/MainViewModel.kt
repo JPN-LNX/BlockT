@@ -440,12 +440,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Bouton « Trop dur » : premier appui, tiré moins souvent ; second appui, exclu. */
-    fun markTooHard(e: Exercise) {
+    fun markTooHard(e: Exercise) = markDifficulty(e, Exercise::afterTooHard)
+
+    /** Bouton « Trop facile » : premier appui, tiré moins souvent ; second appui, exclu. */
+    fun markTooEasy(e: Exercise) = markDifficulty(e, Exercise::afterTooEasy)
+
+    private fun markDifficulty(e: Exercise, next: (Int) -> Int) {
         launchDb {
             val current = repo.db.exercises().all().firstOrNull { it.id == e.id }?.tooHard ?: 0
-            val next = (current + 1).coerceAtMost(Exercise.TOO_HARD_EXCLUDED)
-            repo.setTooHard(e.id, next)
-            _message.value = str(if (next >= Exercise.TOO_HARD_EXCLUDED) R.string.msg_too_hard_excluded else R.string.msg_too_hard_less, e.name)
+            val value = next(current)
+            repo.setTooHard(e.id, value)
+            val excluded = e.copy(tooHard = value).excluded
+            _message.value = str(if (excluded) R.string.msg_too_hard_excluded else R.string.msg_too_hard_less, e.name)
         }
     }
 

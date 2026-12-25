@@ -266,7 +266,10 @@ data class Exercise(
     val favorite: Boolean = false,
     /** Bloc force ou circuit. Un échauffement reste toujours en circuit (il n'entre dans aucun des deux blocs). */
     val block: Block = Block.CIRCUIT,
-    /** Bouton « Trop dur » : 0 normal, 1 tiré moins souvent, 2 exclu des séances. */
+    /**
+     * Boutons « Trop dur » et « Trop facile », dans une même colonne (un exercice ne peut pas être les deux) :
+     * 0 normal ; Trop dur 1 tiré moins souvent, 2 exclu ; Trop facile -1 tiré moins souvent, -2 exclu.
+     */
     val tooHard: Int = 0,
     /** Schéma de mouvement principal (NONE pour un échauffement, un étirement ou un exercice d'isolation). */
     val pattern: Pattern = Pattern.NONE,
@@ -283,8 +286,13 @@ data class Exercise(
 
     val isForce: Boolean get() = block == Block.FORCE && !category.isRoutine
 
-    /** Exclu par un second appui sur « Trop dur ». */
-    val excluded: Boolean get() = tooHard >= TOO_HARD_EXCLUDED
+    /** Exclu par un second appui sur « Trop dur » ou sur « Trop facile ». */
+    val excluded: Boolean get() = tooHard >= TOO_HARD_EXCLUDED || tooHard <= TOO_EASY_EXCLUDED
+
+    /** Marqué « Trop dur » ou « Trop facile » au premier appui : gardé une fois sur 4 au tirage. */
+    val lessOften: Boolean get() = tooHard != 0 && !excluded
+
+    val markedTooEasy: Boolean get() = tooHard < 0
 
     /** Exercice proposé dans le bloc force : marqué Force et difficile (niveau 3-4). */
     val forForceBlock: Boolean get() = isForce && isHard
@@ -315,6 +323,14 @@ data class Exercise(
     companion object {
         const val TOO_HARD_LESS = 1
         const val TOO_HARD_EXCLUDED = 2
+        const val TOO_EASY_LESS = -1
+        const val TOO_EASY_EXCLUDED = -2
+
+        /** Valeur après un appui sur « Trop dur » : un exercice marqué « Trop facile » repart de 1. */
+        fun afterTooHard(current: Int): Int = if (current < 0) TOO_HARD_LESS else (current + 1).coerceAtMost(TOO_HARD_EXCLUDED)
+
+        /** Valeur après un appui sur « Trop facile » : un exercice marqué « Trop dur » repart de -1. */
+        fun afterTooEasy(current: Int): Int = if (current > 0) TOO_EASY_LESS else (current - 1).coerceAtLeast(TOO_EASY_EXCLUDED)
 
         fun nameKey(name: String): String = name.lowercase().filter { it.isLetterOrDigit() }
 

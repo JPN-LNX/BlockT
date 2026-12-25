@@ -243,6 +243,8 @@
     <string name="watch_video">वीडियो देखें</string>
     <string name="too_hard">बहुत कठिन</string>
     <string name="too_hard_again">बहुत कठिन (हटाएँ)</string>
+    <string name="too_easy">बहुत आसान</string>
+    <string name="too_easy_again">बहुत आसान (हटाएँ)</string>
     <string name="warmup">वार्म-अप</string>
     <string name="warmup_help">30 सेकंड के 10 एक्सरसाइज़, लगभग 5 मिनट</string>
     <string name="level_n">लेवल %1$d</string>
@@ -449,9 +451,9 @@
     <string name="cooldown_offer">विकल्प (छोड़ सकते हैं)</string>
     <string name="cooldown_off">बंद</string>
     <string name="cooldown_help">आख़िर में 3 से 4 मिनट: काम किए गए ज़ोन के हिसाब से 30 सेकंड के 4 से 6 स्ट्रेच।</string>
-    <string name="too_hard_title">\"बहुत कठिन\" एक्सरसाइज़</string>
+    <string name="too_hard_title">\"बहुत कठिन\" और \"बहुत आसान\" एक्सरसाइज़</string>
     <string name="too_hard_count">चिह्नित एक्सरसाइज़: %1$d</string>
-    <string name="too_hard_help">\"बहुत कठिन\" पर पहला टैप: एक्सरसाइज़ कम बार आएगा। दूसरा टैप: हटा दिया जाएगा। यहाँ से वापस लाएँ।</string>
+    <string name="too_hard_help">\"बहुत कठिन\" या \"बहुत आसान\" पर पहला टैप: एक्सरसाइज़ कम बार आएगा। दूसरा टैप: हटा दिया जाएगा। यहाँ से वापस लाएँ।</string>
     <string name="too_hard_empty">कोई एक्सरसाइज़ चिह्नित नहीं।</string>
     <string name="too_hard_less">कम बार आता है</string>
     <string name="too_hard_excluded">हटाया गया</string>

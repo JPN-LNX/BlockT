@@ -384,7 +384,7 @@ class Repository(private val context: Context) {
         }
     }
 
-    suspend fun setTooHard(id: Long, value: Int) = db.exercises().setTooHard(id, value.coerceIn(0, Exercise.TOO_HARD_EXCLUDED))
+    suspend fun setTooHard(id: Long, value: Int) = db.exercises().setTooHard(id, value.coerceIn(Exercise.TOO_EASY_EXCLUDED, Exercise.TOO_HARD_EXCLUDED))
 
     suspend fun addFavorite(name: String, plan: WorkoutPlan): Long =
         db.favorites().insert(FavoriteEntity(name = name, createdAt = System.currentTimeMillis(), planJson = plan.toJson()))

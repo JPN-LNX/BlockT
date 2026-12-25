@@ -25,9 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.R
-import com.jpnlnx.ct.core.Exercise
 
-/** Exercices marqués « Trop dur » : moins souvent tirés ou exclus, avec un bouton pour annuler. */
+/** Exercices marqués « Trop dur » ou « Trop facile » : moins souvent tirés ou exclus, avec un bouton pour annuler. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TooHardScreen(vm: MainViewModel, onBack: () -> Unit) {
@@ -50,10 +49,12 @@ fun TooHardScreen(vm: MainViewModel, onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(e.name)
+                        val ex = e.toModel()
                         Text(
-                            stringResource(if (e.tooHard >= Exercise.TOO_HARD_EXCLUDED) R.string.too_hard_excluded else R.string.too_hard_less),
+                            stringResource(if (ex.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
+                                stringResource(if (ex.excluded) R.string.too_hard_excluded else R.string.too_hard_less),
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (e.tooHard >= Exercise.TOO_HARD_EXCLUDED) DangerRed else TransitionOrange,
+                            color = if (ex.excluded) DangerRed else TransitionOrange,
                         )
                     }
                     TextButton(onClick = { vm.resetTooHard(e.id) }) { Text(stringResource(R.string.too_hard_reset)) }
