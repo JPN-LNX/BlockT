@@ -275,10 +275,10 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        /** v10 : info textuelle de l'exercice (bouton Info de la séance). */
+        /** v10 : info textuelle de l'exercice (bouton Info de la séance), ajoutée seulement si elle manque. */
         val MIGRATION_9_10 = object : Migration(9, 10) {
             override fun migrate(db: SupportSQLiteDatabase) {
-                Migrations.SQL_9_10.forEach(db::execSQL)
+                if ("info" !in columns(db, "exercises")) Migrations.SQL_9_10.forEach(db::execSQL)
             }
         }
 
