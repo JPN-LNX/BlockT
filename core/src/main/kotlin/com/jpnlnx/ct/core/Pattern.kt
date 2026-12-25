@@ -188,6 +188,11 @@ object PatternRules {
         "dumbbellcrosspunch" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Dumbbell Cross Punch
         "dumbbellcrossuppercut" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell Cross Uppercut
         "dumbbelldiagonalchop" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell Diagonal Chop
+        // 25 décembre 2026 : sangles ajoutées, schémas validés par JPN que les règles ne donnent pas.
+        "suspensionsclockpress" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Suspensions Clock Press
+        "suspensionssplitjump" to Patterns(Pattern.LUNGE, Pattern.NONE), // Suspensions Split Jump
+        "suspensionshamstringrunner" to Patterns(Pattern.HINGE, Pattern.NONE), // Suspensions Hamstring Runner
+        "suspensionssinglelegsquattorow" to Patterns(Pattern.LUNGE, Pattern.PULL_H), // Suspensions Single-Leg Squat to Row
     )
 
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)
