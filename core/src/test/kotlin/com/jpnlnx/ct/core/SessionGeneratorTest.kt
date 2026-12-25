@@ -216,7 +216,8 @@ class SessionGeneratorTest {
 
     @Test
     fun `seance sangles 40 - elastique 40 - barre 20 de 60 min sans pause - les parts sont tenues`() {
-        // 50 s / 15 s, pas de pause entre blocs : 13 blocs, 52 places ; 20 % de barre = 10 places.
+        // 50 s / 15 s, pas de pause entre blocs : 13 blocs, 52 places ; 20 % de barre = 10 places. Un bloc de moins
+        // (48 places, 10 de barre) quand les transitions allongées pour régler les sangles font trop dépasser la durée.
         val s = SessionSettings(
             split = mapOf(Equipment.STRAPS to 40, Equipment.BAND to 40, Equipment.PULLUP_BAR to 20),
             totalMinutes = 60, effortSec = 50, transitionSec = 15, pauseSec = 0, forceEnabled = false,
@@ -227,9 +228,9 @@ class SessionGeneratorTest {
             repeat(6) { session ->
                 val plan = gen.generate(board, s, Rotation.from(history, emptyMap()))
                 history.add(0, plan.blockExercises.map { it.exercise.id })
-                assertEquals(52, plan.blockExercises.size)
+                assertTrue(plan.blockExercises.size in setOf(48, 52))
                 val counts = plan.blockExercises.groupingBy { it.equipment }.eachCount()
-                assertEquals("seed $seed, séance $session", 10, counts[Equipment.PULLUP_BAR])
+                assertEquals("seed $seed, séance $session", Split.allocate(s.split, plan.blockExercises.size)[Equipment.PULLUP_BAR], counts[Equipment.PULLUP_BAR])
                 assertTrue(plan.blockExercises.none { it.complement })
             }
         }

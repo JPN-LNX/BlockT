@@ -68,6 +68,14 @@
     <string name="where_mobility_stretch">Stretch %1$d / %2$d</string>
     <string name="mob_tag">Mobility (mob)</string>
     <string name="mob_tag_help">Offered by the Mobility format</string>
+    <string name="strap_height">Strap height</string>
+    <string name="strap_low">Low</string>
+    <string name="strap_mid">Mid-height</string>
+    <string name="strap_high">High</string>
+    <string name="strap_height_help">Suggested from the name. Exercises in the same block share one height when possible.</string>
+    <string name="straps_now_low">Straps low</string>
+    <string name="straps_now_mid">Straps mid-height</string>
+    <string name="straps_now_high">Straps high</string>
     <string name="format_base_settings">Default settings</string>
     <string name="hiit_rest">Recovery between exercises</string>
     <string name="summary_hiit">%1$d HIIT blocks</string>

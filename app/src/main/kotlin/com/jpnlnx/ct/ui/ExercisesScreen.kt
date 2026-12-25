@@ -72,6 +72,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.core.Block
 import com.jpnlnx.ct.core.Category
 import com.jpnlnx.ct.core.Pattern
+import com.jpnlnx.ct.core.StrapHeight
 import com.jpnlnx.ct.core.PatternRules
 import com.jpnlnx.ct.core.Patterns
 import com.jpnlnx.ct.core.ImportResult
@@ -367,6 +368,8 @@ private fun ExerciseDialog(
     var unilateral by remember { mutableStateOf(initial.unilateral) }
     var halfway by remember { mutableStateOf(initial.halfway) }
     var mob by remember { mutableStateOf(initial.mob) }
+    /** Hauteur des sangles choisie à la main ; null : proposée d'après le nom (enregistrée vide). */
+    var height by remember { mutableStateOf(StrapHeight.fromCode(initial.height)) }
     var block by remember { mutableStateOf(Block.fromCode(initial.block)) }
     var pattern by remember { mutableStateOf(Pattern.fromCode(initial.pattern) ?: Pattern.NONE) }
     var pattern2 by remember { mutableStateOf(Pattern.fromCode(initial.pattern2) ?: Pattern.NONE) }
@@ -425,6 +428,17 @@ private fun ExerciseDialog(
                             color = TextMuted,
                         )
                     }
+                }
+                if (category == Category.STRAPS.code) {
+                    SectionTitle(stringResource(R.string.strap_height))
+                    val shown = height ?: StrapHeight.guess(name, Category.STRAPS)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(StrapHeight.LOW to R.string.strap_low, StrapHeight.MID to R.string.strap_mid, StrapHeight.HIGH to R.string.strap_high)
+                            .forEach { (h, label) ->
+                                FilterChip(selected = shown == h, onClick = { height = h }, label = { Text(stringResource(label)) })
+                            }
+                    }
+                    Text(stringResource(R.string.strap_height_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
                 }
                 SectionTitle(stringResource(R.string.pattern))
                 PatternChips(pattern) { pattern = it; patternTouched = true }
@@ -530,6 +544,8 @@ private fun ExerciseDialog(
                             tooHard = tooHard,
                             // Texte intégré laissé tel quel : rien n'est enregistré, la description suit les mises à jour et la langue des infos.
                             info = info.trim().takeIf { it != builtinInfo?.trim() }.orEmpty(),
+                            // Hauteur proposée d'après le nom laissée telle quelle : rien n'est enregistré.
+                            height = if (category != Category.STRAPS.code) "" else height?.takeIf { it != StrapHeight.guess(cleanName, Category.STRAPS) }?.code.orEmpty(),
                         )
                     )
                 },

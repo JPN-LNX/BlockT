@@ -170,6 +170,21 @@ class SessionGenerator(private val random: Random = Random.Default) {
     fun generate(library: List<Exercise>, settings: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
         if (settings.movementPattern) return generateMovementPattern(library, settings.withMovementPatternLocks(), rotation)
         if (settings.mobility) return Mobility.Generator(random).plan(library, settings, rotation)
+        // Transitions allongées pour régler les sangles : comptées dans la durée totale (reprises sur les pauses). Si
+        // elles font encore dépasser la durée réglée (de plus de 2 min sans pause, marge déjà admise), la séance est
+        // refaite avec un bloc de moins.
+        val margin = if (settings.pauseSec == 0) NO_PAUSE_MARGIN_SEC else 0
+        var drop = 0
+        while (true) {
+            val plan = generateBlocks(library, settings, rotation, drop)
+            val extra = Straps.extraSeconds(plan)
+            val over = plan.estimatedSeconds() - plan.settings.totalMinutes * 60
+            if (extra <= 0 || over <= maxOf(margin, over - extra) || plan.blocks.size <= 1) return plan
+            drop++
+        }
+    }
+
+    private fun generateBlocks(library: List<Exercise>, settings: SessionSettings, rotation: Rotation, drop: Int): WorkoutPlan {
         val s = if (settings.selected.isEmpty()) settings.copy(split = mapOf(Equipment.BODYWEIGHT to 100)) else settings
         // Écarte les exercices dont tout le matériel n'est pas coché (ex. « Bar Band Assisted » sans élastique)
         // et ceux exclus par « Trop dur ».
@@ -192,7 +207,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val forceKeys = force.map { it.exercise.key }.toSet()
         val exercises = available.filter { it.key !in forceKeys }
         val plannedForce = if (force.isEmpty()) 0 else ForceBlock.seconds(force.size, format!!.sets, s)
-        val blocks = blockCount(s, plannedForce, cooldownSec)
+        val blocks = (blockCount(s, plannedForce, cooldownSec) - drop).coerceAtLeast(1)
         // Tabata : un exercice par Tabata, le dernier bloc peut être incomplet.
         val count = if (s.format == WorkoutFormat.TABATA) exerciseCount(s, cooldownSec) else blocks * BLOCK_SIZE
         // Light Training : places faciles uniquement, tirées comme les places faciles de l'alternance.
@@ -220,9 +235,13 @@ class SessionGenerator(private val random: Random = Random.Default) {
         // Places de chaque exercice dans la séance, pour espacer les répétitions quand il faut en faire.
         val placedAt = mutableMapOf<String, MutableList<Int>>()
         favorites.forEach { (i, p) -> placedAt.getOrPut(p.exercise.key) { mutableListOf() } += i }
+        // Sangles : une seule hauteur par bloc quand c'est possible (les favoris aux sangles la fixent d'abord).
+        val heights = HeightPlan(slots, assigned, exercises, rotation, acrossBlocks = s.pauseSec < Straps.CHANGE_SEC)
+        favorites.forEach { (i, p) -> heights.record(i, p.exercise) }
         val planned = slots.mapIndexed { i, slot ->
-            favorites[i] ?: pick(exercises, s.selected, slot, assigned.getValue(i), targets, actual, Placed(i, placedAt), rotation)
+            favorites[i] ?: pick(exercises, s.selected, slot, assigned.getValue(i), targets, actual, Placed(i, placedAt), rotation, heights)
                 .also { p ->
+                    heights.record(i, p.exercise)
                     placedAt.getOrPut(p.exercise.key) { mutableListOf() } += i
                     actual[p.equipment] = (actual[p.equipment] ?: 0) + 1
                 }
@@ -390,6 +409,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
 
     /** Exercices déjà placés dans la séance ([at] : clé du nom → places) et place [index] en cours de tirage. */
     private class Placed(val index: Int, val at: Map<String, List<Int>>) {
+        val keys: Set<String> get() = at.keys
         operator fun contains(key: String) = key in at
         fun count(key: String) = at[key]?.size ?: 0
         /** Écart avec la place la plus proche du même exercice. */
@@ -397,14 +417,66 @@ class SessionGenerator(private val random: Random = Random.Default) {
     }
 
     /**
+     * Hauteur des sangles dans chaque bloc du circuit, pour régler les sangles le moins souvent possible : un exercice
+     * aux sangles reprend la hauteur de l'exercice aux sangles qui le précède dans le bloc, quand son matériel, sa
+     * zone, son niveau et la rotation laissent le choix (ces règles passent avant). Sinon, il prend la hauteur qui
+     * laisse le plus de choix aux places Sangles suivantes du bloc.
+     */
+    internal class HeightPlan(
+        private val slots: List<Slot>,
+        private val assigned: Map<Int, Equipment>,
+        private val exercises: List<Exercise>,
+        private val rotation: Rotation,
+        /** Pause entre blocs trop courte pour régler les sangles : la hauteur se garde aussi d'un bloc au suivant. */
+        private val acrossBlocks: Boolean = false,
+    ) {
+        private val placed = mutableMapOf<Int, StrapHeight>()
+
+        fun record(index: Int, e: Exercise) {
+            if (e.height != StrapHeight.NONE) placed[index] = e.height
+        }
+
+        /** Parmi [candidates] (déjà filtrés par les autres règles), ceux de la hauteur à garder, s'il y en a. */
+        fun prefer(candidates: List<Exercise>, index: Int, used: Set<String>): List<Exercise> {
+            val heights = candidates.map { it.height }.filter { it != StrapHeight.NONE }.distinct()
+            if (heights.size < 2) return candidates
+            val block = slots[index].block
+            val inBlock = placed.filterKeys { slots[it].block == block }
+            // Hauteur en place : l'exercice aux sangles précédent du bloc, ou à défaut un favori placé plus loin.
+            val current = inBlock.filterKeys { it < index }.maxByOrNull { it.key }?.value
+                ?: inBlock.filterKeys { it > index }.minByOrNull { it.key }?.value
+                ?: if (acrossBlocks) placed.filterKeys { it < index }.maxByOrNull { it.key }?.value else null
+            if (current != null && current in heights) return candidates.filter { it.height == current || it.height == StrapHeight.NONE }
+            val later = slots.indices.filter { it > index && slots[it].block == block && assigned[it] == Equipment.STRAPS && it !in placed }
+            if (later.isEmpty()) return candidates
+            val score = heights.associateWith { h ->
+                later.count { j ->
+                    val slot = slots[j]
+                    exercises.any { e ->
+                        Equipment.STRAPS.accepts(e) && e.height == h && e.zone == slot.zone && e.key !in used &&
+                            (if (slot.alternate) e.isHard == slot.hard else e.level in slot.accepted) && e.id !in rotation.recentIds
+                    }
+                }
+            }
+            val best = score.values.max()
+            return candidates.filter { it.height == StrapHeight.NONE || score[it.height] == best }
+        }
+    }
+
+    /**
      * Répétition, quand le matériel n'a plus d'exercice inédit pour la place : le moins répété d'abord,
      * puis le plus éloigné de sa dernière place dans la séance, puis le moins récent.
      */
-    private fun chooseRepeat(candidates: List<Exercise>, used: Placed, rotation: Rotation): Exercise {
+    private fun chooseRepeat(
+        candidates: List<Exercise>,
+        used: Placed,
+        rotation: Rotation,
+        prefer: ((List<Exercise>) -> List<Exercise>)? = null,
+    ): Exercise {
         val fewest = candidates.minOf { used.count(it.key) }
         val least = candidates.filter { used.count(it.key) == fewest }
         val farthest = least.maxOf { used.distance(it.key) }
-        return choose(least.filter { used.distance(it.key) == farthest }, rotation)
+        return choose(least.filter { used.distance(it.key) == farthest }, rotation, prefer)
     }
 
     private fun pick(
@@ -416,8 +488,13 @@ class SessionGenerator(private val random: Random = Random.Default) {
         actual: Map<Equipment, Int>,
         used: Placed,
         rotation: Rotation,
+        heights: HeightPlan? = null,
     ): PlannedExercise {
         val zone = slot.zone
+        // Sangles : à règles égales (moins récents, répétitions espacées), la hauteur déjà prise dans le bloc.
+        val prefer: ((List<Exercise>) -> List<Exercise>)? = heights?.let { h -> { c -> h.prefer(c, used.index, used.keys) } }
+        fun choose(c: List<Exercise>, rotation: Rotation) = this@SessionGenerator.choose(c, rotation, prefer)
+        fun chooseRepeat(c: List<Exercise>, used: Placed, rotation: Rotation) = this@SessionGenerator.chooseRepeat(c, used, rotation, prefer)
         val level = slot.level
         val hard = slot.hard
         // Le matériel prévu, puis les autres matériels cochés du plus en retard au plus en avance sur leur part.
@@ -545,10 +622,12 @@ class SessionGenerator(private val random: Random = Random.Default) {
      * Favorise les exercices faits il y a le plus longtemps (jamais faits en premier), le hasard départageant.
      * Un exercice marqué « Trop dur » ou « Trop facile » (premier appui) n'est gardé qu'une fois sur 4 quand il y a d'autres choix.
      */
-    private fun choose(candidates: List<Exercise>, rotation: Rotation): Exercise {
+    private fun choose(candidates: List<Exercise>, rotation: Rotation, prefer: ((List<Exercise>) -> List<Exercise>)? = null): Exercise {
         val pool = candidates.filter { !it.lessOften || random.nextInt(TOO_HARD_ODDS) == 0 }.ifEmpty { candidates }
         val oldest = pool.minOf { rotation.lastDone[it.id] ?: Long.MIN_VALUE }
-        return pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }.random(random)
+        val ties = pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }
+        // [prefer] (hauteur des sangles) départage seulement les exercices les moins récents.
+        return (prefer?.invoke(ties)?.ifEmpty { ties } ?: ties).random(random)
     }
 
     /**
@@ -662,7 +741,10 @@ class SessionGenerator(private val random: Random = Random.Default) {
         }
         if (candidates.isEmpty()) return null
         val fresh = candidates.filter { it.id !in rotation.recentIds }.ifEmpty { candidates }
-        val e = fresh.random(random)
+        // Sangles : la hauteur des autres exercices aux sangles du bloc, s'il y en a une de libre.
+        val blockHeight = plan.blocks[block].filterIndexed { p, _ -> p != position }.map { it.exercise.height }
+            .filter { it != StrapHeight.NONE }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+        val e = fresh.filter { blockHeight == null || it.height == StrapHeight.NONE || it.height == blockHeight }.ifEmpty { fresh }.random(random)
         val eq = (if (complement) listOf(Equipment.BODYWEIGHT) else selected).first { it.accepts(e) }
         val replaced = current.copy(exercise = e, equipment = eq, complement = complement)
         val blocks = plan.blocks.mapIndexed { b, list ->

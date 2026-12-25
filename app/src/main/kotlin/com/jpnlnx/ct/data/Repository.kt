@@ -123,7 +123,7 @@ class Repository(private val context: Context) {
             AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
             AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8,
             AppDatabase.MIGRATION_8_9,
-            AppDatabase.MIGRATION_9_10,
+            AppDatabase.MIGRATION_9_10, AppDatabase.MIGRATION_10_11,
         )
         .build()
 
@@ -207,9 +207,10 @@ class Repository(private val context: Context) {
                         val pattern2 = if (patternChanged) b.pattern2 else Pattern.fromCode(row.pattern2) ?: b.pattern2
                         // Le tag « mob » réglé à la main est gardé, sauf si la bibliothèque change celui de cet exercice.
                         val mob = if (b.mob != (b.key in prevMob)) b.mob else row.mob
+                        // Hauteur des sangles réglée à la main gardée ; sinon celle de la bibliothèque (ou proposée d'après le nom).
+                        val fromBoard = ExerciseEntity.from(b.copy(id = row.id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob), row.lastDone)
                         db.exercises().upsert(
-                            ExerciseEntity.from(b.copy(id = row.id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob), row.lastDone)
-                                .copy(favorite = row.favorite, tooHard = row.tooHard, info = row.info)
+                            fromBoard.copy(favorite = row.favorite, tooHard = row.tooHard, info = row.info, height = row.height.ifEmpty { fromBoard.height })
                         )
                     } else if (b.id.toString() !in prevIds || b.id in byId) {
                         // Nouveau (un exercice de la bibliothèque que tu as supprimé n'est pas ramené).

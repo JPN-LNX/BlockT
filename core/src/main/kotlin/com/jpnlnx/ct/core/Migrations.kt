@@ -49,6 +49,9 @@ object Migrations {
     /** v9 → v10 : info textuelle de l'exercice (bouton Info de la séance), vide par défaut. */
     val SQL_9_10 = listOf("ALTER TABLE exercises ADD COLUMN info TEXT NOT NULL DEFAULT ''")
 
+    /** v10 → v11 : hauteur des sangles, vide (automatique : proposée d'après le nom) pour tous. */
+    val SQL_10_11 = listOf("ALTER TABLE exercises ADD COLUMN height TEXT NOT NULL DEFAULT ''")
+
     /** Exercice lu dans la table pendant la migration : identifiant, nom et code de catégorie. */
     data class Row(val id: Long, val name: String, val category: String)
 

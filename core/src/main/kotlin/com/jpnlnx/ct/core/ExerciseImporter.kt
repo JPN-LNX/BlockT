@@ -128,7 +128,8 @@ object ExerciseImporter {
         val pattern2 = Pattern.fromCode(str("pattern2")) ?: built.pattern2
         val mob = (o["mob"] as? JsonPrimitive)?.booleanOrNull ?: false
         val info = str("info")?.trim().orEmpty()
-        val e = built.copy(id = id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob, info = info)
+        val height = if (built.category == Category.STRAPS) StrapHeight.fromCode(str("height")) ?: built.height else StrapHeight.NONE
+        val e = built.copy(id = id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob, info = info, height = height)
         return Row(l, exercise = e)
     }
 

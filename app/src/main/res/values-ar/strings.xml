@@ -67,6 +67,14 @@
     <string name="where_mobility_stretch">الإطالة %1$d / %2$d</string>
     <string name="mob_tag">الحركية (mob)</string>
     <string name="mob_tag_help">يقترحه نوع الحركية</string>
+    <string name="strap_height">ارتفاع الأحزمة</string>
+    <string name="strap_low">منخفض</string>
+    <string name="strap_mid">متوسط</string>
+    <string name="strap_high">مرتفع</string>
+    <string name="strap_height_help">مقترح حسب الاسم. تمارين المجموعة الواحدة تستخدم الارتفاع نفسه قدر الإمكان.</string>
+    <string name="straps_now_low">الأحزمة منخفضة</string>
+    <string name="straps_now_mid">الأحزمة على ارتفاع متوسط</string>
+    <string name="straps_now_high">الأحزمة مرتفعة</string>
     <string name="format_base_settings">الإعدادات الأساسية</string>
     <string name="hiit_rest">الاستشفاء بين التمارين</string>
     <string name="summary_hiit">%1$d مجموعات HIIT</string>
