@@ -218,7 +218,7 @@
     <string name="principle_3_title">Tout le corps, équilibré</string>
     <string name="principle_3_body">Chaque séance couvre haut du corps, bas du corps, gainage et full body, ou les 9 schémas de mouvement, avec autant de tirage que de poussée.</string>
     <string name="principle_4_title">Varier sans improviser</string>
-    <string name="principle_4_body">Les exercices des 2 dernières séances sont écartés : chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</string>
+    <string name="principle_4_body">Les exercices de la séance précédente du même format sont écartés, sauf les favoris : chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</string>
     <string name="principle_5_title">Progresser par paliers</string>
     <string name="principle_5_body">Niveaux 1 à 4 en pyramide, programme facultatif avec semaine de deload, bouton Trop dur : l\'intensité monte et descend dans la séance et dans le cycle, sans niveau à choisir.</string>
     <string name="principle_6_title">S\'entraîner longtemps</string>

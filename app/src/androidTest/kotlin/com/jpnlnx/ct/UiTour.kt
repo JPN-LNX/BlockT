@@ -9,6 +9,7 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import com.jpnlnx.ct.core.AppLanguage
 import com.jpnlnx.ct.core.DoneExercise
+import com.jpnlnx.ct.core.FormatKey
 import com.jpnlnx.ct.core.Section
 import com.jpnlnx.ct.core.SessionGenerator
 import com.jpnlnx.ct.core.SessionSettings
@@ -141,7 +142,7 @@ class UiTour {
     private suspend fun seed(app: CtApp) {
         val repo = app.repository
         repo.seedIfEmpty()
-        if (repo.rotation().recentIds.isNotEmpty()) return
+        if (repo.rotation(FormatKey.CIRCUIT).recentIds.isNotEmpty()) return
         val library = repo.allExercises()
         val now = System.currentTimeMillis()
         val full = SessionGenerator().generate(library, SessionSettings(totalMinutes = 30))

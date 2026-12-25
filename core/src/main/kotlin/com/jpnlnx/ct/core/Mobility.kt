@@ -54,7 +54,7 @@ object Mobility {
 
         /**
          * Exercices qui tiennent dans [budget] (dernière transition comprise), zones cochées en boucle, les plus
-         * anciens d'abord (2 dernières séances écartées tant qu'il reste d'autres choix), sans répétition.
+         * anciens d'abord (séance précédente du même format écartée tant qu'il reste d'autres choix), sans répétition.
          */
         private fun draw(list: List<Exercise>, zones: List<Zone>, rotation: Rotation, budget: Int, s: SessionSettings): List<Exercise> {
             val ordered = list.distinctBy { it.key }.shuffled(random)

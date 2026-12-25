@@ -218,7 +218,7 @@
     <string name="principle_3_title">الجسم كله، بتوازن</string>
     <string name="principle_3_body">تغطي كل حصة الجزء العلوي والسفلي والجذع والجسم كاملًا، أو أنماط الحركة التسعة، بقدر من السحب يساوي الدفع.</string>
     <string name="principle_4_title">تنوع دون ارتجال</string>
-    <string name="principle_4_body">تُستبعد تمارين آخر حصتين: كل حصة جديدة، لكنها تُبنى دائمًا وفق القواعد نفسها.</string>
+    <string name="principle_4_body">تُستبعد تمارين الحصة السابقة من النمط نفسه، باستثناء المفضلة: كل حصة جديدة، لكنها تُبنى دائمًا وفق القواعد نفسها.</string>
     <string name="principle_5_title">تقدّم خطوة بخطوة</string>
     <string name="principle_5_body">مستويات من 1 إلى 4 على شكل هرم، وبرنامج اختياري مع أسبوع تخفيف، وزر صعب جدًا: ترتفع الشدة وتنخفض داخل الحصة وخلال الدورة، دون اختيار مستوى.</string>
     <string name="principle_6_title">التدريب على المدى الطويل</string>
