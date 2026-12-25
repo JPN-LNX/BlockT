@@ -494,4 +494,13 @@
     <string name="donate_title">支持 BlockT</string>
     <string name="donate_help">BlockT 免费，无广告，无跟踪。如果你喜欢，可以通过捐赠支持它的开发。</string>
     <string name="donate_button">捐赠</string>
+    <string name="info_button">说明</string>
+    <string name="info_title">说明（动作要领）</string>
+    <string name="info_placeholder">描述动作：起始姿势、动作过程、常见错误。</string>
+    <string name="info_help">训练中点击“说明”按钮时显示。与语音要点不同。</string>
+    <string name="info_help_builtin">训练中点击“说明”按钮时显示。与语音要点不同。保留内置文字或清空此栏，即使用应用自带的说明（按说明语言显示）。</string>
+    <string name="info_empty">此动作暂无说明。可在“动作库”中编辑该动作，填写“说明”栏。</string>
+    <string name="set_info_language">动作说明语言</string>
+    <string name="set_info_language_help">训练中“说明”按钮所显示文字的语言。动作名称仍为英文。</string>
+    <string name="info_language_app">与应用相同（%1$s）</string>
 </resources>

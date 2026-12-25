@@ -34,11 +34,15 @@ data class ImportResult(
 
 /**
  * Lecture des fichiers d'exercices :
- * - txt : `Nom;Catégorie;Zone;Niveau;Consigne` (ligne d'en-tête facultative, plusieurs consignes séparées par « | » ou « ; ») ;
+ * - txt : `Nom;Catégorie;Zone;Niveau;Consigne` (ligne d'en-tête facultative, plusieurs consignes séparées par « | » ou « ; »),
+ *   et un champ facultatif `Info: …` pour la description du bouton Info ;
  * - html : fichier « Exercise Board », données lues entre les repères @@DATA_START et @@DATA_END.
  */
 object ExerciseImporter {
     private val json = Json { isLenient = true; ignoreUnknownKeys = true }
+
+    /** Champ « Info: … » (ou « Info : … ») d'une ligne txt : description du bouton Info, pas une consigne. */
+    private val INFO_PREFIX = Regex("^\\s*info\\s*:", RegexOption.IGNORE_CASE)
 
     fun parse(content: String, existingNames: Collection<String> = emptyList(), fileName: String? = null): ImportResult {
         val html = content.contains("@@DATA_START") ||
@@ -58,8 +62,11 @@ object ExerciseImporter {
             val zone = Zone.parse(f[2]) ?: return@mapIndexedNotNull Row(label, error = "zone inconnue « ${f[2]} »")
             val level = f[3].toIntOrNull()?.takeIf { it in 1..4 }
                 ?: return@mapIndexedNotNull Row(label, error = "niveau 1 à 4 attendu, lu « ${f[3]} »")
-            val cues = f.drop(4).flatMap { it.split('|') }.map { it.trim() }.filter { it.isNotEmpty() }.take(3)
-            Row(label, exercise = build(f[0], cat, zone, level, cues, false) ?: return@mapIndexedNotNull Row(label, error = "nom vide"))
+            val (infoFields, cueFields) = f.drop(4).partition { INFO_PREFIX.containsMatchIn(it) }
+            val cues = cueFields.flatMap { it.split('|') }.map { it.trim() }.filter { it.isNotEmpty() }.take(3)
+            val info = infoFields.joinToString(" ") { it.replace(INFO_PREFIX, "").trim() }.trim()
+            val e = build(f[0], cat, zone, level, cues, false) ?: return@mapIndexedNotNull Row(label, error = "nom vide")
+            Row(label, exercise = e.copy(info = info))
         }
         return collect(rows, existingNames)
     }
@@ -120,7 +127,8 @@ object ExerciseImporter {
         val pattern = Pattern.fromCode(str("pattern")) ?: built.pattern
         val pattern2 = Pattern.fromCode(str("pattern2")) ?: built.pattern2
         val mob = (o["mob"] as? JsonPrimitive)?.booleanOrNull ?: false
-        val e = built.copy(id = id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob)
+        val info = str("info")?.trim().orEmpty()
+        val e = built.copy(id = id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob, info = info)
         return Row(l, exercise = e)
     }
 

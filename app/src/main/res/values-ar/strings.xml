@@ -494,4 +494,13 @@
     <string name="donate_title">ادعم BlockT</string>
     <string name="donate_help">BlockT مجاني، بلا إعلانات ولا متتبعات. إن أعجبك، يمكنك دعم تطويره بتبرّع.</string>
     <string name="donate_button">تبرّع</string>
+    <string name="info_button">معلومات</string>
+    <string name="info_title">معلومات (طريقة الأداء)</string>
+    <string name="info_placeholder">صِف الحركة: وضعية البداية، طريقة الأداء، الأخطاء الشائعة.</string>
+    <string name="info_help">تظهر عبر زر معلومات أثناء الحصة. تختلف عن الإرشادات الصوتية.</string>
+    <string name="info_help_builtin">تظهر عبر زر معلومات أثناء الحصة. تختلف عن الإرشادات الصوتية. اترك النص المرفق أو امسح الحقل للإبقاء على وصف التطبيق (بلغة المعلومات).</string>
+    <string name="info_empty">لا يوجد وصف لهذا التمرين بعد. يمكنك كتابته في المكتبة (تعديل التمرين، حقل معلومات).</string>
+    <string name="set_info_language">لغة معلومات التمارين</string>
+    <string name="set_info_language_help">لغة الأوصاف التي يعرضها زر معلومات أثناء الحصة. تبقى أسماء التمارين بالإنجليزية.</string>
+    <string name="info_language_app">مثل التطبيق (%1$s)</string>
 </resources>

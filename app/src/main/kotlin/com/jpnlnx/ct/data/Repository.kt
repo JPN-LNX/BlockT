@@ -16,6 +16,7 @@ import com.jpnlnx.ct.core.DoneExercise
 import com.jpnlnx.ct.core.ForTime
 import com.jpnlnx.ct.core.Exercise
 import com.jpnlnx.ct.core.ExerciseImporter
+import com.jpnlnx.ct.core.ExerciseInfo
 import com.jpnlnx.ct.core.LibraryCleanup
 import com.jpnlnx.ct.core.Pattern
 import com.jpnlnx.ct.core.PatternRules
@@ -122,10 +123,21 @@ class Repository(private val context: Context) {
             AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
             AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8,
             AppDatabase.MIGRATION_8_9,
+            AppDatabase.MIGRATION_9_10,
         )
         .build()
 
     private val boardPrefs = context.getSharedPreferences("ct-board", Context.MODE_PRIVATE)
+
+    /** Descriptions intégrées du bouton Info, en 6 langues (vide si le fichier manque ou est illisible). */
+    val exerciseInfo: ExerciseInfo by lazy {
+        try {
+            context.assets.open("exercise_info.json").bufferedReader().use { ExerciseInfo.parse(it.readText()) }
+        } catch (e: Exception) {
+            Log.w("Repository", "exercise_info.json illisible", e)
+            ExerciseInfo.EMPTY
+        }
+    }
 
     private fun boardText(): String = context.assets.open("exercise_board.json").bufferedReader().use { it.readText() }
 
@@ -197,7 +209,7 @@ class Repository(private val context: Context) {
                         val mob = if (b.mob != (b.key in prevMob)) b.mob else row.mob
                         db.exercises().upsert(
                             ExerciseEntity.from(b.copy(id = row.id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob), row.lastDone)
-                                .copy(favorite = row.favorite, tooHard = row.tooHard)
+                                .copy(favorite = row.favorite, tooHard = row.tooHard, info = row.info)
                         )
                     } else if (b.id.toString() !in prevIds || b.id in byId) {
                         // Nouveau (un exercice de la bibliothèque que tu as supprimé n'est pas ramené).

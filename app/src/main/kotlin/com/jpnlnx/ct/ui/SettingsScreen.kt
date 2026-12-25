@@ -2,6 +2,8 @@ package com.jpnlnx.ct.ui
 
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.selection.toggleable
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,6 +75,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
     LaunchedEffect(Unit) { vm.refreshWeeklyBackup() }
     var pendingRestore by remember { mutableStateOf<Uri?>(null) }
     var chooseLanguage by remember { mutableStateOf(false) }
+    var chooseInfoLanguage by remember { mutableStateOf(false) }
     var showPrinciples by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) pendingRestore = uri
@@ -100,6 +103,17 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                 TextButton(onClick = { chooseLanguage = true }) { Text(stringResource(R.string.change)) }
             }
             Text(stringResource(R.string.set_language_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+
+            Spacer(Modifier.height(16.dp))
+            SectionTitle(stringResource(R.string.set_info_language))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    vm.infoLanguageChoice?.nativeName ?: stringResource(R.string.info_language_app, vm.language.nativeName),
+                    Modifier.weight(1f),
+                )
+                TextButton(onClick = { chooseInfoLanguage = true }) { Text(stringResource(R.string.change)) }
+            }
+            Text(stringResource(R.string.set_info_language_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
 
             Spacer(Modifier.height(16.dp))
             SectionTitle(stringResource(R.string.set_theme))
@@ -275,6 +289,36 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
             title = { Text(stringResource(R.string.principles_title)) },
             text = { PrinciplesList() },
             confirmButton = { TextButton(onClick = { showPrinciples = false }) { Text(stringResource(R.string.close)) } },
+        )
+    }
+
+    if (chooseInfoLanguage) {
+        // « app » relu pour que le choix se voie tout de suite dans la ligne des paramètres.
+        val current = app.infoLanguage?.let(AppLanguage::fromTag)
+        AlertDialog(
+            onDismissRequest = { chooseInfoLanguage = false },
+            title = { Text(stringResource(R.string.set_info_language)) },
+            text = {
+                Column {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .selectable(selected = current == null, role = Role.RadioButton) { chooseInfoLanguage = false; vm.setInfoLanguage(null) }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = current == null, onClick = null)
+                        Text(stringResource(R.string.info_language_app, vm.language.nativeName), style = MaterialTheme.typography.titleMedium)
+                    }
+                    AppLanguage.entries.forEach { lang ->
+                        LanguageRow(lang, selected = lang == current) {
+                            chooseInfoLanguage = false
+                            vm.setInfoLanguage(lang)
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { chooseInfoLanguage = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 

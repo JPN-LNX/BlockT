@@ -284,6 +284,7 @@ fun ExercisesScreen(vm: MainViewModel) {
     editing?.let { e ->
         ExerciseDialog(
             initial = e,
+            builtinInfo = vm.exerciseInfo.builtin(e.name, vm.infoLanguage),
             onDismiss = { editing = null },
             onSave = { vm.saveExercise(it); editing = null },
             onDelete = if (e.id != 0L) ({ vm.deleteExercise(e); editing = null }) else null,
@@ -350,6 +351,8 @@ private fun Filters(
 @Composable
 private fun ExerciseDialog(
     initial: ExerciseEntity,
+    /** Description intégrée à l'APK pour cet exercice, dans la langue des infos (null s'il n'y en a pas). */
+    builtinInfo: String?,
     onDismiss: () -> Unit,
     onSave: (ExerciseEntity) -> Unit,
     onDelete: (() -> Unit)?,
@@ -375,6 +378,8 @@ private fun ExerciseDialog(
             repeat(3) { add(lines.getOrElse(it) { "" }) }
         }
     }
+    // Info du bouton Info : celle écrite par l'utilisateur, sinon la description intégrée, modifiable.
+    var info by remember { mutableStateOf(initial.info.ifBlank { builtinInfo.orEmpty() }) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -446,6 +451,20 @@ private fun ExerciseDialog(
                             .padding(bottom = 4.dp),
                     )
                 }
+                SectionTitle(stringResource(R.string.info_title))
+                OutlinedTextField(
+                    value = info,
+                    onValueChange = { info = it },
+                    placeholder = { Text(stringResource(R.string.info_placeholder)) },
+                    minLines = 3,
+                    maxLines = 8,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    stringResource(if (builtinInfo != null) R.string.info_help_builtin else R.string.info_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted,
+                )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp).toggleable(value = unilateral, role = Role.Switch) { unilateral = it; halfway = !it }) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.unilateral))
@@ -509,6 +528,8 @@ private fun ExerciseDialog(
                             pattern = patterns.pattern.code,
                             pattern2 = patterns.pattern2.code,
                             tooHard = tooHard,
+                            // Texte intégré laissé tel quel : rien n'est enregistré, la description suit les mises à jour et la langue des infos.
+                            info = info.trim().takeIf { it != builtinInfo?.trim() }.orEmpty(),
                         )
                     )
                 },

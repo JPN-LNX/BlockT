@@ -494,4 +494,13 @@
     <string name="donate_title">Apoyar BlockT</string>
     <string name="donate_help">BlockT es gratuito, sin anuncios ni rastreadores. Si te gusta, puedes apoyar su desarrollo con una donación.</string>
     <string name="donate_button">Donar</string>
+    <string name="info_button">Info</string>
+    <string name="info_title">Info (cómo hacerlo)</string>
+    <string name="info_placeholder">Describe el movimiento: posición inicial, ejecución, errores frecuentes.</string>
+    <string name="info_help">Se muestra con el botón Info durante la sesión. Distinta de los consejos de voz.</string>
+    <string name="info_help_builtin">Se muestra con el botón Info durante la sesión. Distinta de los consejos de voz. Deja el texto incluido o vacía el campo para conservar la descripción de la app (en el idioma de las infos).</string>
+    <string name="info_empty">Este ejercicio aún no tiene descripción. Puedes escribirla en la Biblioteca (editar el ejercicio, campo Info).</string>
+    <string name="set_info_language">Idioma de las infos de ejercicio</string>
+    <string name="set_info_language_help">Idioma de las descripciones que muestra el botón Info durante la sesión. Los nombres de los ejercicios siguen en inglés.</string>
+    <string name="info_language_app">Como la app (%1$s)</string>
 </resources>

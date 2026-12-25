@@ -12,6 +12,7 @@ import com.jpnlnx.ct.core.Exercise
 import com.jpnlnx.ct.core.Insights
 import com.jpnlnx.ct.core.StatsPeriod
 import com.jpnlnx.ct.core.ExerciseImporter
+import com.jpnlnx.ct.core.ExerciseInfo
 import com.jpnlnx.ct.core.ImportResult
 import com.jpnlnx.ct.core.Program
 import com.jpnlnx.ct.core.ProgramAdvance
@@ -81,6 +82,27 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val languageChosen: StateFlow<Boolean> = _languageChosen.asStateFlow()
 
     val language: AppLanguage get() = prefs.language
+
+    /** Descriptions intégrées du bouton Info. */
+    val exerciseInfo: ExerciseInfo get() = repo.exerciseInfo
+
+    /** Langue choisie pour les infos d'exercice, null pour suivre celle de l'appli. */
+    val infoLanguageChoice: AppLanguage? get() = _app.value.infoLanguage?.let(AppLanguage::fromTag)
+
+    /** Langue des infos d'exercice : celle choisie dans les paramètres, sinon celle de l'appli. */
+    val infoLanguage: AppLanguage get() = infoLanguageChoice ?: language
+
+    /** Texte du bouton Info : celui écrit dans la bibliothèque, sinon la description intégrée dans la langue des infos. */
+    fun infoText(e: Exercise): String {
+        // L'exercice d'une séance est figé au lancement : l'info modifiée depuis dans la bibliothèque est relue.
+        val own = exerciseEntities.value.firstOrNull { it.id == e.id }?.info ?: e.info
+        return repo.exerciseInfo.text(e.copy(info = own), infoLanguage)
+    }
+
+    fun setInfoLanguage(lang: AppLanguage?) {
+        prefs.infoLanguage = lang?.tag
+        _app.value = prefs.snapshot()
+    }
 
     /** Tuto affiché après le choix de la langue, tant qu'il n'a été ni terminé ni passé. */
     private val _tutorialSeen = MutableStateFlow(prefs.tutorialSeen)
