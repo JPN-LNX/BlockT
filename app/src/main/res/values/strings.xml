@@ -462,6 +462,10 @@
     <string name="backup_help">Exercises, history, favorites, settings and preferences in a JSON file you choose.</string>
     <string name="backup_export">Export a backup</string>
     <string name="backup_import">Restore a backup</string>
+    <string name="weekly_backup">Automatic weekly backup</string>
+    <string name="weekly_backup_help">A full copy in Downloads/BlockT every 7 days, the last 4 kept. Copy one off the phone from time to time.</string>
+    <string name="weekly_backup_last">Last automatic backup: %1$s</string>
+    <string name="weekly_backup_none">No automatic backup yet: the first one comes after your first session.</string>
     <string name="backup_signature_help">Before installing a version signed differently (F-Droid), export a backup: the old app must be uninstalled first.</string>
     <string name="restore_title">Restore this backup?</string>
     <string name="restore_text">Current exercises, history and favorites will be replaced by those in the file.</string>

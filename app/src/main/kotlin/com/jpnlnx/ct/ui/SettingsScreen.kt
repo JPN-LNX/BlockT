@@ -33,12 +33,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -54,6 +56,10 @@ import com.jpnlnx.ct.core.AppLanguage
 import com.jpnlnx.ct.data.DuckingMode
 import com.jpnlnx.ct.data.ThemeMode
 import kotlin.math.roundToInt
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -63,6 +69,8 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
     val tooHard by vm.tooHard.collectAsStateWithLifecycle()
     val program by vm.program.collectAsStateWithLifecycle()
     val programWeek by vm.programWeek.collectAsStateWithLifecycle()
+    val weeklyBackup by vm.weeklyBackup.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.refreshWeeklyBackup() }
     var pendingRestore by remember { mutableStateOf<Uri?>(null) }
     var chooseLanguage by remember { mutableStateOf(false) }
     var showPrinciples by remember { mutableStateOf(false) }
@@ -193,6 +201,21 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                 onClick = { picker.launch(arrayOf("application/json", "*/*")) },
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(stringResource(R.string.backup_import)) }
+            SwitchRow(stringResource(R.string.weekly_backup), stringResource(R.string.weekly_backup_help), weeklyBackup.enabled, vm::setWeeklyBackup)
+            if (weeklyBackup.enabled) {
+                val last = weeklyBackup.last
+                val locale = LocalConfiguration.current.locales[0]
+                Text(
+                    if (last == null) stringResource(R.string.weekly_backup_none)
+                    else stringResource(
+                        R.string.weekly_backup_last,
+                        Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault()).toLocalDate()
+                            .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted,
+                )
+            }
             Text(
                 stringResource(R.string.backup_signature_help),
                 style = MaterialTheme.typography.bodySmall,

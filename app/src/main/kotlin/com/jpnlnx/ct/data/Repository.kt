@@ -257,10 +257,11 @@ class Repository(private val context: Context) {
      * Sauvegarde complète automatique (même contenu qu'un export) dans Téléchargements/BlockT, ou à défaut dans
      * le dossier privé de l'appli. Renvoie l'emplacement du fichier.
      */
-    private suspend fun autoBackup(tag: String): String {
+    private suspend fun autoBackup(tag: String, now: Long = System.currentTimeMillis()): String {
         val prefs = Prefs(context)
         val json = CtJson.encodeToString(backupOf(prefs.settings, prefs.snapshot()))
-        val name = "BlockT-auto-$tag-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
+        val stamp = LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(now), java.time.ZoneId.systemDefault())
+        val name = "BlockT-auto-$tag-" + stamp.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
         // Téléchargements via MediaStore à partir d'Android 10 ; avant, il faudrait une permission de stockage :
         // la sauvegarde va alors dans le dossier de l'appli (Android/data/com.jpnlnx.ct/files).
         val downloads = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) null else runCatching {
@@ -275,9 +276,62 @@ class Repository(private val context: Context) {
             "${Environment.DIRECTORY_DOWNLOADS}/BlockT/$name"
         }.onFailure { Log.w("BlockT", "Sauvegarde dans Téléchargements impossible", it) }.getOrNull()
         if (downloads != null) return downloads
-        val file = java.io.File(context.getExternalFilesDir(null) ?: context.filesDir, name)
+        val file = java.io.File(privateBackupDir(), name)
         file.writeText(json)
         return file.absolutePath
+    }
+
+    private fun privateBackupDir(): java.io.File = context.getExternalFilesDir(null) ?: context.filesDir
+
+    private val weeklyLock = Mutex()
+
+    /**
+     * Sauvegarde automatique hebdomadaire ([WeeklyBackup]) : si elle est activée, s'il y a au moins une séance
+     * et si la dernière date de 7 jours ou plus, écrit une copie complète puis ne garde que les plus récentes.
+     * Appelée au lancement et après chaque séance enregistrée. Un échec est noté dans le journal : nouvel essai
+     * à l'appel suivant. Renvoie l'emplacement du fichier écrit, ou null.
+     */
+    suspend fun weeklyBackupIfDue(now: Long = System.currentTimeMillis()): String? = weeklyLock.withLock {
+        withContext(Dispatchers.IO) {
+            val prefs = Prefs(context)
+            if (!prefs.weeklyBackup || !WeeklyBackup.isDue(prefs.lastWeeklyBackup, now)) return@withContext null
+            if (db.sessions().latest(1).isEmpty()) return@withContext null
+            val where = runCatching { autoBackup(WeeklyBackup.TAG, now) }
+                .onFailure { Log.w("BlockT", "Sauvegarde hebdomadaire impossible", it) }
+                .getOrNull() ?: return@withContext null
+            prefs.lastWeeklyBackup = now
+            prefs.lastWeeklyBackupPlace = where
+            runCatching { pruneWeeklyBackups() }.onFailure { Log.w("BlockT", "Anciennes sauvegardes non supprimées", it) }
+            where
+        }
+    }
+
+    /**
+     * Supprime les sauvegardes hebdomadaires au-delà des [WeeklyBackup.KEEP] plus récentes. Dans Téléchargements,
+     * MediaStore ne montre à l'appli que les fichiers qu'elle a écrits elle-même (ceux d'une installation
+     * précédente restent, à supprimer à la main).
+     */
+    private fun pruneWeeklyBackups() {
+        privateBackupDir().let { dir ->
+            val names = dir.list()?.toList().orEmpty()
+            WeeklyBackup.toDelete(names).forEach { java.io.File(dir, it).delete() }
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val resolver = context.contentResolver
+        val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+        val found = mutableMapOf<String, Long>()
+        resolver.query(
+            collection,
+            arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME),
+            "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
+            arrayOf(WeeklyBackup.PREFIX + "%", Environment.DIRECTORY_DOWNLOADS + "/BlockT%"),
+            null,
+        )?.use { c ->
+            while (c.moveToNext()) found[c.getString(1)] = c.getLong(0)
+        }
+        WeeklyBackup.toDelete(found.keys.toList()).forEach { name ->
+            resolver.delete(android.content.ContentUris.withAppendedId(collection, found.getValue(name)), null, null)
+        }
     }
 
     /** Rapport du nettoyage de la bibliothèque, s'il n'a pas encore été montré. */
@@ -318,6 +372,8 @@ class Repository(private val context: Context) {
             )
             if (done.isNotEmpty()) db.exercises().markDone(done.map { it.exercise.id }.distinct(), endedAt)
         }
+        // Séance enregistrée : la sauvegarde de la semaine ne doit pas faire échouer l'enregistrement.
+        runCatching { weeklyBackupIfDue() }.onFailure { Log.w("BlockT", "Sauvegarde hebdomadaire impossible", it) }
     }
 
     /** Effort ressenti de la séance commencée à [startedAt] ; attend l'enregistrement de la séance s'il est en cours. */

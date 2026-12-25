@@ -66,7 +66,10 @@ class CtApp : Application() {
         CrashReporter.install(this)
         repository = Repository(this)
         prefs = Prefs(this)
-        appScope.launch { repository.seedIfEmpty() }
+        appScope.launch {
+            repository.seedIfEmpty()
+            repository.weeklyBackupIfDue()
+        }
     }
 
     companion object {

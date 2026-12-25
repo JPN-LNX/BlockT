@@ -460,6 +460,10 @@
     <string name="backup_help">Exercices, historique, favoris, réglages et paramètres dans un fichier JSON à l\'endroit de votre choix.</string>
     <string name="backup_export">Exporter une sauvegarde</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
+    <string name="weekly_backup">Sauvegarde automatique chaque semaine</string>
+    <string name="weekly_backup_help">Une copie complète dans Téléchargements/BlockT tous les 7 jours, les 4 dernières gardées. Copiez-en une hors du téléphone de temps en temps.</string>
+    <string name="weekly_backup_last">Dernière sauvegarde automatique : %1$s</string>
+    <string name="weekly_backup_none">Pas encore de sauvegarde automatique : la première suivra votre première séance.</string>
     <string name="backup_signature_help">Avant d\'installer une version signée autrement (F-Droid), exportez une sauvegarde : l\'ancienne appli devra être désinstallée.</string>
     <string name="restore_title">Restaurer cette sauvegarde ?</string>
     <string name="restore_text">Les exercices, l\'historique et les favoris actuels seront remplacés par ceux du fichier.</string>

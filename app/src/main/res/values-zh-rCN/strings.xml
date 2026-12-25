@@ -460,6 +460,10 @@
     <string name="backup_help">动作、历史、收藏、训练设置和偏好，保存为你选择位置的 JSON 文件。</string>
     <string name="backup_export">导出备份</string>
     <string name="backup_import">恢复备份</string>
+    <string name="weekly_backup">每周自动备份</string>
+    <string name="weekly_backup_help">每 7 天在 下载/BlockT 中保存一份完整备份，保留最近 4 份。请不时将一份复制到手机以外的地方。</string>
+    <string name="weekly_backup_last">上次自动备份：%1$s</string>
+    <string name="weekly_backup_none">尚无自动备份：第一次训练后会生成第一份。</string>
     <string name="backup_signature_help">安装不同签名的版本（F-Droid）前请先导出备份：需要先卸载旧应用。</string>
     <string name="restore_title">恢复此备份？</string>
     <string name="restore_text">当前的动作、历史和收藏将被文件中的内容替换。</string>
