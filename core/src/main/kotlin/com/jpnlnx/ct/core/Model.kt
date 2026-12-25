@@ -282,6 +282,11 @@ data class Exercise(
      * à l'APK, dans la langue des infos, qui s'affiche (voir [ExerciseInfo]). Distincte des consignes dites à l'oral.
      */
     val info: String = "",
+    /**
+     * Hauteur des sangles (exercices aux sangles seulement, NONE ailleurs) : proposée d'après le nom, modifiable
+     * dans la fiche de l'exercice. Sert à regrouper les hauteurs dans un bloc et à prévenir des changements.
+     */
+    val height: StrapHeight = StrapHeight.guess(name, category),
 ) {
     /** L'exercice relève du schéma [p], en principal ou en secondaire. */
     fun hasPattern(p: Pattern): Boolean = p != Pattern.NONE && (pattern == p || pattern2 == p)

@@ -28,6 +28,13 @@ data class Phase(
      * le tour, la place et le schéma de l'exercice qui suit. NONE dans les autres formats.
      */
     val pattern: Pattern = Pattern.NONE,
+    /**
+     * Hauteur à laquelle régler les sangles pendant cette phase (transition, pause, repos, préparation), avant
+     * l'exercice aux sangles qui suit ; NONE s'il n'y a rien à régler (voir [Straps.mark]).
+     */
+    val straps: StrapHeight = StrapHeight.NONE,
+    /** La hauteur change par rapport au dernier exercice aux sangles (transition allongée à 30 s). */
+    val strapsChange: Boolean = false,
 )
 
 object Timeline {
@@ -49,7 +56,9 @@ object Timeline {
      * enchaînés en rotation, effort / repos après chaque exercice), puis la partie principale selon le format
      * (circuit, Tabata, EMOM, AMRAP, pyramide, HIIT) et le retour au calme (étirements enchaînés).
      */
-    fun build(plan: WorkoutPlan): List<Phase> {
+    fun build(plan: WorkoutPlan): List<Phase> = Straps.extend(Straps.mark(phasesOf(plan)))
+
+    private fun phasesOf(plan: WorkoutPlan): List<Phase> {
         val s = plan.settings
         val phases = mutableListOf<Phase>()
         val firstForce = plan.force.firstOrNull()?.exercise
@@ -353,6 +362,8 @@ object Timeline {
                 if (d >= 120) say(d - 60, ph.oneMinuteLeft)
             }
         }
+        // Sangles : la hauteur à régler, dite dès le début de la phase qui précède l'exercice aux sangles.
+        if (phase.straps != StrapHeight.NONE) say(0, ph.straps(phase.straps))
         // Mi-parcours de chaque intervalle (effort, échauffement, transition, pause). Pour un exercice, « Halfway! »
         // se règle exercice par exercice ; un exercice unilatéral a « Switch in 3, 2, 1 » juste avant, pour changer
         // de côté pile à la mi-exercice. Un étirement unilatéral annonce le changement de côté.
