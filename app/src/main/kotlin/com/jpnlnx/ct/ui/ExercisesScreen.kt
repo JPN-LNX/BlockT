@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -104,6 +105,8 @@ fun ExercisesScreen(vm: MainViewModel) {
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
     val searching = query.isNotBlank()
     var editing by remember { mutableStateOf<ExerciseEntity?>(null) }
+    /** Exercice dont la description s'affiche (icône ⓘ de la liste), sans ouvrir la fiche. */
+    var infoFor by remember { mutableStateOf<ExerciseEntity?>(null) }
     val category = Category.entries[tab]
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -257,6 +260,10 @@ fun ExercisesScreen(vm: MainViewModel) {
                                 }
                             }
                         }
+                        // Description de l'exercice dans la langue des infos, à gauche de l'étoile.
+                        IconButton(onClick = { infoFor = e }) {
+                            Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.info_button), tint = Accent)
+                        }
                         if (!eCategory.isRoutine) {
                             val favDesc = stringResource(if (e.favorite) R.string.favorite else R.string.add_favorite)
                             IconButton(onClick = { vm.toggleExerciseFavorite(e.id) }, modifier = Modifier.semantics { contentDescription = favDesc }) {
@@ -291,6 +298,10 @@ fun ExercisesScreen(vm: MainViewModel) {
             onDelete = if (e.id != 0L) ({ vm.deleteExercise(e); editing = null }) else null,
             onRestore = { vm.resetTooHard(e.id) },
         )
+    }
+    infoFor?.let { e ->
+        val model = e.toModel()
+        ExerciseInfoSheet(model.name, vm.infoText(model), onDismiss = { infoFor = null })
     }
     importPreview?.let { r -> ImportDialog(r, vm.gaps(r), onConfirm = vm::confirmImport, onCancel = vm::cancelImport) }
 }
