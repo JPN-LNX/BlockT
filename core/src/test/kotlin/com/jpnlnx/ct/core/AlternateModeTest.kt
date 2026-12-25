@@ -22,15 +22,15 @@ class AlternateModeTest {
 
     @Test
     fun `la base integree contient les 367 exercices du 7 decembre et 28 etirements`() {
-        assertEquals(401, board.size)
-        assertEquals(401, board.map { it.id }.toSet().size)
-        assertEquals(86, board.count { it.category == Category.BODYWEIGHT })
+        assertEquals(455, board.size)
+        assertEquals(455, board.map { it.id }.toSet().size)
+        assertEquals(111, board.count { it.category == Category.BODYWEIGHT })
         assertEquals(41, board.count { it.category == Category.BAR })
         assertEquals(41, board.count { it.isBar })
-        assertEquals(81, board.count { it.category == Category.WEIGHTS })
-        assertEquals(68, board.count { it.category == Category.STRAPS })
-        assertEquals(49, board.count { it.category == Category.BAND })
-        assertEquals(48, board.count { it.category == Category.WARMUP })
+        assertEquals(101, board.count { it.category == Category.WEIGHTS })
+        assertEquals(69, board.count { it.category == Category.STRAPS })
+        assertEquals(55, board.count { it.category == Category.BAND })
+        assertEquals(50, board.count { it.category == Category.WARMUP })
         assertEquals(28, board.count { it.category == Category.COOLDOWN })
         // 10 échauffements inspirés du yoga vinyasa, sur les 4 zones.
         val yoga = board.filter { it.category == Category.WARMUP && it.id in 544L..553L }

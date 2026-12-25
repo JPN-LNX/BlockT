@@ -16,9 +16,9 @@ class MobilityTest {
             .withFormatKey(FormatKey.MOBILITY).copy(totalMinutes = minutes)
 
     @Test
-    fun `tag mob - 33 exercices de mobilite et 27 etirements, sans materiel`() {
+    fun `tag mob - 34 exercices de mobilite et 27 etirements, sans materiel`() {
         val mob = board.filter { it.mob }
-        assertEquals(33, mob.count { it.category == Category.WARMUP })
+        assertEquals(34, mob.count { it.category == Category.WARMUP })
         assertEquals(27, mob.count { it.category == Category.COOLDOWN })
         assertTrue(mob.all { it.category.isRoutine && it.availableWith(emptyList()) })
         assertFalse(board.first { it.name == "Bar Passive Hang" }.mob)
