@@ -230,10 +230,7 @@ class SessionGeneratorTest {
                 history.add(0, plan.blockExercises.map { it.exercise.id })
                 assertTrue(plan.blockExercises.size in setOf(48, 52))
                 val counts = plan.blockExercises.groupingBy { it.equipment }.eachCount()
-                // Une place Élastique sans exercice de son niveau peut passer à un autre matériel coché (complément) :
-                // la barre a au plus une place de plus que sa part.
-                val bar = Split.allocate(s.split, plan.blockExercises.size).getValue(Equipment.PULLUP_BAR)
-                assertTrue("seed $seed, séance $session : ${counts[Equipment.PULLUP_BAR]}", counts[Equipment.PULLUP_BAR] in bar..bar + 1)
+                assertEquals("seed $seed, séance $session", Split.allocate(s.split, plan.blockExercises.size)[Equipment.PULLUP_BAR], counts[Equipment.PULLUP_BAR])
                 assertTrue(plan.blockExercises.none { it.complement })
             }
         }
