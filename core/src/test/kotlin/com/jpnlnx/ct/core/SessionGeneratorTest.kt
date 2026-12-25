@@ -304,11 +304,12 @@ class SessionGeneratorTest {
 
     @Test
     fun `rotation - le tirage favorise les exercices les moins recents`() {
-        val lower = board.filter { Equipment.STRAPS.accepts(it) && it.zone == Zone.UPPER && !it.isHard }
+        // Poids : pas de hauteur de sangles, qui passe avant les moins récents (choix du 25 décembre 2026).
+        val lower = board.filter { Equipment.WEIGHTS.accepts(it) && it.zone == Zone.UPPER && it.level == 1 }
         val oldest = lower.first()
         val lastDone = board.associate { it.id to 1_000_000L } + (oldest.id to 10L)
         val plan = SessionGenerator(Random(9)).generate(
-            board, settings(Equipment.STRAPS to 100, minutes = 15), Rotation(emptySet(), lastDone)
+            board, settings(Equipment.WEIGHTS to 100, minutes = 15), Rotation(emptySet(), lastDone)
         )
         assertEquals(oldest, plan.blocks[0][0].exercise)
     }
