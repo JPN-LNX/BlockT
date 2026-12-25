@@ -110,4 +110,25 @@ class StrapHeightTest {
         assertEquals(Formats.EMOM_REST, rest.durationSec)
         assertEquals(StrapHeight.LOW, rest.straps)
     }
+
+    @Test
+    fun heightGroupingHoldsWithAHistory() {
+        // Avec un historique (dates de dernière réalisation par séance), la hauteur passe avant les moins récents.
+        val settings = SessionSettings(split = mapOf(Equipment.STRAPS to 100), totalMinutes = 45, circuitMode = CircuitMode.ALTERNATE,
+            forceEnabled = false, warmup = false)
+        var changes = 0
+        var blocks = 0
+        repeat(5) { seed ->
+            val gen = SessionGenerator(Random(seed))
+            val last = mutableMapOf<Long, Long>()
+            var prev: Rotation.Previous? = null
+            for (k in 1..12) {
+                val plan = gen.generate(board, settings, Rotation.from(prev, FormatKey.CIRCUIT, last))
+                if (k > 4) { changes += changesInBlocks(plan); blocks += plan.blocks.size }
+                plan.blockExercises.forEach { last[it.exercise.id] = k * 1000L }
+                prev = Rotation.Previous(FormatKey.CIRCUIT, plan.blockExercises.map { it.exercise.id })
+            }
+        }
+        assertTrue("changements par bloc : $changes / $blocks", changes.toDouble() / blocks < 1.7)
+    }
 }
