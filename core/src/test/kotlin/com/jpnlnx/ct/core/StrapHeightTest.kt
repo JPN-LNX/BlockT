@@ -23,6 +23,8 @@ class StrapHeightTest {
         assertEquals(StrapHeight.LOW, straps("Suspensions Sprinter Plank"))
         assertEquals(StrapHeight.LOW, straps("Suspensions Bulgarian Split Squat"))
         assertEquals(StrapHeight.LOW, straps("Suspensions L-Pull"))
+        assertEquals(StrapHeight.LOW, straps("Suspensions Hamstring Runner"))
+        assertEquals(StrapHeight.HIGH, straps("Suspensions Kneeling Pull-Up"))
         assertEquals(StrapHeight.MID, straps("Suspensions Standing Push-up"))
         assertEquals(StrapHeight.MID, straps("Suspensions Standing Plank"))
         assertEquals(StrapHeight.MID, straps("Suspensions Split Squat to Chest Press"))

@@ -170,14 +170,16 @@ class SessionGenerator(private val random: Random = Random.Default) {
     fun generate(library: List<Exercise>, settings: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
         if (settings.movementPattern) return generateMovementPattern(library, settings.withMovementPatternLocks(), rotation)
         if (settings.mobility) return Mobility.Generator(random).plan(library, settings, rotation)
-        // Transitions allongées pour régler les sangles : comptées dans la durée totale. Si elles font dépasser la
-        // durée réglée de plus de 2 min (marge déjà admise sans pause), la séance est refaite avec un bloc de moins.
+        // Transitions allongées pour régler les sangles : comptées dans la durée totale (reprises sur les pauses). Si
+        // elles font encore dépasser la durée réglée (de plus de 2 min sans pause, marge déjà admise), la séance est
+        // refaite avec un bloc de moins.
+        val margin = if (settings.pauseSec == 0) NO_PAUSE_MARGIN_SEC else 0
         var drop = 0
         while (true) {
             val plan = generateBlocks(library, settings, rotation, drop)
             val extra = Straps.extraSeconds(plan)
             val over = plan.estimatedSeconds() - plan.settings.totalMinutes * 60
-            if (extra <= 0 || over <= NO_PAUSE_MARGIN_SEC || over - extra > NO_PAUSE_MARGIN_SEC || plan.blocks.size <= 1) return plan
+            if (extra <= 0 || over <= maxOf(margin, over - extra) || plan.blocks.size <= 1) return plan
             drop++
         }
     }

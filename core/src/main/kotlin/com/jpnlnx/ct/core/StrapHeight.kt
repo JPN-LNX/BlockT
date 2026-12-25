@@ -31,7 +31,7 @@ enum class StrapHeight(val code: String) {
             "standing (push-?ups?|plank|superman|oblique)" to MID,
             "low rows?" to MID,
             // Pieds dans les sangles ou travail au sol.
-            "hamstring curls?|bridges?|hip press|planks?|push-?ups?|pikes?|tucks?|mountain climbers?|body ?saw|crunch(es)?|burpees?|bulgarian|windshield|superman|l-pull|atomic" to LOW,
+            "hamstrings?|bridges?|hip press|planks?|push-?ups?|pikes?|tucks?|mountain climbers?|body ?saw|crunch(es)?|burpees?|bulgarian|windshield|superman|l-pull|atomic" to LOW,
             // Sangles longues, buste penché vers l'avant ou rotation debout.
             "chest press|chest fly|triceps|fallout|roll-?outs?|pallof|sprinter" to MID,
             // Sangles raccourcies : tirages et ouvertures, squats, fentes et charnières tenus.
@@ -92,19 +92,32 @@ object Straps {
 
     internal fun extend(phases: List<Phase>): List<Phase> {
         var debt = 0
-        return phases.map { p ->
+        val out = phases.map { p ->
             when {
                 p.type == PhaseType.TRANSITION && p.strapsChange && p.pattern == Pattern.NONE && p.durationSec < CHANGE_SEC -> {
                     debt += CHANGE_SEC - p.durationSec
                     p.copy(durationSec = CHANGE_SEC)
                 }
                 p.type == PhaseType.PAUSE && debt > 0 -> {
-                    val take = minOf(debt, p.durationSec - minOf(p.durationSec, CHANGE_SEC))
+                    val take = minOf(debt, spare(p))
                     debt -= take
                     p.copy(durationSec = p.durationSec - take)
                 }
                 else -> p
             }
+        }.toMutableList()
+        // Reste (dernier bloc) : repris sur les pauses précédentes, de la plus proche à la plus lointaine.
+        for (i in out.indices.reversed()) {
+            if (debt <= 0) break
+            val p = out[i]
+            if (p.type != PhaseType.PAUSE) continue
+            val take = minOf(debt, spare(p))
+            debt -= take
+            out[i] = p.copy(durationSec = p.durationSec - take)
         }
+        return out
     }
+
+    /** Temps qu'une pause peut céder : elle garde au moins [CHANGE_SEC] pour régler les sangles. */
+    private fun spare(p: Phase) = p.durationSec - minOf(p.durationSec, CHANGE_SEC)
 }
