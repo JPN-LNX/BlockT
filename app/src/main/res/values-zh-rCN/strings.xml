@@ -511,4 +511,9 @@
     <string name="set_info_language">动作说明语言</string>
     <string name="set_info_language_help">训练中“说明”按钮所显示文字的语言。动作名称仍为英文。</string>
     <string name="info_language_app">与应用相同（%1$s）</string>
+    <string name="force_tempo">力量组节奏引导</string>
+    <string name="force_tempo_help">每次 3 秒下放和 1 秒上推开始时轻响一声</string>
+    <string name="big_display">大字显示</string>
+    <string name="big_display_help">手机放在地上时，2 到 3 米外也能看清计时和动作名称</string>
+    <string name="resume_in">即将继续</string>
 </resources>

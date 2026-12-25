@@ -110,9 +110,9 @@ class TimelineTest {
         assertEquals("Next: Ex0", pause[50])
         assertEquals("1", pause[59])
 
-        // Le dernier exercice de la séance a aussi son décompte ; « Workout complete » suit.
+        // Le dernier exercice de la séance est annoncé comme tel et a aussi son décompte ; « Workout complete » suit.
         val last = Timeline.script(phases, phases.lastIndex)
-        assertEquals("Ex3, go!", last[0])
+        assertEquals("Last exercise. Ex3, go!", last[0])
         assertEquals("1", last[39])
     }
 

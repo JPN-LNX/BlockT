@@ -54,6 +54,11 @@ data class Phrases(
     val forTimeDone: (Int, Int) -> String,
     /** Hauteur des sangles à régler avant l'exercice suivant. */
     val straps: (StrapHeight) -> String,
+    /** Repères de séance : moitié de la séance passée, dernier bloc, dernier tour (Movement Pattern), dernier exercice. */
+    val workoutHalfway: String,
+    val lastBlock: String,
+    val lastRound: String,
+    val lastExercise: String,
 ) {
     companion object {
         val EN = Phrases(
@@ -81,6 +86,10 @@ data class Phrases(
             timeCap = "Time cap",
             forTimeDone = { m, s -> "Done in $m minutes $s" },
             straps = { mapOf(StrapHeight.LOW to "Straps low.", StrapHeight.MID to "Straps mid-height.", StrapHeight.HIGH to "Straps high.")[it].orEmpty() },
+            workoutHalfway = "Halfway through the workout.",
+            lastBlock = "Last block. ",
+            lastRound = "Last round. ",
+            lastExercise = "Last exercise. ",
         )
 
         val FR = Phrases(
@@ -108,6 +117,10 @@ data class Phrases(
             timeCap = "Temps écoulé",
             forTimeDone = { m, s -> "Terminé en $m minutes $s" },
             straps = { mapOf(StrapHeight.LOW to "Sangles en bas.", StrapHeight.MID to "Sangles à mi-hauteur.", StrapHeight.HIGH to "Sangles en haut.")[it].orEmpty() },
+            workoutHalfway = "Moitié de la séance.",
+            lastBlock = "Dernier bloc. ",
+            lastRound = "Dernier tour. ",
+            lastExercise = "Dernier exercice. ",
         )
 
         val ES = Phrases(
@@ -135,6 +148,10 @@ data class Phrases(
             timeCap = "Tiempo agotado",
             forTimeDone = { m, s -> "Terminado en $m minutos $s" },
             straps = { mapOf(StrapHeight.LOW to "Correas abajo.", StrapHeight.MID to "Correas a media altura.", StrapHeight.HIGH to "Correas arriba.")[it].orEmpty() },
+            workoutHalfway = "Mitad del entrenamiento.",
+            lastBlock = "Último bloque. ",
+            lastRound = "Última ronda. ",
+            lastExercise = "Último ejercicio. ",
         )
 
         val ZH = Phrases(
@@ -162,6 +179,10 @@ data class Phrases(
             timeCap = "时间到",
             forTimeDone = { m, s -> "用时${m}分${s}秒" },
             straps = { mapOf(StrapHeight.LOW to "悬挂带调低。", StrapHeight.MID to "悬挂带调到中间。", StrapHeight.HIGH to "悬挂带调高。")[it].orEmpty() },
+            workoutHalfway = "训练已过半。",
+            lastBlock = "最后一组。",
+            lastRound = "最后一轮。",
+            lastExercise = "最后一个动作。",
         )
 
         val HI = Phrases(
@@ -189,6 +210,10 @@ data class Phrases(
             timeCap = "समय समाप्त",
             forTimeDone = { m, s -> "$m मिनट $s सेकंड में पूरा" },
             straps = { mapOf(StrapHeight.LOW to "स्ट्रैप्स नीचे करें।", StrapHeight.MID to "स्ट्रैप्स बीच की ऊँचाई पर करें।", StrapHeight.HIGH to "स्ट्रैप्स ऊपर करें।")[it].orEmpty() },
+            workoutHalfway = "आधा वर्कआउट पूरा।",
+            lastBlock = "आख़िरी ब्लॉक। ",
+            lastRound = "आख़िरी राउंड। ",
+            lastExercise = "आख़िरी एक्सरसाइज़। ",
         )
 
         val AR = Phrases(
@@ -216,6 +241,10 @@ data class Phrases(
             timeCap = "انتهى الوقت",
             forTimeDone = { m, s -> "أُنجز في $m دقيقة و$s ثانية" },
             straps = { mapOf(StrapHeight.LOW to "اخفض الأحزمة.", StrapHeight.MID to "اضبط الأحزمة على ارتفاع متوسط.", StrapHeight.HIGH to "ارفع الأحزمة.")[it].orEmpty() },
+            workoutHalfway = "انتصف التمرين.",
+            lastBlock = "الكتلة الأخيرة. ",
+            lastRound = "الجولة الأخيرة. ",
+            lastExercise = "التمرين الأخير. ",
         )
 
         fun of(language: AppLanguage): Phrases = when (language) {

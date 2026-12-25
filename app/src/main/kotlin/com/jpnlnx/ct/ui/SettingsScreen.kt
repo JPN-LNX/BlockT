@@ -147,6 +147,8 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
             SectionTitle(stringResource(R.string.set_sounds))
             SwitchRow(stringResource(R.string.beeps), stringResource(R.string.beeps_help), app.beeps, vm::setBeeps)
             SwitchRow(stringResource(R.string.vibrations), stringResource(R.string.vibrations_help), app.vibrations, vm::setVibrations)
+            SwitchRow(stringResource(R.string.force_tempo), stringResource(R.string.force_tempo_help), app.forceTempo, vm::setForceTempo)
+            SwitchRow(stringResource(R.string.big_display), stringResource(R.string.big_display_help), app.bigDisplay, vm::setBigDisplay)
             Text(stringResource(R.string.music_during_voice), Modifier.padding(top = 8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = app.ducking == DuckingMode.DUCK, onClick = { vm.setDucking(DuckingMode.DUCK) }, label = { Text(stringResource(R.string.music_duck)) })

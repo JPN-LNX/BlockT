@@ -65,7 +65,7 @@ class FullSessionEngineTest {
         e.clock = { testScheduler.currentTime }
         e.speak = { if (!e.state.value.paused) said += Said(now(), it.text) else said += Said(now(), "[EN PAUSE] " + it.text) }
         e.silence = {}
-        e.signal = { if (it == WorkoutEngine.Signal.COUNTDOWN) countdowns += now() }
+        e.signal = { if (it == WorkoutEngine.Signal.COUNTDOWN && e.state.value.resumeMs == 0L) countdowns += now() }
         e.onEnd = { ends++; endMs = now(); completed = it.completed }
         e.start(plan, backgroundScope)
         var lastIndex = -1
@@ -79,7 +79,13 @@ class FullSessionEngineTest {
                 val frozen = e.state.value.remainingMs
                 testScheduler.advanceTimeBy(pauseMs); testScheduler.runCurrent()
                 check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant la pause" }
+                // Reprise : « 3, 2, 1 » dit pendant que le chrono reste arrêté, puis la séance repart.
+                val before = said.size
                 e.togglePause()
+                testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
+                check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant le 3, 2, 1 de reprise" }
+                check(said.drop(before).map { it.text } == listOf("3", "2", "1")) { "$name : reprise sans « 3, 2, 1 » : ${said.drop(before)}" }
+                repeat(3) { said.removeAt(said.lastIndex) }
             }
             val p = st.phase!!
             // For Time : « Fait » toutes les 25 s (un gainage passe tout seul) ; AMRAP : un tour par minute.
@@ -89,7 +95,7 @@ class FullSessionEngineTest {
             testScheduler.advanceTimeBy(100); testScheduler.runCurrent()
         }
         e.reset()
-        return Run(name, plan, said, countdowns, starts, endMs, ends, completed, if (pauseAtMs >= 0) pauseMs else 0, pauseAtMs)
+        return Run(name, plan, said, countdowns, starts, endMs, ends, completed, if (pauseAtMs >= 0) pauseMs + WorkoutEngine.RESUME_MS else 0, pauseAtMs)
     }
 
     /** Écarts relevés sur une séance ; vide si tout est conforme. */
@@ -214,6 +220,9 @@ class FullSessionEngineTest {
             testScheduler.advanceTimeBy(30_000); testScheduler.runCurrent()
             if (said.isNotEmpty() || e.state.value.remainingMs != before.remainingMs) problems += "$key : le chrono ou la voix a repris tout seul"
             e.togglePause()
+            testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
+            if (said != listOf("3", "2", "1")) problems += "$key : reprise sans « 3, 2, 1 » ($said)"
+            said.clear()
             while (e.state.value.running) {
                 val s = e.state.value
                 if (s.phase?.type == PhaseType.FOR_TIME && s.stepExercise?.let { ForTime.target(it).timed } == false &&

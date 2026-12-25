@@ -41,6 +41,10 @@ data class AppPrefs(
     val program: ProgramConfig? = null,
     /** Langue des infos d'exercice (bouton Info de la séance), code BCP 47 ; null = langue de l'appli. */
     val infoLanguage: String? = null,
+    /** Écran de séance en grand format, lisible à 2 ou 3 m (téléphone posé au sol). */
+    val bigDisplay: Boolean = false,
+    /** Tempo guidé au bloc force : bip au début de chaque descente (3 s) et de chaque montée (1 s). */
+    val forceTempo: Boolean = false,
 )
 
 /** Réglages mémorisés d'une séance à l'autre et paramètres de l'appli. */
@@ -152,6 +156,16 @@ class Prefs(private val context: Context) {
         get() = sp.getString("lastWeeklyBackupPlace", null)
         set(value) = sp.edit().putString("lastWeeklyBackupPlace", value).apply()
 
+    /** Écran de séance en grand format. */
+    var bigDisplay: Boolean
+        get() = sp.getBoolean("bigDisplay", false)
+        set(value) = sp.edit().putBoolean("bigDisplay", value).apply()
+
+    /** Tempo guidé au bloc force. */
+    var forceTempo: Boolean
+        get() = sp.getBoolean("forceTempo", false)
+        set(value) = sp.edit().putBoolean("forceTempo", value).apply()
+
     /** Langue des infos d'exercice (code BCP 47), null pour suivre la langue de l'appli. */
     var infoLanguage: String?
         get() = sp.getString("infoLanguage", null)
@@ -202,6 +216,8 @@ class Prefs(private val context: Context) {
         dayPresets,
         program,
         infoLanguage = infoLanguage,
+        bigDisplay = bigDisplay,
+        forceTempo = forceTempo,
     )
 
     /** Paramètres d'une sauvegarde (la langue est appliquée par l'écran, qui sera recréé). */
@@ -219,5 +235,7 @@ class Prefs(private val context: Context) {
         if (p.dayPresets.isNotEmpty()) dayPresets = p.dayPresets
         p.program?.let { program = it }
         infoLanguage = p.infoLanguage
+        bigDisplay = p.bigDisplay
+        forceTempo = p.forceTempo
     }
 }

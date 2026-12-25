@@ -511,4 +511,9 @@
     <string name="set_info_language">Idioma de las infos de ejercicio</string>
     <string name="set_info_language_help">Idioma de las descripciones que muestra el botón Info durante la sesión. Los nombres de los ejercicios siguen en inglés.</string>
     <string name="info_language_app">Como la app (%1$s)</string>
+    <string name="force_tempo">Tempo guiado en el bloque de fuerza</string>
+    <string name="force_tempo_help">Un pitido suave al empezar cada bajada de 3 s y cada subida de 1 s</string>
+    <string name="big_display">Pantalla en grande</string>
+    <string name="big_display_help">Cronómetro y nombre del ejercicio legibles a 2 o 3 m, con el móvil en el suelo</string>
+    <string name="resume_in">Reanudando</string>
 </resources>

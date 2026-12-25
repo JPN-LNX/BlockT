@@ -304,6 +304,13 @@ object Timeline {
             if (at in 0 until maxOf(d, 1)) lines.getOrPut(at) { mutableListOf() } += Spoken(text, english)
         }
         val nextName = phase.next?.name
+        val mark = Landmarks.of(phases, index)
+        val landmark = when (mark) {
+            Landmark.LAST_BLOCK -> ph.lastBlock
+            Landmark.LAST_ROUND -> ph.lastRound
+            Landmark.LAST_EXERCISE -> ph.lastExercise
+            else -> ""
+        }
 
         // Changement de bloc : annonce au début de la première phase du bloc force ou du circuit.
         val sectionStart = prev != null && prev.type != PhaseType.GET_READY && prev.section != phase.section
@@ -349,21 +356,23 @@ object Timeline {
                 }
                 // Movement Pattern : le tour est annoncé à son premier exercice.
                 val patternRound = if (phase.pattern != Pattern.NONE && phase.position == 0 && phase.block >= 0) ph.round(phase.block + 1) else ""
-                say(0, "$intro$set$round$patternRound" + ph.go(phase.exercise!!.name))
+                say(0, "$intro$landmark$set$round$patternRound" + ph.go(phase.exercise!!.name))
                 cue(phase)?.let { (at, c) -> say(at, c, english = true) }
             }
             PhaseType.AMRAP -> {
-                say(0, intro + ph.amrap(d / 60))
+                say(0, intro + landmark + ph.amrap(d / 60))
                 if (d >= 120) say(d - 60, ph.oneMinuteLeft)
             }
             // For Time : départ et première étape ; les étapes suivantes sont annoncées à chaque « Fait ».
             PhaseType.FOR_TIME -> {
-                say(0, intro + ph.forTime(phase.rounds, d / 60) + " " + (phase.group.firstOrNull()?.let { ForTime.announce(it, ph) } ?: ""))
+                say(0, intro + landmark + ph.forTime(phase.rounds, d / 60) + " " + (phase.group.firstOrNull()?.let { ForTime.announce(it, ph) } ?: ""))
                 if (d >= 120) say(d - 60, ph.oneMinuteLeft)
             }
         }
         // Sangles : la hauteur à régler, dite dès le début de la phase qui précède l'exercice aux sangles.
         if (phase.straps != StrapHeight.NONE) say(0, ph.straps(phase.straps))
+        // Moitié de la séance passée : dit au début de la première phase de la seconde moitié.
+        if (mark == Landmark.HALFWAY) say(0, ph.workoutHalfway)
         // Mi-parcours de chaque intervalle (effort, échauffement, transition, pause). Pour un exercice, « Halfway! »
         // se règle exercice par exercice ; un exercice unilatéral a « Switch in 3, 2, 1 » juste avant, pour changer
         // de côté pile à la mi-exercice. Un étirement unilatéral annonce le changement de côté.
@@ -401,4 +410,55 @@ object Timeline {
     }
 
     fun totalSeconds(phases: List<Phase>) = phases.sumOf { it.durationSec }
+}
+
+/** Repère de séance annoncé au début d'une phase. */
+enum class Landmark { NONE, HALFWAY, LAST_BLOCK, LAST_ROUND, LAST_EXERCISE }
+
+/**
+ * Repères dits à la voix pour savoir où on en est sans regarder l'écran : « Halfway through the workout » à la
+ * première phase de la partie principale qui commence après la moitié de la séance, « Last block » au premier
+ * exercice du dernier bloc (Circuit, EMOM, HIIT, AMRAP, For Time), « Last round » au premier exercice du dernier
+ * tour de Movement Pattern, « Last exercise » au dernier exercice de la partie principale (Tabata : à son premier
+ * tour). Un seul repère par phase ; les repères de fin passent avant la moitié.
+ */
+object Landmarks {
+    private val BLOCK_FORMATS = setOf(WorkoutFormat.CIRCUIT, WorkoutFormat.EMOM, WorkoutFormat.HIIT, WorkoutFormat.AMRAP, WorkoutFormat.FOR_TIME)
+    private val STARTS = setOf(PhaseType.EFFORT, PhaseType.AMRAP, PhaseType.FOR_TIME)
+
+    fun of(phases: List<Phase>, index: Int): Landmark {
+        val main = phases.indices.filter { phases[it].section == Section.CIRCUIT && phases[it].type in STARTS }
+        if (main.size < 2) return Landmark.NONE
+        val last = lastExercise(phases, main)
+        if (index == last) return Landmark.LAST_EXERCISE
+        val p = phases[index]
+        val lastBlock = main.maxOf { phases[it].block }
+        val firstOfLastBlock = main.firstOrNull { phases[it].block == lastBlock }
+        if (lastBlock >= 1 && index == firstOfLastBlock && firstOfLastBlock != last) {
+            if (p.pattern != Pattern.NONE) return Landmark.LAST_ROUND
+            if (p.format in BLOCK_FORMATS) return Landmark.LAST_BLOCK
+        }
+        if (index == halfway(phases)) return Landmark.HALFWAY
+        return Landmark.NONE
+    }
+
+    /** Dernier exercice de la partie principale ; en Tabata, son premier tour. */
+    private fun lastExercise(phases: List<Phase>, main: List<Int>): Int {
+        val i = main.last()
+        val p = phases[i]
+        if (p.type != PhaseType.EFFORT || p.format != WorkoutFormat.TABATA) return i
+        return main.first { phases[it].block == p.block && phases[it].position == p.position }
+    }
+
+    /** Première phase de la partie principale (hors préparation et échauffement) qui commence après la moitié. */
+    private fun halfway(phases: List<Phase>): Int {
+        val total = phases.sumOf { it.durationSec }
+        var start = 0
+        for ((i, p) in phases.withIndex()) {
+            if (start * 2 >= total && (p.section == Section.CIRCUIT || p.section == Section.FORCE) &&
+                p.type != PhaseType.GET_READY && p.type != PhaseType.WARMUP) return i
+            start += p.durationSec
+        }
+        return -1
+    }
 }

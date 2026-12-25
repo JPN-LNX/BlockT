@@ -5,7 +5,9 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.IntentFilter
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
@@ -23,6 +25,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import com.jpnlnx.ct.data.LanguageCompat
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -315,6 +318,13 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
     // ── Bips et vibrations ────────────────────────────────────────────────
 
     private fun signal(signal: WorkoutEngine.Signal) {
+        // Tempo guidé du bloc force : bips brefs et discrets, joués même si les bips de fin de phase sont coupés.
+        if (signal == WorkoutEngine.Signal.TEMPO_DOWN || signal == WorkoutEngine.Signal.TEMPO_UP) {
+            val g = tones ?: runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 80) }.getOrNull()?.also { tones = it }
+            if (signal == WorkoutEngine.Signal.TEMPO_DOWN) g?.startTone(ToneGenerator.TONE_PROP_BEEP, 60)
+            else g?.startTone(ToneGenerator.TONE_PROP_BEEP2, 60)
+            return
+        }
         if (prefs.beeps) {
             val tone = when (signal) {
                 WorkoutEngine.Signal.COUNTDOWN -> ToneGenerator.TONE_PROP_BEEP to 120
@@ -381,6 +391,12 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
     }
 
     private var watching = false
+    private var noisyRegistered = false
+    private val noisy = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) WorkoutEngine.pause()
+        }
+    }
     private var modeListener: Any? = null
 
     private fun isCallMode(mode: Int) =
@@ -393,8 +409,13 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         WorkoutEngine.silence = ::silence
         WorkoutEngine.signal = ::signal
         WorkoutEngine.onEnd = ::onEnd
+        WorkoutEngine.tempo = prefs.forceTempo
         if (watching) return
         watching = true
+        // Casque ou enceinte Bluetooth débranché : Android prévient que le son va sortir du haut-parleur ; la séance
+        // se met en pause, comme pour un appel.
+        ContextCompat.registerReceiver(this, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
+        noisyRegistered = true
         scope.launch {
             WorkoutEngine.state
                 .map { Triple(it.index, it.remainingSec, it.paused) }
@@ -522,6 +543,8 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             (modeListener as? AudioManager.OnModeChangedListener)?.let { audio.removeOnModeChangedListener(it) }
         }
+        if (noisyRegistered) runCatching { unregisterReceiver(noisy) }
+        noisyRegistered = false
         handler.removeCallbacks(releaseFocus)
         abandonFocus()
         tones?.release()
