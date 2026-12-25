@@ -100,10 +100,12 @@ class MovementPatternTest {
         assertTrue(board.filter { it.pattern == Pattern.CARRY }.all { it.category == Category.WEIGHTS || it.category == Category.BODYWEIGHT })
         val report = PatternRules.report(board)
         assertTrue(report.contains("CARRY : 14"))
-        // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas.
+        // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas,
+        // plus 3 ajouts du 25 décembre 2026 que JPN a voulus sans schéma.
+        val noneAdded = listOf("Slow Mountain Climber", "Squat One Leg Kick", "Lateral Single-Leg Hop")
         val none = board.filter { !it.category.isRoutine && it.pattern == Pattern.NONE }
         assertTrue(none.isNotEmpty())
-        none.forEach { assertTrue(it.name, LibraryCleanup.key(it.name) in LibraryCleanup.NO_PATTERN.map(LibraryCleanup::key)) }
+        none.forEach { assertTrue(it.name, LibraryCleanup.key(it.name) in (LibraryCleanup.NO_PATTERN + noneAdded).map(LibraryCleanup::key)) }
         assertFalse(report.contains("Arm Circles"))
     }
 
