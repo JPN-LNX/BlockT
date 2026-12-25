@@ -243,6 +243,8 @@
     <string name="watch_video">Ver un vídeo</string>
     <string name="too_hard">Demasiado difícil</string>
     <string name="too_hard_again">Demasiado difícil (excluir)</string>
+    <string name="too_easy">Demasiado fácil</string>
+    <string name="too_easy_again">Demasiado fácil (excluir)</string>
     <string name="warmup">Calentamiento</string>
     <string name="warmup_help">10 ejercicios de 30 s, unos 5 min</string>
     <string name="level_n">Nivel %1$d</string>
@@ -449,9 +451,9 @@
     <string name="cooldown_offer">Propuesta (con Saltar)</string>
     <string name="cooldown_off">Desactivada</string>
     <string name="cooldown_help">De 3 a 4 minutos al final: de 4 a 6 estiramientos de 30 s según las zonas trabajadas.</string>
-    <string name="too_hard_title">Ejercicios \"Demasiado difícil\"</string>
+    <string name="too_hard_title">Ejercicios \"Demasiado difícil\" y \"Demasiado fácil\"</string>
     <string name="too_hard_count">Ejercicios marcados: %1$d</string>
-    <string name="too_hard_help">Primer toque en \"Demasiado difícil\": el ejercicio sale menos. Segundo toque: se excluye. Restáuralo aquí.</string>
+    <string name="too_hard_help">Primer toque en \"Demasiado difícil\" o \"Demasiado fácil\": el ejercicio sale menos. Segundo toque: se excluye. Restáuralo aquí.</string>
     <string name="too_hard_empty">Ningún ejercicio marcado.</string>
     <string name="too_hard_less">Sale con menos frecuencia</string>
     <string name="too_hard_excluded">Excluido</string>
@@ -460,6 +462,10 @@
     <string name="backup_help">Ejercicios, historial, favoritos, ajustes y preferencias en un archivo JSON donde quieras.</string>
     <string name="backup_export">Exportar una copia</string>
     <string name="backup_import">Restaurar una copia</string>
+    <string name="weekly_backup">Copia automática semanal</string>
+    <string name="weekly_backup_help">Una copia completa en Descargas/BlockT cada 7 días; se guardan las 4 últimas. Copia una fuera del teléfono de vez en cuando.</string>
+    <string name="weekly_backup_last">Última copia automática: %1$s</string>
+    <string name="weekly_backup_none">Aún no hay copia automática: la primera llegará tras tu primera sesión.</string>
     <string name="backup_signature_help">Antes de instalar una versión con otra firma (F-Droid), exporta una copia: habrá que desinstalar la app anterior.</string>
     <string name="restore_title">¿Restaurar esta copia?</string>
     <string name="restore_text">Los ejercicios, el historial y los favoritos actuales se sustituirán por los del archivo.</string>

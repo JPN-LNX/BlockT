@@ -43,7 +43,7 @@ data class ExerciseEntity(
     @ColumnInfo(defaultValue = "0") val favorite: Boolean = false,
     /** Bloc : « force » ou « circuit » (valeur par défaut, et toujours pour un échauffement). */
     @ColumnInfo(defaultValue = "'circuit'") val block: String = Block.CIRCUIT.code,
-    /** Bouton « Trop dur » : 0 normal, 1 tiré moins souvent, 2 exclu. */
+    /** Boutons « Trop dur » (1 tiré moins souvent, 2 exclu) et « Trop facile » (-1, -2) ; 0 normal. */
     @ColumnInfo(defaultValue = "0") val tooHard: Int = 0,
     /** Schéma de mouvement principal, en minuscules (« squat », « push_h »…, « none » par défaut). */
     @ColumnInfo(defaultValue = "'none'") val pattern: String = Pattern.NONE.code,
@@ -149,7 +149,7 @@ interface ExerciseDao {
     @Query("UPDATE exercises SET tooHard = :value WHERE id = :id")
     suspend fun setTooHard(id: Long, value: Int)
 
-    @Query("SELECT * FROM exercises WHERE tooHard > 0 ORDER BY name COLLATE NOCASE")
+    @Query("SELECT * FROM exercises WHERE tooHard != 0 ORDER BY name COLLATE NOCASE")
     fun observeTooHard(): Flow<List<ExerciseEntity>>
 
     @Query("UPDATE exercises SET lastDone = :time WHERE id IN (:ids)")

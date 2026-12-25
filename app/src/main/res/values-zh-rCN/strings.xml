@@ -243,6 +243,8 @@
     <string name="watch_video">看视频</string>
     <string name="too_hard">太难</string>
     <string name="too_hard_again">太难（排除）</string>
+    <string name="too_easy">太简单</string>
+    <string name="too_easy_again">太简单（排除）</string>
     <string name="warmup">热身</string>
     <string name="warmup_help">10 个 30 秒动作，约 5 分钟</string>
     <string name="level_n">等级 %1$d</string>
@@ -449,9 +451,9 @@
     <string name="cooldown_offer">可跳过</string>
     <string name="cooldown_off">关闭</string>
     <string name="cooldown_help">训练结束时 3 到 4 分钟：根据练过的部位选择 4 到 6 个 30 秒拉伸。</string>
-    <string name="too_hard_title">“太难”的动作</string>
+    <string name="too_hard_title">“太难”和“太简单”的动作</string>
     <string name="too_hard_count">已标记的动作：%1$d</string>
-    <string name="too_hard_help">第一次点“太难”：该动作较少出现。第二次：被排除。可在此恢复。</string>
+    <string name="too_hard_help">第一次点“太难”或“太简单”：该动作较少出现。第二次：被排除。可在此恢复。</string>
     <string name="too_hard_empty">没有已标记的动作。</string>
     <string name="too_hard_less">较少出现</string>
     <string name="too_hard_excluded">已排除</string>
@@ -460,6 +462,10 @@
     <string name="backup_help">动作、历史、收藏、训练设置和偏好，保存为你选择位置的 JSON 文件。</string>
     <string name="backup_export">导出备份</string>
     <string name="backup_import">恢复备份</string>
+    <string name="weekly_backup">每周自动备份</string>
+    <string name="weekly_backup_help">每 7 天在 下载/BlockT 中保存一份完整备份，保留最近 4 份。请不时将一份复制到手机以外的地方。</string>
+    <string name="weekly_backup_last">上次自动备份：%1$s</string>
+    <string name="weekly_backup_none">尚无自动备份：第一次训练后会生成第一份。</string>
     <string name="backup_signature_help">安装不同签名的版本（F-Droid）前请先导出备份：需要先卸载旧应用。</string>
     <string name="restore_title">恢复此备份？</string>
     <string name="restore_text">当前的动作、历史和收藏将被文件中的内容替换。</string>

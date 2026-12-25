@@ -152,6 +152,34 @@ class NewFeaturesTest {
     }
 
     @Test
+    fun `trop facile - moins souvent au premier appui, exclu au second, et bascule avec trop dur`() {
+        assertEquals(-1, Exercise.afterTooEasy(0))
+        assertEquals(-2, Exercise.afterTooEasy(-1))
+        assertEquals(-2, Exercise.afterTooEasy(-2))
+        assertEquals(-1, Exercise.afterTooEasy(2))
+        assertEquals(1, Exercise.afterTooHard(-2))
+        assertEquals(2, Exercise.afterTooHard(1))
+        val e = board.first()
+        assertTrue(e.copy(tooHard = -1).lessOften && !e.copy(tooHard = -1).excluded)
+        assertTrue(e.copy(tooHard = -2).excluded && !e.copy(tooHard = -2).lessOften)
+        assertFalse(e.copy(tooHard = 0).lessOften || e.copy(tooHard = 0).excluded)
+
+        val excluded = board.map { if (it.category == Category.BODYWEIGHT && it.zone == Zone.UPPER) it.copy(tooHard = -2) else it }
+        repeat(5) { seed ->
+            val plan = SessionGenerator(Random(seed)).generate(excluded, settings())
+            assertTrue(plan.blockExercises.none { it.exercise.excluded })
+        }
+        val pool = board.filter { it.category == Category.BODYWEIGHT && it.zone == Zone.CORE && !it.isHard }.take(4)
+        val marked = pool.first().copy(tooHard = -1)
+        val lib = listOf(marked) + pool.drop(1) + board.filter { it.category == Category.BODYWEIGHT && it.zone != Zone.CORE }
+        val g = SessionGenerator(Random(7))
+        val s = SessionSettings(split = mapOf(Equipment.BODYWEIGHT to 100), totalMinutes = 10, warmup = false, forceEnabled = false, circuitMode = CircuitMode.LIGHT)
+        var hits = 0
+        repeat(200) { if (g.generate(lib, s).blockExercises.any { it.exercise.id == marked.id }) hits++ }
+        assertTrue("marqué Trop facile tiré $hits fois sur 200", hits in 1..120)
+    }
+
+    @Test
     fun `voix - phrases traduites, conseils techniques en anglais`() {
         val cue = board.first { it.cues.isNotEmpty() && !it.unilateral }
         val phases = listOf(Phase(PhaseType.TRANSITION, 15, next = cue), Phase(PhaseType.EFFORT, 40, cue))

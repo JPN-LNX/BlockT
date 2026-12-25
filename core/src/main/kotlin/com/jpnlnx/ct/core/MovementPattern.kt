@@ -154,11 +154,11 @@ internal class MovementPatternGenerator(private val random: Random) {
 
     /**
      * Les exercices de la séance précédente (même format, hors favoris) écartés tant qu'il reste d'autres choix, puis le plus ancien (lastDone),
-     * le hasard départageant ; un exercice marqué « Trop dur » n'est gardé qu'une fois sur 4.
+     * le hasard départageant ; un exercice marqué « Trop dur » ou « Trop facile » n'est gardé qu'une fois sur 4.
      */
     private fun choose(candidates: List<Exercise>, rotation: Rotation): Exercise {
         val fresh = candidates.filter { it.id !in rotation.recentIds }.ifEmpty { candidates }
-        val pool = fresh.filter { it.tooHard < Exercise.TOO_HARD_LESS || random.nextInt(SessionGenerator.TOO_HARD_ODDS) == 0 }.ifEmpty { fresh }
+        val pool = fresh.filter { !it.lessOften || random.nextInt(SessionGenerator.TOO_HARD_ODDS) == 0 }.ifEmpty { fresh }
         val oldest = pool.minOf { rotation.lastDone[it.id] ?: Long.MIN_VALUE }
         return pool.filter { (rotation.lastDone[it.id] ?: Long.MIN_VALUE) == oldest }.random(random)
     }
