@@ -18,6 +18,7 @@ import com.jpnlnx.ct.core.Category
 import com.jpnlnx.ct.core.Exercise
 import com.jpnlnx.ct.core.Migrations
 import com.jpnlnx.ct.core.Pattern
+import com.jpnlnx.ct.core.StrapHeight
 import android.util.Log
 import com.jpnlnx.ct.core.Zone
 import kotlinx.coroutines.flow.Flow
@@ -53,6 +54,8 @@ data class ExerciseEntity(
     @ColumnInfo(defaultValue = "0") val mob: Boolean = false,
     /** Info du bouton Info écrite par l'utilisateur ; vide : description intégrée à l'APK (assets/exercise_info.json). */
     @ColumnInfo(defaultValue = "''") val info: String = "",
+    /** Hauteur des sangles réglée à la main (« low », « mid », « high ») ; vide : proposée d'après le nom. */
+    @ColumnInfo(defaultValue = "''") val height: String = "",
 ) {
     fun toModel() = Exercise(
         id = id,
@@ -70,6 +73,7 @@ data class ExerciseEntity(
         pattern2 = Pattern.fromCode(pattern2) ?: Pattern.NONE,
         mob = mob,
         info = info,
+        height = StrapHeight.resolve(height, name, Category.fromCode(category) ?: Category.BODYWEIGHT),
     )
 
     companion object {
@@ -90,6 +94,7 @@ data class ExerciseEntity(
             pattern2 = e.pattern2.code,
             mob = e.mob,
             info = e.info,
+            height = if (e.height == StrapHeight.guess(e.name, e.category)) "" else e.height.code,
         )
     }
 }
@@ -213,7 +218,7 @@ interface FavoriteDao {
 
 @Database(
     entities = [ExerciseEntity::class, SessionEntity::class, FavoriteEntity::class],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -279,6 +284,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_9_10 = object : Migration(9, 10) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 if ("info" !in columns(db, "exercises")) Migrations.SQL_9_10.forEach(db::execSQL)
+            }
+        }
+
+        /** v11 : hauteur des sangles (vide : proposée d'après le nom). */
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if ("height" !in columns(db, "exercises")) Migrations.SQL_10_11.forEach(db::execSQL)
             }
         }
 

@@ -79,10 +79,32 @@ object Straps {
     }
 
     /**
-     * Transition allongée à [CHANGE_SEC] quand la hauteur change. Seules les transitions sont allongées : les
-     * pauses et repos des formats au rythme imposé (Tabata, EMOM, HIIT) gardent leur durée.
+     * Transition allongée à [CHANGE_SEC] quand la hauteur change, temps compté dans la durée totale : il est repris
+     * sur la pause entre blocs qui suit (qui garde au moins [CHANGE_SEC]). Seules les transitions sont allongées :
+     * les pauses et repos des formats au rythme imposé (Tabata, EMOM, HIIT) et les transitions de Movement Pattern
+     * (effort et transition imposés) gardent leur durée ; la hauteur y est seulement annoncée.
      */
-    internal fun extend(phases: List<Phase>): List<Phase> = phases.map { p ->
-        if (p.type == PhaseType.TRANSITION && p.strapsChange && p.durationSec < CHANGE_SEC) p.copy(durationSec = CHANGE_SEC) else p
+    /** Temps ajouté par les transitions allongées (moins celui repris sur les pauses). */
+    fun extraSeconds(plan: WorkoutPlan): Int {
+        val marked = mark(Timeline.phasesOf(plan))
+        return Timeline.totalSeconds(extend(marked)) - Timeline.totalSeconds(marked)
+    }
+
+    internal fun extend(phases: List<Phase>): List<Phase> {
+        var debt = 0
+        return phases.map { p ->
+            when {
+                p.type == PhaseType.TRANSITION && p.strapsChange && p.pattern == Pattern.NONE && p.durationSec < CHANGE_SEC -> {
+                    debt += CHANGE_SEC - p.durationSec
+                    p.copy(durationSec = CHANGE_SEC)
+                }
+                p.type == PhaseType.PAUSE && debt > 0 -> {
+                    val take = minOf(debt, p.durationSec - minOf(p.durationSec, CHANGE_SEC))
+                    debt -= take
+                    p.copy(durationSec = p.durationSec - take)
+                }
+                else -> p
+            }
+        }
     }
 }

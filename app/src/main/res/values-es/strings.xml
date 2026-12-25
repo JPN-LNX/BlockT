@@ -67,6 +67,14 @@
     <string name="where_mobility_stretch">Estiramiento %1$d / %2$d</string>
     <string name="mob_tag">Movilidad (mob)</string>
     <string name="mob_tag_help">Propuesto por el formato Movilidad</string>
+    <string name="strap_height">Altura de las correas</string>
+    <string name="strap_low">Abajo</string>
+    <string name="strap_mid">Media altura</string>
+    <string name="strap_high">Arriba</string>
+    <string name="strap_height_help">Propuesta según el nombre. Los ejercicios de un mismo bloque comparten altura cuando es posible.</string>
+    <string name="straps_now_low">Correas abajo</string>
+    <string name="straps_now_mid">Correas a media altura</string>
+    <string name="straps_now_high">Correas arriba</string>
     <string name="format_base_settings">Ajustes básicos</string>
     <string name="hiit_rest">Recuperación entre ejercicios</string>
     <string name="summary_hiit">%1$d bloques HIIT</string>

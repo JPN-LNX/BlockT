@@ -67,6 +67,14 @@
     <string name="where_mobility_stretch">拉伸 %1$d / %2$d</string>
     <string name="mob_tag">灵活性（mob）</string>
     <string name="mob_tag_help">用于灵活性格式</string>
+    <string name="strap_height">悬挂带高度</string>
+    <string name="strap_low">低</string>
+    <string name="strap_mid">中</string>
+    <string name="strap_high">高</string>
+    <string name="strap_height_help">根据名称建议。同一组的动作尽量使用相同高度。</string>
+    <string name="straps_now_low">悬挂带调低</string>
+    <string name="straps_now_mid">悬挂带调到中间</string>
+    <string name="straps_now_high">悬挂带调高</string>
     <string name="format_base_settings">基础设置</string>
     <string name="hiit_rest">动作间恢复</string>
     <string name="summary_hiit">%1$d 个 HIIT 组</string>

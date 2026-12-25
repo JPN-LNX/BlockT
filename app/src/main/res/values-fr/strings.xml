@@ -67,6 +67,14 @@
     <string name="where_mobility_stretch">Étirement %1$d / %2$d</string>
     <string name="mob_tag">Mobilité (mob)</string>
     <string name="mob_tag_help">Proposé par le format Mobilité</string>
+    <string name="strap_height">Hauteur des sangles</string>
+    <string name="strap_low">En bas</string>
+    <string name="strap_mid">Mi-hauteur</string>
+    <string name="strap_high">En haut</string>
+    <string name="strap_height_help">Proposée d’après le nom. Les exercices d’un même bloc partagent une hauteur quand c’est possible.</string>
+    <string name="straps_now_low">Sangles en bas</string>
+    <string name="straps_now_mid">Sangles à mi-hauteur</string>
+    <string name="straps_now_high">Sangles en haut</string>
     <string name="format_base_settings">Réglages de base</string>
     <string name="hiit_rest">Récupération entre exercices</string>
     <string name="summary_hiit">%1$d blocs HIIT</string>

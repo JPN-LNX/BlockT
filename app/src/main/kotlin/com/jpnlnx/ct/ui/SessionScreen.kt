@@ -63,6 +63,7 @@ import com.jpnlnx.ct.core.ForTime
 import com.jpnlnx.ct.core.PhaseType
 import com.jpnlnx.ct.core.Section
 import com.jpnlnx.ct.core.Pattern
+import com.jpnlnx.ct.core.StrapHeight
 import com.jpnlnx.ct.core.MovementPattern
 import com.jpnlnx.ct.core.WorkoutFormat
 import com.jpnlnx.ct.workout.WorkoutEngine
@@ -219,6 +220,22 @@ fun SessionScreen(vm: MainViewModel) {
                 Text(
                     (if (exercising) phase.exercise?.name else phase.next?.name) ?: "",
                     style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            // Sangles : la hauteur à régler avant l'exercice qui suit, dès le début de la transition.
+            if (phase.straps != StrapHeight.NONE) {
+                Text(
+                    stringResource(
+                        when (phase.straps) {
+                            StrapHeight.LOW -> R.string.straps_now_low
+                            StrapHeight.HIGH -> R.string.straps_now_high
+                            else -> R.string.straps_now_mid
+                        }
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = TransitionOrange,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
                 )

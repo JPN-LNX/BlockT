@@ -67,6 +67,14 @@
     <string name="where_mobility_stretch">स्ट्रेच %1$d / %2$d</string>
     <string name="mob_tag">मोबिलिटी (mob)</string>
     <string name="mob_tag_help">मोबिलिटी फ़ॉर्मेट में शामिल</string>
+    <string name="strap_height">स्ट्रैप की ऊँचाई</string>
+    <string name="strap_low">नीचे</string>
+    <string name="strap_mid">बीच में</string>
+    <string name="strap_high">ऊपर</string>
+    <string name="strap_height_help">नाम के आधार पर सुझाई गई। एक ही ब्लॉक के व्यायाम जहाँ तक हो सके एक ही ऊँचाई रखते हैं।</string>
+    <string name="straps_now_low">स्ट्रैप्स नीचे</string>
+    <string name="straps_now_mid">स्ट्रैप्स बीच की ऊँचाई पर</string>
+    <string name="straps_now_high">स्ट्रैप्स ऊपर</string>
     <string name="format_base_settings">बुनियादी सेटिंग्स</string>
     <string name="hiit_rest">एक्सरसाइज़ के बीच रिकवरी</string>
     <string name="summary_hiit">%1$d HIIT ब्लॉक</string>

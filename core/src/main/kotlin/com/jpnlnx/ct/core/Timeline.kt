@@ -58,7 +58,7 @@ object Timeline {
      */
     fun build(plan: WorkoutPlan): List<Phase> = Straps.extend(Straps.mark(phasesOf(plan)))
 
-    private fun phasesOf(plan: WorkoutPlan): List<Phase> {
+    internal fun phasesOf(plan: WorkoutPlan): List<Phase> {
         val s = plan.settings
         val phases = mutableListOf<Phase>()
         val firstForce = plan.force.firstOrNull()?.exercise
