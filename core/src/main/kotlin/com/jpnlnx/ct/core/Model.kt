@@ -309,6 +309,12 @@ data class Exercise(
 
     val isHard: Boolean get() = level >= 3
 
+    /**
+     * Saut ou impact au sol, écarté en mode appartement : jump, hop, burpee, sprawl, squat thrust, skater (hors
+     * Skater Squat), course sur place (hors suspendu à la barre), butt kicks, shuffle (hors Lateral Shuffle Push-Up), sprinter start.
+     */
+    val impact: Boolean get() = IMPACT.containsMatchIn(name) && !NOT_IMPACT.containsMatchIn(name)
+
     /** Clé de comparaison des noms : « Spiderman Push-Ups » et « Spider-Man Push-Ups » sont le même exercice. */
     val key: String get() = nameKey(name)
     val isBar: Boolean get() = category == Category.BAR
@@ -333,6 +339,10 @@ data class Exercise(
     companion object {
         const val TOO_HARD_LESS = 1
         const val TOO_HARD_EXCLUDED = 2
+
+        /** Mots d'un exercice à saut ou impact (mode appartement). */
+        val IMPACT = Regex("jump|\\bhops?\\b|burpee|sprawl|squat thrust|skater|running|butt kicks|shuffle|sprinter start", RegexOption.IGNORE_CASE)
+        val NOT_IMPACT = Regex("skater squat|hanging running|shuffle push", RegexOption.IGNORE_CASE)
         const val TOO_EASY_LESS = -1
         const val TOO_EASY_EXCLUDED = -2
 
@@ -417,6 +427,8 @@ data class SessionSettings(
     val formatMemory: Map<FormatKey, FormatTiming> = emptyMap(),
     /** Version des réglages de base par format déjà appliquée (0 : réglages enregistrés avant). */
     val formatDefaults: Int = 0,
+    /** Mode appartement : sauts et impacts écartés de la séance (voir [Exercise.impact]). */
+    val quiet: Boolean = false,
 ) {
     /** Format choisi, Movement Pattern compris. */
     val formatKey: FormatKey get() = if (movementPattern) FormatKey.MOVEMENT_PATTERN else FormatKey.of(format)
@@ -463,8 +475,12 @@ data class SessionSettings(
         }
     }
 
-    /** Niveau de l'exercice permis par la semaine du programme (deload : pas de niveau 4 hors échauffement). */
-    fun allowsLevel(e: Exercise): Boolean = e.category.isRoutine || e.level <= (program?.maxLevel ?: 4)
+    /**
+     * Exercice permis par la séance : niveau autorisé par la semaine du programme (deload : pas de niveau 4 hors
+     * échauffement), et sans saut ni impact en mode appartement (échauffement compris).
+     */
+    fun allows(e: Exercise): Boolean =
+        (e.category.isRoutine || e.level <= (program?.maxLevel ?: 4)) && !(quiet && e.impact)
 
     /** Pyramide de la semaine du programme : niveaux décalés vers le haut, plafonnés en deload. */
     fun programLevels(levels: List<Int>): List<Int> =

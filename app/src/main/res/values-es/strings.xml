@@ -516,4 +516,16 @@
     <string name="big_display">Pantalla en grande</string>
     <string name="big_display_help">Cronómetro y nombre del ejercicio legibles a 2 o 3 m, con el móvil en el suelo</string>
     <string name="resume_in">Reanudando</string>
+    <string name="quiet_mode">Modo piso (sin saltos)</string>
+    <string name="quiet_mode_help">Quita los saltos e impactos (jump, hop, burpee, skater, carrera en el sitio…), calentamiento incluido</string>
+    <string name="quiet_short">Sin saltos</string>
+    <string name="gear_title">Material que preparar</string>
+    <string name="gear_dumbbells">Mancuernas</string>
+    <string name="gear_kettlebell">Kettlebell</string>
+    <string name="gear_bar">Barra de dominadas</string>
+    <string name="gear_band">Banda elástica, enganchada a la barra</string>
+    <string name="gear_straps">Correas de suspensión</string>
+    <string name="gear_straps_low">Correas de suspensión, abajo para empezar</string>
+    <string name="gear_straps_mid">Correas de suspensión, a media altura para empezar</string>
+    <string name="gear_straps_high">Correas de suspensión, arriba para empezar</string>
 </resources>

@@ -516,4 +516,16 @@
     <string name="big_display">Affichage grand format</string>
     <string name="big_display_help">Chrono et nom de l\'exercice lisibles à 2 ou 3 m, téléphone posé au sol</string>
     <string name="resume_in">Reprise</string>
+    <string name="quiet_mode">Mode appartement (sans saut)</string>
+    <string name="quiet_mode_help">Écarte les sauts et impacts (jump, hop, burpee, skater, course sur place…), échauffement compris</string>
+    <string name="quiet_short">Sans saut</string>
+    <string name="gear_title">Matériel à préparer</string>
+    <string name="gear_dumbbells">Haltères</string>
+    <string name="gear_kettlebell">Kettlebell</string>
+    <string name="gear_bar">Barre de traction</string>
+    <string name="gear_band">Élastique, accroché à la barre</string>
+    <string name="gear_straps">Sangles</string>
+    <string name="gear_straps_low">Sangles, réglées en bas au départ</string>
+    <string name="gear_straps_mid">Sangles, réglées à mi-hauteur au départ</string>
+    <string name="gear_straps_high">Sangles, réglées en haut au départ</string>
 </resources>

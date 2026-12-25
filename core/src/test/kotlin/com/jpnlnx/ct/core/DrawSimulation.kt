@@ -202,7 +202,7 @@ object DrawSimulation {
 
         if (s.mobility) { checkMobility(plan, ::add); return }
 
-        val available = library.filter { it.availableWith(selected) && !it.excluded && s.allowsLevel(it) && !it.category.isRoutine }
+        val available = library.filter { it.availableWith(selected) && !it.excluded && s.allows(it) && !it.category.isRoutine }
         val forceKeys = plan.force.map { it.exercise.key }.toSet()
 
         // Bloc force.

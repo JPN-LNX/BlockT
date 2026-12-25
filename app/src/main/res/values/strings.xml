@@ -518,4 +518,16 @@
     <string name="big_display">Large display</string>
     <string name="big_display_help">Timer and exercise name readable from 2 to 3 m, phone on the floor</string>
     <string name="resume_in">Resuming</string>
+    <string name="quiet_mode">Apartment mode (no jumping)</string>
+    <string name="quiet_mode_help">Leaves out jumps and impacts (jump, hop, burpee, skater, running on the spot…), warm-up included</string>
+    <string name="quiet_short">No jumping</string>
+    <string name="gear_title">Equipment to set out</string>
+    <string name="gear_dumbbells">Dumbbells</string>
+    <string name="gear_kettlebell">Kettlebell</string>
+    <string name="gear_bar">Pull-up bar</string>
+    <string name="gear_band">Band, attached to the bar</string>
+    <string name="gear_straps">Suspension straps</string>
+    <string name="gear_straps_low">Suspension straps, set low to start</string>
+    <string name="gear_straps_mid">Suspension straps, set mid-height to start</string>
+    <string name="gear_straps_high">Suspension straps, set high to start</string>
 </resources>

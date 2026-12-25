@@ -411,6 +411,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 // Section Exercices : choix des exercices, puis bloc force (Circuit seulement).
                 Fold("choice", stringResource(R.string.section_exercises),
                     stringResource(if (s.exerciseChoice == ExerciseChoice.FAVORITES) R.string.choice_favorites else R.string.choice_random) +
+                        (if (s.quiet) " · " + stringResource(R.string.quiet_short) else "") +
                         if (circuit && s.forceEnabled) " · " + stringResource(R.string.summary_force_min, s.forceMinutes) else "",
                     open, vm::toggleSection) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -439,6 +440,18 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
+                    // Mode appartement : ni saut ni impact au sol.
+                    Spacer(Modifier.height(16.dp))
+                    Row(
+                        Modifier.fillMaxWidth().toggleable(value = s.quiet, role = Role.Switch) { vm.updateSettings(s.copy(quiet = it)) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.quiet_mode))
+                            Text(stringResource(R.string.quiet_mode_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                        }
+                        Switch(checked = s.quiet, onCheckedChange = null)
+                    }
                     if (circuit) {
                         Spacer(Modifier.height(16.dp))
                         Row(
@@ -989,6 +1002,7 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
         if (circuit && s.forceEnabled) add(stringResource(R.string.summary_force_min, s.forceMinutes))
         add(stringResource(circuitModeRes(s.circuitMode)))
         add(if (s.exerciseChoice == ExerciseChoice.FAVORITES) "★ " + stringResource(R.string.choice_favorites) else stringResource(R.string.choice_random))
+        if (s.quiet) add(stringResource(R.string.quiet_short))
         if (s.warmup) add(stringResource(R.string.warmup))
         if (s.cooldown != CooldownMode.OFF) add(stringResource(R.string.cooldown))
     }.joinToString(" · ")

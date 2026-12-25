@@ -516,4 +516,16 @@
     <string name="big_display">عرض كبير</string>
     <string name="big_display_help">المؤقت واسم التمرين مقروءان من 2 إلى 3 م والهاتف على الأرض</string>
     <string name="resume_in">استئناف</string>
+    <string name="quiet_mode">وضع الشقة (بدون قفز)</string>
+    <string name="quiet_mode_help">يستبعد القفز والارتطام (jump وhop وburpee وskater والجري في المكان…)، بما في ذلك الإحماء</string>
+    <string name="quiet_short">بدون قفز</string>
+    <string name="gear_title">المعدات المطلوب تجهيزها</string>
+    <string name="gear_dumbbells">دمبلز</string>
+    <string name="gear_kettlebell">كيتلبل</string>
+    <string name="gear_bar">عقلة</string>
+    <string name="gear_band">شريط مطاطي، مثبت على العقلة</string>
+    <string name="gear_straps">أحزمة التعليق</string>
+    <string name="gear_straps_low">أحزمة التعليق، منخفضة في البداية</string>
+    <string name="gear_straps_mid">أحزمة التعليق، على ارتفاع متوسط في البداية</string>
+    <string name="gear_straps_high">أحزمة التعليق، مرتفعة في البداية</string>
 </resources>

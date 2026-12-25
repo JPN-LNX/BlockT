@@ -516,4 +516,16 @@
     <string name="big_display">बड़ा डिस्प्ले</string>
     <string name="big_display_help">फ़ोन ज़मीन पर रखा हो तो 2–3 मीटर से टाइमर और एक्सरसाइज़ का नाम पढ़ सकें</string>
     <string name="resume_in">फिर से शुरू</string>
+    <string name="quiet_mode">अपार्टमेंट मोड (बिना कूद)</string>
+    <string name="quiet_mode_help">कूद और झटके वाली एक्सरसाइज़ हटाता है (jump, hop, burpee, skater, जगह पर दौड़…), वार्म-अप सहित</string>
+    <string name="quiet_short">बिना कूद</string>
+    <string name="gear_title">तैयार रखने का सामान</string>
+    <string name="gear_dumbbells">डम्बल</string>
+    <string name="gear_kettlebell">केटलबेल</string>
+    <string name="gear_bar">पुल-अप बार</string>
+    <string name="gear_band">बैंड, बार से बंधा हुआ</string>
+    <string name="gear_straps">सस्पेंशन स्ट्रैप्स</string>
+    <string name="gear_straps_low">सस्पेंशन स्ट्रैप्स, शुरुआत में नीचे</string>
+    <string name="gear_straps_mid">सस्पेंशन स्ट्रैप्स, शुरुआत में बीच की ऊँचाई पर</string>
+    <string name="gear_straps_high">सस्पेंशन स्ट्रैप्स, शुरुआत में ऊपर</string>
 </resources>
