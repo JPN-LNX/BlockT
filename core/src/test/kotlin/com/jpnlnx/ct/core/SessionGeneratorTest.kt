@@ -230,7 +230,10 @@ class SessionGeneratorTest {
                 history.add(0, plan.blockExercises.map { it.exercise.id })
                 assertTrue(plan.blockExercises.size in setOf(48, 52))
                 val counts = plan.blockExercises.groupingBy { it.equipment }.eachCount()
-                assertEquals("seed $seed, séance $session", Split.allocate(s.split, plan.blockExercises.size)[Equipment.PULLUP_BAR], counts[Equipment.PULLUP_BAR])
+                // Une place Élastique sans exercice de son niveau peut passer à un autre matériel coché (complément) :
+                // la barre a au plus une place de plus que sa part.
+                val bar = Split.allocate(s.split, plan.blockExercises.size).getValue(Equipment.PULLUP_BAR)
+                assertTrue("seed $seed, séance $session : ${counts[Equipment.PULLUP_BAR]}", counts[Equipment.PULLUP_BAR] in bar..bar + 1)
                 assertTrue(plan.blockExercises.none { it.complement })
             }
         }
@@ -304,11 +307,12 @@ class SessionGeneratorTest {
 
     @Test
     fun `rotation - le tirage favorise les exercices les moins recents`() {
-        val lower = board.filter { Equipment.STRAPS.accepts(it) && it.zone == Zone.UPPER && !it.isHard }
+        // Poids : pas de hauteur de sangles, qui passe avant les moins récents (choix du 25 décembre 2026).
+        val lower = board.filter { Equipment.WEIGHTS.accepts(it) && it.zone == Zone.UPPER && it.level == 1 }
         val oldest = lower.first()
         val lastDone = board.associate { it.id to 1_000_000L } + (oldest.id to 10L)
         val plan = SessionGenerator(Random(9)).generate(
-            board, settings(Equipment.STRAPS to 100, minutes = 15), Rotation(emptySet(), lastDone)
+            board, settings(Equipment.WEIGHTS to 100, minutes = 15), Rotation(emptySet(), lastDone)
         )
         assertEquals(oldest, plan.blocks[0][0].exercise)
     }
