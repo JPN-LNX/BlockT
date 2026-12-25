@@ -135,6 +135,21 @@ class Prefs(private val context: Context) {
         get() = sp.getInt("weeklyGoal", 3)
         set(value) = sp.edit().putInt("weeklyGoal", value.coerceIn(1, 7)).apply()
 
+    /** Sauvegarde automatique chaque semaine dans Téléchargements/BlockT (propre au téléphone, hors sauvegarde JSON). */
+    var weeklyBackup: Boolean
+        get() = sp.getBoolean("weeklyBackup", true)
+        set(value) = sp.edit().putBoolean("weeklyBackup", value).apply()
+
+    /** Date de la dernière sauvegarde hebdomadaire (ms), null s'il n'y en a pas encore eu. */
+    var lastWeeklyBackup: Long?
+        get() = sp.getLong("lastWeeklyBackup", 0L).takeIf { it > 0 }
+        set(value) = sp.edit().putLong("lastWeeklyBackup", value ?: 0L).apply()
+
+    /** Emplacement du fichier de la dernière sauvegarde hebdomadaire. */
+    var lastWeeklyBackupPlace: String?
+        get() = sp.getString("lastWeeklyBackupPlace", null)
+        set(value) = sp.edit().putString("lastWeeklyBackupPlace", value).apply()
+
     /** Langue choisie au premier lancement (ou ensuite dans les paramètres). */
     var languageChosen: Boolean
         get() = sp.getBoolean("languageChosen", false)

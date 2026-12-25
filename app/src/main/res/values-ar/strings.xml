@@ -460,6 +460,10 @@
     <string name="backup_help">التمارين والسجل والمفضلة والإعدادات والتفضيلات في ملف JSON تختاره.</string>
     <string name="backup_export">تصدير نسخة احتياطية</string>
     <string name="backup_import">استعادة نسخة احتياطية</string>
+    <string name="weekly_backup">نسخ احتياطي تلقائي أسبوعي</string>
+    <string name="weekly_backup_help">نسخة كاملة في التنزيلات/BlockT كل 7 أيام، مع الاحتفاظ بآخر 4 نسخ. انسخ واحدة خارج الهاتف من حين لآخر.</string>
+    <string name="weekly_backup_last">آخر نسخة تلقائية: %1$s</string>
+    <string name="weekly_backup_none">لا توجد نسخة تلقائية بعد: ستُنشأ الأولى بعد أول حصة لك.</string>
     <string name="backup_signature_help">قبل تثبيت إصدار موقّع بشكل مختلف (F-Droid)، صدّر نسخة احتياطية: يجب أولًا إلغاء تثبيت التطبيق القديم.</string>
     <string name="restore_title">استعادة هذه النسخة الاحتياطية؟</string>
     <string name="restore_text">ستُستبدل التمارين والسجل والمفضلة الحالية بما في الملف.</string>

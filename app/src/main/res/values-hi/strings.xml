@@ -460,6 +460,10 @@
     <string name="backup_help">एक्सरसाइज़, इतिहास, पसंदीदा, सेटिंग्स और प्राथमिकताएँ आपकी चुनी JSON फ़ाइल में।</string>
     <string name="backup_export">बैकअप एक्सपोर्ट करें</string>
     <string name="backup_import">बैकअप बहाल करें</string>
+    <string name="weekly_backup">साप्ताहिक स्वचालित बैकअप</string>
+    <string name="weekly_backup_help">हर 7 दिन में Downloads/BlockT में पूरी कॉपी, आख़िरी 4 रखी जाती हैं। समय-समय पर एक कॉपी फ़ोन से बाहर रखें।</string>
+    <string name="weekly_backup_last">आख़िरी स्वचालित बैकअप: %1$s</string>
+    <string name="weekly_backup_none">अभी कोई स्वचालित बैकअप नहीं: पहला आपके पहले सत्र के बाद बनेगा।</string>
     <string name="backup_signature_help">अलग साइन वाला संस्करण (F-Droid) इंस्टॉल करने से पहले बैकअप एक्सपोर्ट करें: पुराना ऐप पहले अनइंस्टॉल करना होगा।</string>
     <string name="restore_title">यह बैकअप बहाल करें?</string>
     <string name="restore_text">मौजूदा एक्सरसाइज़, इतिहास और पसंदीदा फ़ाइल वाले से बदल दिए जाएँगे।</string>

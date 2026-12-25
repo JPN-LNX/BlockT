@@ -517,6 +517,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _app.value = prefs.snapshot()
     }
 
+    /** Sauvegarde automatique hebdomadaire : activée, date et emplacement de la dernière. */
+    data class WeeklyBackupState(val enabled: Boolean, val last: Long?, val place: String?)
+
+    private fun weeklyBackupState() = WeeklyBackupState(prefs.weeklyBackup, prefs.lastWeeklyBackup, prefs.lastWeeklyBackupPlace)
+
+    private val _weeklyBackup = MutableStateFlow(weeklyBackupState())
+    val weeklyBackup: StateFlow<WeeklyBackupState> = _weeklyBackup.asStateFlow()
+
+    /** Relit l'état (une sauvegarde a pu être écrite au lancement ou après une séance). */
+    fun refreshWeeklyBackup() {
+        _weeklyBackup.value = weeklyBackupState()
+    }
+
+    fun setWeeklyBackup(on: Boolean) {
+        prefs.weeklyBackup = on
+        refreshWeeklyBackup()
+        if (on) launchDb {
+            repo.weeklyBackupIfDue()
+            refreshWeeklyBackup()
+        }
+    }
+
     fun setBeeps(on: Boolean) {
         prefs.beeps = on
         _app.value = prefs.snapshot()
