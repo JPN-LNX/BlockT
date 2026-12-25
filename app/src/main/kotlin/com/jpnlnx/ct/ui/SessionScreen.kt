@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +30,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -87,6 +90,7 @@ fun SessionScreen(vm: MainViewModel) {
     val favoriteIds = remember(entities) { entities.filter { it.favorite }.map { it.id }.toSet() }
     val tooHard = remember(entities) { entities.associate { it.id to it.tooHard } }
     var confirmStop by remember { mutableStateOf(false) }
+    var infoFor by remember { mutableStateOf<Exercise?>(null) }
     BackHandler(enabled = s.running) { confirmStop = true }
 
     // L'écran reste allumé et en portrait tant que la séance est affichée.
@@ -232,6 +236,11 @@ fun SessionScreen(vm: MainViewModel) {
                         }
                     }
                     if (!amrap) {
+                        TextButton(onClick = { infoFor = shown }) {
+                            Text("ⓘ " + stringResource(R.string.info_button), color = Accent)
+                        }
+                    }
+                    if (!amrap) {
                         TextButton(onClick = { openVideoSearch(context, shown) { vm.toast(noVideo) } }) {
                             Text("▶ " + stringResource(R.string.watch_video), color = Accent)
                         }
@@ -331,6 +340,8 @@ fun SessionScreen(vm: MainViewModel) {
         ) { Text(stringResource(R.string.stop_session)) }
     }
 
+    infoFor?.let { e -> ExerciseInfoSheet(e.name, vm.infoText(e), onDismiss = { infoFor = null }) }
+
     if (confirmStop) {
         AlertDialog(
             onDismissRequest = { confirmStop = false },
@@ -344,6 +355,32 @@ fun SessionScreen(vm: MainViewModel) {
             },
             dismissButton = { TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.keep_going)) } },
         )
+    }
+}
+
+/** Fiche du bouton Info : description textuelle de l'exercice, ou invitation à l'écrire dans la bibliothèque. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExerciseInfoSheet(name: String, text: String, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 24.dp)
+                .navigationBarsPadding(),
+        ) {
+            Text(name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(12.dp))
+            if (text.isNotBlank()) {
+                Text(text, style = MaterialTheme.typography.bodyLarge)
+            } else {
+                Text(stringResource(R.string.info_empty), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
+        }
     }
 }
 

@@ -39,6 +39,8 @@ data class AppPrefs(
     val dayPresets: Map<Int, SessionSettings> = emptyMap(),
     /** Programme : cycle de semaines avec progression des niveaux et deload (absent des anciennes sauvegardes). */
     val program: ProgramConfig? = null,
+    /** Langue des infos d'exercice (bouton Info de la séance), code BCP 47 ; null = langue de l'appli. */
+    val infoLanguage: String? = null,
 )
 
 /** Réglages mémorisés d'une séance à l'autre et paramètres de l'appli. */
@@ -150,6 +152,11 @@ class Prefs(private val context: Context) {
         get() = sp.getString("lastWeeklyBackupPlace", null)
         set(value) = sp.edit().putString("lastWeeklyBackupPlace", value).apply()
 
+    /** Langue des infos d'exercice (code BCP 47), null pour suivre la langue de l'appli. */
+    var infoLanguage: String?
+        get() = sp.getString("infoLanguage", null)
+        set(value) = sp.edit().putString("infoLanguage", value).apply()
+
     /** Langue choisie au premier lancement (ou ensuite dans les paramètres). */
     var languageChosen: Boolean
         get() = sp.getBoolean("languageChosen", false)
@@ -194,6 +201,7 @@ class Prefs(private val context: Context) {
         if (languageChosen) language.tag else null,
         dayPresets,
         program,
+        infoLanguage = infoLanguage,
     )
 
     /** Paramètres d'une sauvegarde (la langue est appliquée par l'écran, qui sera recréé). */
@@ -210,5 +218,6 @@ class Prefs(private val context: Context) {
         // Sauvegarde d'avant les préférences par jour : celles du téléphone sont gardées.
         if (p.dayPresets.isNotEmpty()) dayPresets = p.dayPresets
         p.program?.let { program = it }
+        infoLanguage = p.infoLanguage
     }
 }

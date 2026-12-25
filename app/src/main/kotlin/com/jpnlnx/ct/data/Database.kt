@@ -51,6 +51,8 @@ data class ExerciseEntity(
     @ColumnInfo(defaultValue = "'none'") val pattern2: String = Pattern.NONE.code,
     /** Tag « mob » : proposé par le format Mobilité. */
     @ColumnInfo(defaultValue = "0") val mob: Boolean = false,
+    /** Info du bouton Info écrite par l'utilisateur ; vide : description intégrée à l'APK (assets/exercise_info.json). */
+    @ColumnInfo(defaultValue = "''") val info: String = "",
 ) {
     fun toModel() = Exercise(
         id = id,
@@ -67,6 +69,7 @@ data class ExerciseEntity(
         pattern = Pattern.fromCode(pattern) ?: Pattern.NONE,
         pattern2 = Pattern.fromCode(pattern2) ?: Pattern.NONE,
         mob = mob,
+        info = info,
     )
 
     companion object {
@@ -86,6 +89,7 @@ data class ExerciseEntity(
             pattern = e.pattern.code,
             pattern2 = e.pattern2.code,
             mob = e.mob,
+            info = e.info,
         )
     }
 }
@@ -209,7 +213,7 @@ interface FavoriteDao {
 
 @Database(
     entities = [ExerciseEntity::class, SessionEntity::class, FavoriteEntity::class],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -268,6 +272,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_7_8 = object : Migration(7, 8) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 Migrations.SQL_7_8.forEach(db::execSQL)
+            }
+        }
+
+        /** v10 : info textuelle de l'exercice (bouton Info de la séance), ajoutée seulement si elle manque. */
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if ("info" !in columns(db, "exercises")) Migrations.SQL_9_10.forEach(db::execSQL)
             }
         }
 

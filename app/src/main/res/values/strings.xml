@@ -496,4 +496,13 @@
     <string name="donate_title">Support BlockT</string>
     <string name="donate_help">BlockT is free, with no ads and no trackers. If you enjoy it, you can support its development with a donation.</string>
     <string name="donate_button">Donate</string>
+    <string name="info_button">Info</string>
+    <string name="info_title">Info (how to do it)</string>
+    <string name="info_placeholder">Describe the movement: starting position, execution, common mistakes.</string>
+    <string name="info_help">Shown by the Info button during a workout. Different from the voice cues.</string>
+    <string name="info_help_builtin">Shown by the Info button during a workout. Different from the voice cues. Leave the built-in text or clear the field to keep the description supplied with the app (in the info language).</string>
+    <string name="info_empty">No description yet for this exercise. You can write one in the Library (edit the exercise, Info field).</string>
+    <string name="set_info_language">Exercise info language</string>
+    <string name="set_info_language_help">Language of the descriptions shown by the Info button during a workout. Exercise names stay in English.</string>
+    <string name="info_language_app">Same as the app (%1$s)</string>
 </resources>

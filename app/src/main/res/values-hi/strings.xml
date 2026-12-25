@@ -494,4 +494,13 @@
     <string name="donate_title">BlockT का समर्थन करें</string>
     <string name="donate_help">BlockT मुफ़्त है, बिना विज्ञापन और बिना ट्रैकर के। अगर आपको पसंद है, तो दान देकर इसके विकास में मदद कर सकते हैं।</string>
     <string name="donate_button">दान करें</string>
+    <string name="info_button">जानकारी</string>
+    <string name="info_title">जानकारी (कैसे करें)</string>
+    <string name="info_placeholder">मूवमेंट समझाएँ: शुरुआती स्थिति, करने का तरीका, आम गलतियाँ।</string>
+    <string name="info_help">वर्कआउट के दौरान जानकारी बटन से दिखती है। आवाज़ के सुझावों से अलग।</string>
+    <string name="info_help_builtin">वर्कआउट के दौरान जानकारी बटन से दिखती है। आवाज़ के सुझावों से अलग। ऐप का विवरण (जानकारी की भाषा में) रखने के लिए दिया गया पाठ रहने दें या फ़ील्ड खाली करें।</string>
+    <string name="info_empty">इस व्यायाम का अभी कोई विवरण नहीं है। आप इसे लाइब्रेरी में लिख सकते हैं (व्यायाम संपादित करें, जानकारी फ़ील्ड)।</string>
+    <string name="set_info_language">व्यायाम जानकारी की भाषा</string>
+    <string name="set_info_language_help">वर्कआउट के दौरान जानकारी बटन से दिखने वाले विवरण की भाषा। व्यायामों के नाम अंग्रेज़ी में ही रहते हैं।</string>
+    <string name="info_language_app">ऐप जैसी (%1$s)</string>
 </resources>

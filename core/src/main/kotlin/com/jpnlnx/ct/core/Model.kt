@@ -277,6 +277,11 @@ data class Exercise(
     val pattern2: Pattern = Pattern.NONE,
     /** Tag « mob » : exercice de mobilité ou étirement proposé par le format Mobilité. */
     val mob: Boolean = false,
+    /**
+     * Info écrite par l'utilisateur (bouton Info de la séance), vide sinon : c'est alors la description intégrée
+     * à l'APK, dans la langue des infos, qui s'affiche (voir [ExerciseInfo]). Distincte des consignes dites à l'oral.
+     */
+    val info: String = "",
 ) {
     /** L'exercice relève du schéma [p], en principal ou en secondaire. */
     fun hasPattern(p: Pattern): Boolean = p != Pattern.NONE && (pattern == p || pattern2 == p)
