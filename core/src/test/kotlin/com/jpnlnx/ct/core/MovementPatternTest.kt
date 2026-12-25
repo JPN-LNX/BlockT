@@ -365,14 +365,16 @@ class MovementPatternTest {
             val levels = MovementPattern.roundLevels(plan.blocks.size)
             assertEquals(4, plan.blocks.size)
             val pool = board.filter { !it.category.isRoutine }
+            // Comme le tirage : schéma principal, le secondaire seulement si le matériel n'a aucun principal de ce schéma.
+            fun fits(e: Exercise, p: Pattern) = e.pattern == p || (e.pattern2 == p && pool.none { o -> o.category == e.category && o.pattern == p })
             plan.blocks.forEachIndexed { r, round ->
                 round.forEach { pe ->
                     assertEquals(levels[r], pe.targetLevels)
                     // Au niveau du tour, sauf si aucun candidat de ce schéma n'existe à ce niveau.
-                    val exists = pool.any { it.hasPattern(pe.pattern) && it.level in levels[r] && !(r == 3 && MovementPattern.excludedFromLastRound(it)) }
+                    val exists = pool.any { fits(it, pe.pattern) && it.level in levels[r] && !(r == 3 && MovementPattern.excludedFromLastRound(it)) }
                     if (exists && MovementPattern.distance(pe.exercise.level, levels[r]) > 0) {
                         // Seul cas admis : les candidats à ce niveau sont déjà pris dans la séance.
-                        val free = pool.filter { it.hasPattern(pe.pattern) && it.level in levels[r] && it.key !in plan.blockExercises.map { x -> x.exercise.key } }
+                        val free = pool.filter { fits(it, pe.pattern) && it.level in levels[r] && it.key !in plan.blockExercises.map { x -> x.exercise.key } }
                         assertTrue("${pe.exercise.name} (tour ${r + 1})", free.isEmpty())
                     }
                 }
