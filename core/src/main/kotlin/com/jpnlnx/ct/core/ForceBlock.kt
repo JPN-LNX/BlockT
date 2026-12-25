@@ -58,7 +58,7 @@ object ForceBlock {
      * suit le split de la séance, et les mouvements visent un tirage, une poussée et un exercice de jambes.
      * Un matériel sans exercice Force cède sa place à un autre matériel coché, puis au Poids du corps.
      * Au plus un exercice unilatéral par tri-set (il double le temps de travail).
-     * Rotation : les exercices des 2 dernières séances sont écartés s'il reste d'autres choix, puis les
+     * Rotation : les exercices de la séance précédente (même format, hors favoris) sont écartés s'il reste d'autres choix, puis les
      * moins récents passent d'abord.
      */
     internal fun pick(

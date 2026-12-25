@@ -19,6 +19,7 @@ import com.jpnlnx.ct.core.ExerciseImporter
 import com.jpnlnx.ct.core.LibraryCleanup
 import com.jpnlnx.ct.core.Pattern
 import com.jpnlnx.ct.core.PatternRules
+import com.jpnlnx.ct.core.FormatKey
 import com.jpnlnx.ct.core.Rotation
 import com.jpnlnx.ct.core.SessionJson
 import com.jpnlnx.ct.core.SessionRecord
@@ -292,10 +293,19 @@ class Repository(private val context: Context) {
 
     suspend fun allExercises(): List<Exercise> = db.exercises().all().map { it.toModel() }
 
-    suspend fun rotation(): Rotation {
-        val last = db.sessions().latest(2).map { s -> s.done().map { it.id } }
-        val lastDone = db.exercises().all().mapNotNull { e -> e.lastDone?.let { e.id to it } }.toMap()
-        return Rotation.from(last, lastDone)
+    /**
+     * Rotation d'une séance au format [format] : les exercices de la séance précédente sont écartés si elle avait
+     * le même format, sauf les favoris.
+     */
+    suspend fun rotation(format: FormatKey): Rotation {
+        val previous = db.sessions().latest(1).firstOrNull()?.let { s ->
+            val key = runCatching { s.plan().settings.formatKey }.getOrNull() ?: return@let null
+            Rotation.Previous(key, s.done().map { it.id })
+        }
+        val all = db.exercises().all()
+        val lastDone = all.mapNotNull { e -> e.lastDone?.let { e.id to it } }.toMap()
+        val favorites = all.filter { it.favorite }.map { it.id }.toSet()
+        return Rotation.from(previous, format, lastDone, favorites)
     }
 
     suspend fun saveSession(

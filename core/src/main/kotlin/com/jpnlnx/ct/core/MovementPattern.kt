@@ -153,7 +153,7 @@ internal class MovementPatternGenerator(private val random: Random) {
     )
 
     /**
-     * Les exercices des 2 dernières séances écartés tant qu'il reste d'autres choix, puis le plus ancien (lastDone),
+     * Les exercices de la séance précédente (même format, hors favoris) écartés tant qu'il reste d'autres choix, puis le plus ancien (lastDone),
      * le hasard départageant ; un exercice marqué « Trop dur » n'est gardé qu'une fois sur 4.
      */
     private fun choose(candidates: List<Exercise>, rotation: Rotation): Exercise {

@@ -81,7 +81,7 @@ class SessionRun {
         val split = Equipment.entries.associateWith { 20 }
         val s = SessionSettings(split = split, formatDefaults = SessionSettings.FORMAT_DEFAULTS, forceDefaults = 2)
             .withFormatKey(k).withBaseTiming().copy(totalMinutes = min)
-        return runBlocking { SessionGenerator().generate(app.repository.allExercises(), s, app.repository.rotation()) }
+        return runBlocking { SessionGenerator().generate(app.repository.allExercises(), s, app.repository.rotation(s.formatKey)) }
     }
 
     private fun startSession(plan: WorkoutPlan) {

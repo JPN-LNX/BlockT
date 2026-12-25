@@ -367,7 +367,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         launchDb {
             repo.seedIfEmpty()
             val all = repo.allExercises()
-            _plan.value = generator.generate(all, effective(_settings.value), repo.rotation())
+            val settings = effective(_settings.value)
+            _plan.value = generator.generate(all, settings, repo.rotation(settings.formatKey))
             onReady()
         }
     }
@@ -377,7 +378,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun swap(block: Int, position: Int) {
         val p = _plan.value ?: return
         launchDb {
-            val replaced = generator.swap(p, block, position, repo.allExercises(), repo.rotation())
+            val replaced = generator.swap(p, block, position, repo.allExercises(), repo.rotation(p.settings.formatKey))
             if (replaced == null) _message.value = str(R.string.msg_no_swap)
             else _plan.value = replaced
         }
@@ -386,7 +387,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun swapForce(index: Int) {
         val p = _plan.value ?: return
         launchDb {
-            val replaced = generator.swapForce(p, index, repo.allExercises(), repo.rotation())
+            val replaced = generator.swapForce(p, index, repo.allExercises(), repo.rotation(p.settings.formatKey))
             if (replaced == null) _message.value = str(R.string.msg_no_swap_force)
             else _plan.value = replaced
         }
@@ -415,7 +416,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val target = st.swapTarget ?: return
         launchDb {
             val library = repo.allExercises()
-            val rotation = repo.rotation()
+            val rotation = repo.rotation(plan.settings.formatKey)
             val forceIndex = plan.force.indexOfFirst { it.exercise.id == target.id }
             var block = -1
             var position = -1

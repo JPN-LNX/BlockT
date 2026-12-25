@@ -6,7 +6,7 @@
 <li><b>Des mouvements, pas des muscles</b> : squat, charnière de hanche, fente, poussée, tirage, porté et core d'abord. L'isolation reste marginale (quelques exercices utiles d'épaules, d'avant-bras ou de bassin) et n'entre jamais dans le format Movement Pattern.</li>
 <li><b>Un entraînement fonctionnel</b> : gagner une force utile au quotidien et au sport ; travail debout, sur une jambe ou un bras, dans les 3 plans de mouvement, gainage et anti-rotation plutôt qu'esthétique.</li>
 <li><b>Tout le corps, équilibré</b> : chaque séance couvre haut du corps, bas du corps, gainage et full body, ou les 9 schémas de mouvement, avec autant de tirage que de poussée.</li>
-<li><b>Varier sans improviser</b> : les exercices des 2 dernières séances sont écartés ; chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</li>
+<li><b>Varier sans improviser</b> : les exercices de la séance précédente du même format sont écartés (sauf les favoris) ; chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</li>
 <li><b>Progresser par paliers</b> : niveaux 1 à 4 en pyramide, programme facultatif avec semaine de deload, bouton « Trop dur ». L'intensité monte et descend dans la séance et dans le cycle, sans niveau à choisir.</li>
 <li><b>S'entraîner longtemps</b> : échauffement et retour au calme intégrés, format Mobilité, mouvements défavorables au dos (sit-ups, crunchs) retirés. La régularité prime sur l'épuisement.</li>
 <li><b>Le temps commande</b> : vous choisissez une durée, l'appli remplit la séance ; tout est au temps (sauf For Time), guidé à la voix et aux bips, sans regarder l'écran.</li>

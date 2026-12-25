@@ -5,19 +5,35 @@ import kotlin.math.floor
 import kotlin.random.Random
 
 /**
- * Historique utile à la rotation : les exercices des 2 dernières séances ([recentIds])
- * et la date de dernière réalisation de chaque exercice ([lastDone], en millisecondes).
+ * Historique utile à la rotation : les exercices écartés du tirage ([recentIds]) et la date de dernière
+ * réalisation de chaque exercice ([lastDone], en millisecondes).
+ *
+ * Seuls les exercices de la séance précédente sont écartés, et seulement si elle avait le même format
+ * (Circuit, Tabata, Movement Pattern…). Les favoris ne sont jamais écartés.
  */
 data class Rotation(
     val recentIds: Set<Long> = emptySet(),
     val lastDone: Map<Long, Long> = emptyMap(),
 ) {
+    /** La dernière séance réalisée : son format et les identifiants de ses exercices. */
+    data class Previous(val format: FormatKey, val ids: Collection<Long>)
+
     companion object {
         val NONE = Rotation()
 
-        /** [lastSessions] : les identifiants réalisés à chaque séance, de la plus récente à la plus ancienne. */
+        /**
+         * Rotation d'une séance au format [format] : les exercices de [previous] sont écartés si elle avait le même
+         * format, hors [favorites].
+         */
+        fun from(previous: Previous?, format: FormatKey, lastDone: Map<Long, Long>, favorites: Set<Long> = emptySet()) =
+            Rotation(
+                if (previous == null || previous.format != format) emptySet() else previous.ids.toSet() - favorites,
+                lastDone,
+            )
+
+        /** [lastSessions] : les identifiants réalisés à chaque séance, de la plus récente à la plus ancienne (même format). */
         fun from(lastSessions: List<Collection<Long>>, lastDone: Map<Long, Long>) =
-            Rotation(lastSessions.take(2).flatten().toSet(), lastDone)
+            Rotation(lastSessions.firstOrNull().orEmpty().toSet(), lastDone)
     }
 }
 

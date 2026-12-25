@@ -398,9 +398,37 @@ class SessionGeneratorTest {
                 settings(Equipment.WEIGHTS to 50, Equipment.STRAPS to 50).copy(exerciseChoice = ExerciseChoice.RANDOM),
                 Rotation(recentIds = ids, lastDone = emptyMap()),
             )
-            // Favoris faits aux 2 dernières séances : écartés comme les autres exercices récents.
+            // Rotation construite à la main : des exercices écartés restent écartés, favoris compris.
             assertTrue(plan.blockExercises.none { it.exercise.favorite })
         }
+    }
+
+    @Test
+    fun `rotation - seule la seance precedente du meme format est ecartee, hors favoris`() {
+        val previous = Rotation.Previous(FormatKey.CIRCUIT, listOf(1L, 2L, 3L))
+        // Même format : les exercices de la séance précédente sont écartés, sauf le favori.
+        assertEquals(setOf(1L, 3L), Rotation.from(previous, FormatKey.CIRCUIT, emptyMap(), favorites = setOf(2L)).recentIds)
+        // Autre format (Movement Pattern compris) : rien n'est écarté.
+        assertTrue(Rotation.from(previous, FormatKey.TABATA, emptyMap()).recentIds.isEmpty())
+        assertTrue(Rotation.from(previous, FormatKey.MOVEMENT_PATTERN, emptyMap()).recentIds.isEmpty())
+        // Aucune séance : rien n'est écarté ; les dates de dernière réalisation sont gardées.
+        val lastDone = mapOf(1L to 5L)
+        assertTrue(Rotation.from(null, FormatKey.CIRCUIT, lastDone).recentIds.isEmpty())
+        assertEquals(lastDone, Rotation.from(previous, FormatKey.TABATA, lastDone).lastDone)
+    }
+
+    @Test
+    fun `aleatoire - un favori fait a la seance precedente peut ressortir`() {
+        val favs = listOf("Kettlebell Swing", "Suspensions Face Pull", "Kettlebell Windmill")
+        val base = withFavorites(*favs.toTypedArray())
+        val favIds = base.filter { it.favorite }.map { it.id }.toSet()
+        val s = settings(Equipment.WEIGHTS to 50, Equipment.STRAPS to 50).copy(exerciseChoice = ExerciseChoice.RANDOM)
+        val rotation = Rotation.from(Rotation.Previous(s.formatKey, base.map { it.id }), s.formatKey, emptyMap(), favIds)
+        assertTrue(rotation.recentIds.none { it in favIds })
+        val seen = (0 until 30).flatMap { seed ->
+            SessionGenerator(Random(seed)).generate(base, s, rotation).blockExercises.filter { it.exercise.favorite }
+        }
+        assertTrue(seen.isNotEmpty())
     }
 
     @Test

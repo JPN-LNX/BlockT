@@ -218,7 +218,7 @@
     <string name="principle_3_title">全身均衡</string>
     <string name="principle_3_body">每次训练都覆盖上肢、下肢、核心和全身，或 9 种动作模式，拉与推同样多。</string>
     <string name="principle_4_title">多样而不随意</string>
-    <string name="principle_4_body">最近 2 次训练做过的动作会被避开：每次训练都是新的，但始终按同样的规则构建。</string>
+    <string name="principle_4_body">上一次同一形式训练做过的动作会被避开（收藏除外）：每次训练都是新的，但始终按同样的规则构建。</string>
     <string name="principle_5_title">循序渐进</string>
     <string name="principle_5_body">1 到 4 级金字塔式难度、带减量周的可选计划、“太难”按钮：强度在一次训练和整个周期中起伏，无需选择难度。</string>
     <string name="principle_6_title">长期坚持</string>
