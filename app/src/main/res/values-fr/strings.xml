@@ -511,4 +511,9 @@
     <string name="set_info_language">Langue des infos d\'exercice</string>
     <string name="set_info_language_help">Langue des descriptions affichées par le bouton Info pendant la séance. Les noms d\'exercices restent en anglais.</string>
     <string name="info_language_app">Comme l\'appli (%1$s)</string>
+    <string name="force_tempo">Tempo guidé au bloc force</string>
+    <string name="force_tempo_help">Un bip discret au début de chaque descente de 3 s et de chaque montée de 1 s</string>
+    <string name="big_display">Affichage grand format</string>
+    <string name="big_display_help">Chrono et nom de l\'exercice lisibles à 2 ou 3 m, téléphone posé au sol</string>
+    <string name="resume_in">Reprise</string>
 </resources>

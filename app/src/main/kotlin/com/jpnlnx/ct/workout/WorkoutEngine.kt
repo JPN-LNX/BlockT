@@ -49,7 +49,12 @@ object WorkoutEngine {
         val stepStartMs: Long = 0,
         /** For Time : résultat par bloc, temps en secondes si fini, nombre d'étapes faites en négatif au plafond. */
         val forTimes: Map<Int, Int> = emptyMap(),
+        /** Reprise après une pause : millisecondes restantes du « 3, 2, 1 » avant que le chrono reparte (0 = aucun). */
+        val resumeMs: Long = 0,
     ) {
+        /** Chiffre du « 3, 2, 1 » de reprise affiché, 0 hors reprise. */
+        val resumeSec: Int get() = if (resumeMs > 0) ((resumeMs + 999) / 1000).toInt() else 0
+
         val phase: Phase? get() = phases.getOrNull(index)
         val remainingSec: Int get() = ((remainingMs + 999) / 1000).toInt()
         val elapsedSec: Int get() = phase?.let { ((it.durationSec * 1000L - remainingMs) / 1000).toInt() } ?: 0
@@ -97,7 +102,15 @@ object WorkoutEngine {
     }
 
     /** Signal sonore ou vibration. */
-    enum class Signal { COUNTDOWN, PHASE_START, EFFORT_START, EFFORT_END, FINISH }
+    enum class Signal { COUNTDOWN, PHASE_START, EFFORT_START, EFFORT_END, FINISH, TEMPO_DOWN, TEMPO_UP }
+
+    /** Durée du « 3, 2, 1 » dit avant que le chrono reparte après une pause. */
+    const val RESUME_MS = 3000L
+
+    /** Tempo guidé du bloc force : 3 s de descente, 1 s de montée, après le départ et avant le décompte final. */
+    const val TEMPO_DOWN_SEC = 3
+    const val TEMPO_UP_SEC = 1
+    private const val TEMPO_START_SEC = 3
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
@@ -111,6 +124,8 @@ object WorkoutEngine {
     var silence: () -> Unit = {}
     var signal: (Signal) -> Unit = {}
     var onEnd: (State) -> Unit = {}
+    /** Tempo guidé au bloc force (réglage des Paramètres, désactivé par défaut). */
+    var tempo: Boolean = false
 
     /** Horloge monotone du chrono (millisecondes) ; remplacée dans les tests pour dérouler une séance en accéléré. */
     internal var clock: () -> Long = { SystemClock.elapsedRealtime() }
@@ -119,6 +134,7 @@ object WorkoutEngine {
     private var scripts: List<Map<Int, List<Spoken>>> = emptyList()
     private var spokenUpTo = -1
     private var lastBeep = -1
+    private var lastTempo = -1
 
     fun start(plan: WorkoutPlan, scope: CoroutineScope) {
         job?.cancel()
@@ -202,6 +218,10 @@ object WorkoutEngine {
     private fun tick(dt: Long) {
         val s = _state.value
         if (!s.running || s.paused) return
+        if (s.resumeMs > 0) {
+            resumeTick(s, dt)
+            return
+        }
         val remaining = s.remainingMs - dt
         if (remaining <= 0) {
             val p = s.phase
@@ -226,6 +246,40 @@ object WorkoutEngine {
                 lastBeep = sec
                 signal(Signal.COUNTDOWN)
             }
+            if (tempo && p != null) tempoTick(p, remaining)
+        }
+    }
+
+    /** « 3, 2, 1 » de reprise : le chrono reste arrêté, chaque chiffre est dit et bipé, puis la séance repart. */
+    private fun resumeTick(s: State, dt: Long) {
+        val left = s.resumeMs - dt
+        if (left <= 0) {
+            _state.value = s.copy(resumeMs = 0)
+            signal(Signal.PHASE_START)
+            return
+        }
+        val before = ((s.resumeMs + 999) / 1000).toInt()
+        val now = ((left + 999) / 1000).toInt()
+        _state.value = s.copy(resumeMs = left)
+        if (now < before) {
+            speak(Spoken("$now"))
+            signal(Signal.COUNTDOWN)
+        }
+    }
+
+    /**
+     * Tempo guidé pendant un effort du bloc force : un bip grave au début de chaque descente (3 s), un bip aigu au
+     * début de chaque montée (1 s), à partir de la 3e seconde (après « go ») et jusqu'au décompte final.
+     */
+    private fun tempoTick(p: Phase, remainingMs: Long) {
+        if (p.type != PhaseType.EFFORT || p.section != Section.FORCE) return
+        val elapsed = ((p.durationSec * 1000L - remainingMs) / 1000).toInt()
+        val left = ((remainingMs + 999) / 1000).toInt()
+        if (elapsed < TEMPO_START_SEC || left <= 4 || elapsed == lastTempo) return
+        lastTempo = elapsed
+        when ((elapsed - TEMPO_START_SEC) % (TEMPO_DOWN_SEC + TEMPO_UP_SEC)) {
+            0 -> signal(Signal.TEMPO_DOWN)
+            TEMPO_DOWN_SEC -> signal(Signal.TEMPO_UP)
         }
     }
 
@@ -306,18 +360,32 @@ object WorkoutEngine {
             return
         }
         val target = index.coerceAtLeast(0)
-        _state.value = from.copy(index = target, remainingMs = from.phases[target].durationSec * 1000L, step = 0, stepStartMs = 0)
+        _state.value = from.copy(index = target, remainingMs = from.phases[target].durationSec * 1000L, step = 0, stepStartMs = 0, resumeMs = 0)
         spokenUpTo = -1
         lastBeep = -1
+        lastTempo = -1
         holdSwitchSaid = false
         val type = from.phases[target].type
         if (!quiet) signal(if (type == PhaseType.EFFORT || type == PhaseType.AMRAP || type == PhaseType.FOR_TIME) Signal.EFFORT_START else Signal.PHASE_START)
         announce()
     }
 
+    /**
+     * Pause ou reprise. La reprise passe par un « 3, 2, 1 » dit à voix haute avant que le chrono reparte ; un appui
+     * pendant ce décompte remet en pause.
+     */
     fun togglePause() {
         val s = _state.value
-        if (s.running) _state.value = s.copy(paused = !s.paused)
+        if (!s.running) return
+        when {
+            s.paused -> {
+                silence()
+                _state.value = s.copy(paused = false, resumeMs = RESUME_MS)
+                speak(Spoken("${(RESUME_MS / 1000).toInt()}"))
+                signal(Signal.COUNTDOWN)
+            }
+            else -> _state.value = s.copy(paused = true, resumeMs = 0)
+        }
     }
 
     /** Met en pause (appel entrant) ; sans effet si la séance est déjà en pause. */
@@ -325,7 +393,7 @@ object WorkoutEngine {
         val s = _state.value
         if (s.running && !s.paused) {
             silence()
-            _state.value = s.copy(paused = true)
+            _state.value = s.copy(paused = true, resumeMs = 0)
         }
     }
 

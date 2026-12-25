@@ -511,4 +511,9 @@
     <string name="set_info_language">لغة معلومات التمارين</string>
     <string name="set_info_language_help">لغة الأوصاف التي يعرضها زر معلومات أثناء الحصة. تبقى أسماء التمارين بالإنجليزية.</string>
     <string name="info_language_app">مثل التطبيق (%1$s)</string>
+    <string name="force_tempo">إيقاع موجَّه في كتلة القوة</string>
+    <string name="force_tempo_help">صفير خفيف عند بدء كل نزول لمدة 3 ث وكل صعود لمدة 1 ث</string>
+    <string name="big_display">عرض كبير</string>
+    <string name="big_display_help">المؤقت واسم التمرين مقروءان من 2 إلى 3 م والهاتف على الأرض</string>
+    <string name="resume_in">استئناف</string>
 </resources>

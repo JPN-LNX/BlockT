@@ -90,6 +90,10 @@ fun SessionScreen(vm: MainViewModel) {
     val entities by vm.exerciseEntities.collectAsStateWithLifecycle()
     val favoriteIds = remember(entities) { entities.filter { it.favorite }.map { it.id }.toSet() }
     val tooHard = remember(entities) { entities.associate { it.id to it.tooHard } }
+    val appPrefs by vm.app.collectAsStateWithLifecycle()
+    // Grand format : chrono et nom de l'exercice lisibles à 2 ou 3 m, téléphone posé au sol.
+    val big = appPrefs.bigDisplay
+    val nameSize = if (big) 44.sp else MaterialTheme.typography.headlineMedium.fontSize
     var confirmStop by remember { mutableStateOf(false) }
     var infoFor by remember { mutableStateOf<Exercise?>(null) }
     BackHandler(enabled = s.running) { confirmStop = true }
@@ -143,13 +147,13 @@ fun SessionScreen(vm: MainViewModel) {
                     phaseLabel(phase).uppercase() + if (s.paused) " · " + stringResource(R.string.paused_upper) else "",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
+                    fontSize = if (big) 28.sp else 20.sp,
                     modifier = Modifier.weight(1f),
                 )
                 // Temps restant avant la fin de la séance.
                 Column(horizontalAlignment = Alignment.End) {
                     Text(stringResource(R.string.ends_in), color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
-                    Text(formatClock(s.totalRemainingSec), color = Color.White, fontWeight = FontWeight.Medium, fontSize = 20.sp)
+                    Text(formatClock(s.totalRemainingSec), color = Color.White, fontWeight = FontWeight.Medium, fontSize = if (big) 28.sp else 20.sp)
                 }
             }
             val hasForce = plan?.force?.isNotEmpty() == true
@@ -200,7 +204,7 @@ fun SessionScreen(vm: MainViewModel) {
         ) {
             if (forTime && stepEx != null) {
                 // For Time : l'exercice à faire et son objectif ; le bouton « Fait » passe au suivant.
-                Text(stepEx.name, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                Text(stepEx.name, style = MaterialTheme.typography.headlineMedium, fontSize = nameSize, lineHeight = nameSize * 1.1f, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                 val t = ForTime.target(stepEx)
                 Text(
                     if (t.timed) stringResource(R.string.for_time_hold, s.holdRemainingSec ?: t.seconds)
@@ -220,6 +224,8 @@ fun SessionScreen(vm: MainViewModel) {
                 Text(
                     (if (exercising) phase.exercise?.name else phase.next?.name) ?: "",
                     style = MaterialTheme.typography.headlineMedium,
+                    fontSize = nameSize,
+                    lineHeight = nameSize * 1.1f,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
                 )
@@ -283,13 +289,24 @@ fun SessionScreen(vm: MainViewModel) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            // For Time : le chrono monte, plafond affiché dessous.
-            Text(
-                if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
-                fontSize = if (amrap || forTime) 80.sp else 120.sp,
-                fontWeight = FontWeight.Light,
-                color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
-            )
+            // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
+            if (s.resumeSec > 0) {
+                Text(stringResource(R.string.resume_in), color = Accent, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Text("${s.resumeSec}", fontSize = if (big) 200.sp else 120.sp, fontWeight = FontWeight.Light, color = Accent)
+            } else {
+                // For Time : le chrono monte, plafond affiché dessous.
+                Text(
+                    if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
+                    fontSize = when {
+                        amrap || forTime -> if (big) 120.sp else 80.sp
+                        big -> 200.sp
+                        else -> 120.sp
+                    },
+                    lineHeight = if (big) 200.sp else 120.sp,
+                    fontWeight = FontWeight.Light,
+                    color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
+                )
+            }
             if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted)
             LinearProgressIndicator(
                 progress = { if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress },
@@ -299,7 +316,7 @@ fun SessionScreen(vm: MainViewModel) {
                 gapSize = 0.dp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(12.dp)
+                    .height(if (big) 20.dp else 12.dp)
                     .clip(RoundedCornerShape(6.dp)),
             )
             Spacer(Modifier.height(16.dp))
@@ -325,7 +342,8 @@ fun SessionScreen(vm: MainViewModel) {
                     ) { Text(stringResource(R.string.amrap_plus_one), fontSize = 20.sp) }
                 }
             } else if ((exercising || phase.type == PhaseType.EFFORT) && phase.next != null && phase.next != phase.exercise) {
-                Text(stringResource(R.string.next_name, phase.next!!.name), color = TextMuted, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.next_name, phase.next!!.name), color = TextMuted, textAlign = TextAlign.Center,
+                    fontSize = if (big) 24.sp else MaterialTheme.typography.bodyLarge.fontSize)
             }
             if (phase.section == Section.COOLDOWN && plan?.settings?.cooldown == CooldownMode.OFFER) {
                 Spacer(Modifier.height(12.dp))

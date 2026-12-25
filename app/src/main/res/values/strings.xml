@@ -513,4 +513,9 @@
     <string name="set_info_language">Exercise info language</string>
     <string name="set_info_language_help">Language of the descriptions shown by the Info button during a workout. Exercise names stay in English.</string>
     <string name="info_language_app">Same as the app (%1$s)</string>
+    <string name="force_tempo">Guided tempo in the strength block</string>
+    <string name="force_tempo_help">A soft beep to start each 3-second lowering and each 1-second lift</string>
+    <string name="big_display">Large display</string>
+    <string name="big_display_help">Timer and exercise name readable from 2 to 3 m, phone on the floor</string>
+    <string name="resume_in">Resuming</string>
 </resources>

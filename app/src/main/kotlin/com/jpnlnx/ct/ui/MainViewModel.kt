@@ -578,6 +578,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _app.value = prefs.snapshot()
     }
 
+    fun setBigDisplay(on: Boolean) {
+        prefs.bigDisplay = on
+        _app.value = prefs.snapshot()
+    }
+
+    fun setForceTempo(on: Boolean) {
+        prefs.forceTempo = on
+        com.jpnlnx.ct.workout.WorkoutEngine.tempo = on
+        _app.value = prefs.snapshot()
+    }
+
     fun setDucking(mode: DuckingMode) {
         prefs.ducking = mode
         _app.value = prefs.snapshot()

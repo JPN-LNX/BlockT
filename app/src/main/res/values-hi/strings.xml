@@ -511,4 +511,9 @@
     <string name="set_info_language">व्यायाम जानकारी की भाषा</string>
     <string name="set_info_language_help">वर्कआउट के दौरान जानकारी बटन से दिखने वाले विवरण की भाषा। व्यायामों के नाम अंग्रेज़ी में ही रहते हैं।</string>
     <string name="info_language_app">ऐप जैसी (%1$s)</string>
+    <string name="force_tempo">स्ट्रेंथ ब्लॉक में गाइडेड टेम्पो</string>
+    <string name="force_tempo_help">हर 3 सेकंड नीचे जाने और 1 सेकंड ऊपर आने की शुरुआत पर हल्की बीप</string>
+    <string name="big_display">बड़ा डिस्प्ले</string>
+    <string name="big_display_help">फ़ोन ज़मीन पर रखा हो तो 2–3 मीटर से टाइमर और एक्सरसाइज़ का नाम पढ़ सकें</string>
+    <string name="resume_in">फिर से शुरू</string>
 </resources>
