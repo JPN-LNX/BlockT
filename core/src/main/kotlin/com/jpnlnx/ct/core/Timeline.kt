@@ -100,7 +100,7 @@ object Timeline {
         }
         when {
             plan.movementPattern -> movementPattern(plan, phases)
-            plan.format == WorkoutFormat.CIRCUIT -> circuit(plan, phases)
+            plan.format == WorkoutFormat.CIRCUIT || plan.format == WorkoutFormat.ENDURANCE -> circuit(plan, phases)
             plan.format == WorkoutFormat.TABATA -> tabata(plan, phases)
             plan.format == WorkoutFormat.EMOM -> emom(plan, phases)
             plan.format == WorkoutFormat.AMRAP -> amrap(plan, phases)

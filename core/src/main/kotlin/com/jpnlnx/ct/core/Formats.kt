@@ -50,7 +50,7 @@ object Formats {
      * Au moins un bloc (ou un exercice en Tabata).
      */
     fun exerciseCount(s: SessionSettings, availableSec: Int): Int = when (s.format) {
-        WorkoutFormat.CIRCUIT -> error("circuit : voir SessionGenerator.blockCount")
+        WorkoutFormat.CIRCUIT, WorkoutFormat.ENDURANCE -> error("circuit : voir SessionGenerator.blockCount")
         WorkoutFormat.TABATA -> ((availableSec + TABATA_BREAK) / (tabataSeconds + TABATA_BREAK)).coerceAtLeast(1)
         WorkoutFormat.EMOM -> {
             // La récupération de chaque minute sépare déjà les blocs : pas de pause sans pause réglée.

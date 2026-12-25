@@ -204,6 +204,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 // corps, Niveaux, Exercices, Échauffement et retour au calme. Option sans effet dans le format :
                 // masquée ; option imposée : carte fixe « Imposé par … », jamais un contrôle grisé sans explication.
                 val mobility = s.mobility
+                val endurance = s.endurance
                 val formatName = if (locked) stringResource(R.string.format_movement_pattern) else stringResource(formatRes(s.format))
                 val imposed = stringResource(R.string.imposed_by, formatName)
 
@@ -271,6 +272,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                         WorkoutFormat.CIRCUIT -> "${s.effortSec} s · ${s.transitionSec} s · " + formatSeconds(s.pauseSec)
                         WorkoutFormat.HIIT -> "${s.effortSec} s / ${s.transitionSec} s · " + formatSeconds(s.pauseSec)
                         WorkoutFormat.MOBILITY -> "${s.effortSec} s · ${Mobility.STRETCH_SEC} s · ${s.transitionSec} s"
+                        WorkoutFormat.ENDURANCE -> "${s.effortSec} s · ${s.transitionSec} s · " + stringResource(R.string.none)
                         WorkoutFormat.FOR_TIME -> stringResource(R.string.for_time_rhythm, ForTime.ROUNDS, ForTime.CAP_MIN) + " · " + formatSeconds(s.pauseSec)
                         WorkoutFormat.EMOM -> "${Formats.EMOM_WORK} s / ${Formats.EMOM_REST} s · " +
                             if (s.pauseSec == 0) stringResource(R.string.none) else formatSeconds(s.pauseSec)
@@ -283,18 +285,28 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                             vm.updateSettings(s.copy(amrapMinutes = it))
                         }
                     }
+                    if (endurance) {
+                        // Endurance douce : efforts longs, de 60 à 120 s par pas de 15 s.
+                        ValueSlider(stringResource(R.string.effort_per_exercise), stringResource(R.string.dur_s, s.effortSec),
+                            s.effortSec.coerceIn(SessionSettings.ENDURANCE_EFFORT_MIN, SessionSettings.ENDURANCE_EFFORT_MAX),
+                            SessionSettings.ENDURANCE_EFFORT_MIN, SessionSettings.ENDURANCE_EFFORT_MAX, 15) {
+                            vm.updateSettings(s.copy(effortSec = it))
+                        }
+                    }
                     if (circuit || s.format == WorkoutFormat.HIIT || mobility) {
                         ValueSlider(stringResource(if (mobility) R.string.mobility_effort else R.string.effort_per_exercise), stringResource(R.string.dur_s, s.effortSec), s.effortSec, 20, 60, 5) {
                             vm.updateSettings(s.copy(effortSec = it))
                         }
                     }
-                    if (circuit || s.format == WorkoutFormat.PYRAMID || s.format == WorkoutFormat.HIIT || mobility) {
+                    if (circuit || s.format == WorkoutFormat.PYRAMID || s.format == WorkoutFormat.HIIT || mobility || endurance) {
                         ValueSlider(stringResource(if (s.format == WorkoutFormat.HIIT) R.string.hiit_rest else R.string.transition_between), stringResource(R.string.dur_s, s.transitionSec), s.transitionSec, 0, 30, 5) {
                             vm.updateSettings(s.copy(transitionSec = it))
                         }
                     }
                     if (mobility) {
                         Text(stringResource(R.string.mobility_rhythm_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                    } else if (endurance) {
+                        ImposedText(imposed + " : " + stringResource(R.string.endurance_no_pause))
                     } else {
                         ValueSlider(
                             stringResource(if (s.format == WorkoutFormat.PYRAMID) R.string.pause_between_pyramids else R.string.pause_between_blocks),
@@ -374,6 +386,9 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                     Fixed("levels", stringResource(R.string.levels), stringResource(circuitModeRes(s.circuitMode)), imposed)
                     Fixed("choice", stringResource(R.string.section_exercises), stringResource(R.string.choice_random), imposed)
                 } else {
+                if (endurance) {
+                    Fixed("levels", stringResource(R.string.levels), stringResource(circuitModeRes(CircuitMode.LIGHT)), imposed)
+                } else {
                 Fold("levels", stringResource(R.string.levels), stringResource(circuitModeRes(s.circuitMode)), open, vm::toggleSection) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircuitMode.entries.forEach { m ->
@@ -406,6 +421,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                             Modifier.padding(top = 8.dp),
                         )
                     }
+                }
                 }
 
                 // Section Exercices : choix des exercices, puis bloc force (Circuit seulement).
@@ -988,11 +1004,12 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
         WorkoutFormat.HIIT -> stringResource(R.string.summary_hiit, count / 4)
         WorkoutFormat.MOBILITY -> stringResource(R.string.summary_mobility, count)
         WorkoutFormat.FOR_TIME -> stringResource(R.string.summary_for_time, count / 4)
+        WorkoutFormat.ENDURANCE -> stringResource(R.string.summary_blocks, SessionGenerator.blockCount(s.withEnduranceLocks()))
     }
     val headline = (if (s.movementPattern) stringResource(R.string.format_movement_pattern) else stringResource(formatRes(s.format))) +
         " · " + stringResource(R.string.dur_min, s.totalMinutes)
     val rhythmText = when (s.format) {
-        WorkoutFormat.CIRCUIT, WorkoutFormat.HIIT -> " · ${s.effortSec} s / ${s.transitionSec} s"
+        WorkoutFormat.CIRCUIT, WorkoutFormat.HIIT, WorkoutFormat.ENDURANCE -> " · ${s.effortSec} s / ${s.transitionSec} s"
         WorkoutFormat.AMRAP -> " · " + stringResource(R.string.dur_min, s.amrapMinutes)
         WorkoutFormat.EMOM -> " · ${Formats.EMOM_WORK} s / ${Formats.EMOM_REST} s"
         else -> ""
@@ -1000,7 +1017,7 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
     // Mobilité : ni niveaux, ni favoris, ni échauffement ni retour au calme en plus.
     val extras = if (s.mobility) "" else buildList {
         if (circuit && s.forceEnabled) add(stringResource(R.string.summary_force_min, s.forceMinutes))
-        add(stringResource(circuitModeRes(s.circuitMode)))
+        add(stringResource(circuitModeRes(if (s.endurance) CircuitMode.LIGHT else s.circuitMode)))
         add(if (s.exerciseChoice == ExerciseChoice.FAVORITES) "★ " + stringResource(R.string.choice_favorites) else stringResource(R.string.choice_random))
         if (s.quiet) add(stringResource(R.string.quiet_short))
         if (s.warmup) add(stringResource(R.string.warmup))

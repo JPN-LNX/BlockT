@@ -84,3 +84,30 @@ class HistoryCsvTest {
         assertTrue(lines[2].startsWith("2026-12-21;07:30;Tabata;30;25.0;non;;;1;Air Squat"))
     }
 }
+
+class EnduranceTest {
+    private val board: List<Exercise> = ExerciseImporter.parseBoardJson(File("../app/src/main/assets/exercise_board.json").readText())
+
+    @Test
+    fun `endurance douce - 45 min, efforts de 90 s, niveaux 1-2, sans pause`() {
+        val s = SessionSettings(split = mapOf(Equipment.BODYWEIGHT to 50, Equipment.WEIGHTS to 50), cooldown = CooldownMode.ON)
+            .withFormatKey(FormatKey.ENDURANCE)
+        assertEquals(90, s.effortSec)
+        assertEquals(0, s.pauseSec)
+        for (seed in 0 until 20) {
+            val plan = SessionGenerator(Random(seed)).generate(board, s.copy(circuitMode = CircuitMode.PYRAMID, pauseSec = 60, forceEnabled = true))
+            assertEquals(CircuitMode.LIGHT, plan.settings.circuitMode)
+            assertTrue(plan.force.isEmpty())
+            assertTrue(plan.blockExercises.all { it.exercise.level <= 2 })
+            assertTrue(plan.blocks.all { it.size == 4 })
+            val phases = Timeline.build(plan)
+            assertTrue(phases.none { it.type == PhaseType.PAUSE })
+            assertTrue(phases.filter { it.type == PhaseType.EFFORT }.all { it.durationSec == 90 })
+            val total = Timeline.totalSeconds(phases)
+            assertTrue("$seed : $total s", total in 40 * 60..47 * 60)
+        }
+        // Effort borné entre 60 et 120 s.
+        assertEquals(120, s.copy(effortSec = 200).withEnduranceLocks().effortSec)
+        assertEquals(60, s.copy(effortSec = 30).withEnduranceLocks().effortSec)
+    }
+}

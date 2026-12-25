@@ -540,4 +540,11 @@
     <string name="backup_folder_reset">العودة إلى التنزيلات</string>
     <string name="backup_folder_help">مثل مجلد Syncthing أو بطاقة SD للاحتفاظ بنسخة خارج الهاتف. إذا تعذر الوصول إلى المجلد، تُحفظ النسخة في التنزيلات/BlockT.</string>
     <string name="auto_backups_title">النسخ الأسبوعية</string>
+    <string name="format_endurance">تحمّل خفيف</string>
+    <string name="format_endurance_help">جهود طويلة (90 ث) لتمارين سهلة (المستويان 1-2) متتالية بلا استراحة: تعافٍ نشط</string>
+    <string name="source_note_endurance">يصف مرجع NSCA تدريب التحمّل الهوائي: جهود طويلة بشدة معتدلة. يطبّق BlockT هذا المبدأ على دائرة من التمارين السهلة بدلًا من الجري أو الدراجة.</string>
+    <string name="pros_endurance">يحرّك الجسم كله لفترة طويلة دون إنهاك. مناسب لأيام التعافي والمبتدئين والعودة بعد انقطاع. يعمل بلطف على المفاصل والتنفس.</string>
+    <string name="cons_endurance">مكسب قليل في القوة لأن التمارين تبقى سهلة. قد تبدو الجهود الطويلة رتيبة. لا يغني عن تدريب قلبي حقيقي (الجري، الدراجة، السباحة).</string>
+    <string name="endurance_rhythm">جهد %1$d ث · انتقال %2$d ث · بلا استراحة</string>
+    <string name="endurance_no_pause">لا استراحة بين الكتل</string>
 </resources>

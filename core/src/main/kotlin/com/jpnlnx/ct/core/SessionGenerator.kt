@@ -84,7 +84,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
             cooldownSec: Int = cooldownSeconds(settings),
         ): Int {
             val available = settings.totalMinutes * 60 - warmupSeconds(settings) - cooldownSec - forceSeconds
-            if (settings.format != WorkoutFormat.CIRCUIT) {
+            if (settings.format != WorkoutFormat.CIRCUIT && settings.format != WorkoutFormat.ENDURANCE) {
                 return (Formats.exerciseCount(settings, available) + BLOCK_SIZE - 1) / BLOCK_SIZE
             }
             if (settings.pauseSec == 0) {
@@ -167,7 +167,9 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val planLevel: Int get() = if (alternate) 0 else level
     }
 
-    fun generate(library: List<Exercise>, settings: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
+    fun generate(library: List<Exercise>, settingsIn: SessionSettings, rotation: Rotation = Rotation.NONE): WorkoutPlan {
+        // Endurance douce : blocs de circuit sans pause, exercices faciles seulement.
+        val settings = settingsIn.withEnduranceLocks()
         if (settings.movementPattern) return generateMovementPattern(library, settings.withMovementPatternLocks(), rotation)
         if (settings.mobility) return Mobility.Generator(random).plan(library, settings, rotation)
         // Transitions allongées pour régler les sangles : comptées dans la durée totale (reprises sur les pauses). Si

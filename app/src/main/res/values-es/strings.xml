@@ -540,4 +540,11 @@
     <string name="backup_folder_reset">Volver a Descargas</string>
     <string name="backup_folder_help">Por ejemplo una carpeta de Syncthing o una tarjeta SD, para tener una copia fuera del móvil. Si la carpeta ya no está disponible, la copia va a Descargas/BlockT.</string>
     <string name="auto_backups_title">Copias semanales</string>
+    <string name="format_endurance">Resistencia suave</string>
+    <string name="format_endurance_help">Esfuerzos largos (90 s) de ejercicios fáciles (niveles 1-2), seguidos sin pausa: recuperación activa</string>
+    <string name="source_note_endurance">La referencia de la NSCA describe el entrenamiento de resistencia aeróbica: esfuerzos largos a intensidad moderada. BlockT aplica este principio a un circuito de ejercicios fáciles en lugar de a la carrera o la bici.</string>
+    <string name="pros_endurance">Mueve todo el cuerpo durante mucho tiempo sin agotarse. Bueno para días de recuperación, principiantes y la vuelta tras un parón. Trabaja suavemente articulaciones y respiración.</string>
+    <string name="cons_endurance">Poca ganancia de fuerza, ya que los ejercicios son fáciles. Los esfuerzos largos pueden resultar monótonos. No sustituye un verdadero trabajo cardio (carrera, bici, natación).</string>
+    <string name="endurance_rhythm">Esfuerzo %1$d s · transición %2$d s · sin pausa</string>
+    <string name="endurance_no_pause">sin pausa entre bloques</string>
 </resources>

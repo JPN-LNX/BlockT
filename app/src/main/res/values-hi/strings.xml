@@ -540,4 +540,11 @@
     <string name="backup_folder_reset">डाउनलोड पर वापस</string>
     <string name="backup_folder_help">जैसे Syncthing फ़ोल्डर या SD कार्ड, ताकि फ़ोन से बाहर एक कॉपी रहे। अगर फ़ोल्डर तक पहुँच न हो, तो कॉपी डाउनलोड/BlockT में जाती है।</string>
     <string name="auto_backups_title">साप्ताहिक कॉपियाँ</string>
+    <string name="format_endurance">हल्का एंड्योरेंस</string>
+    <string name="format_endurance_help">आसान एक्सरसाइज़ (लेवल 1-2) की लंबी मेहनत (90 सेकंड), बिना ब्रेक के: सक्रिय रिकवरी</string>
+    <string name="source_note_endurance">NSCA की संदर्भ पुस्तक एरोबिक एंड्योरेंस ट्रेनिंग बताती है: मध्यम तीव्रता पर लंबी मेहनत। BlockT यह सिद्धांत दौड़ने या साइकिल के बजाय आसान एक्सरसाइज़ के सर्किट पर लागू करता है।</string>
+    <string name="pros_endurance">बिना थके लंबे समय तक पूरे शरीर को चलाता है। रिकवरी के दिनों, शुरुआती लोगों और ब्रेक के बाद वापसी के लिए अच्छा। जोड़ों और साँस पर हल्का काम करता है।</string>
+    <string name="cons_endurance">एक्सरसाइज़ आसान रहने से ताक़त कम बढ़ती है। लंबी मेहनत एकरस लग सकती है। असली कार्डियो (दौड़, साइकिल, तैराकी) का विकल्प नहीं।</string>
+    <string name="endurance_rhythm">मेहनत %1$d सेकंड · ट्रांज़िशन %2$d सेकंड · बिना ब्रेक</string>
+    <string name="endurance_no_pause">ब्लॉकों के बीच कोई ब्रेक नहीं</string>
 </resources>

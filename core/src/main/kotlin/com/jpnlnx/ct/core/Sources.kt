@@ -6,7 +6,7 @@ package com.jpnlnx.ct.core
  * explique le lien avec l'appli est traduit dans l'interface (clé [SourceTopic.name]).
  * Livres vérifiés le 22 décembre 2026 (éditeur ou catalogue de bibliothèque).
  */
-enum class SourceTopic { CIRCUIT, TABATA, EMOM, AMRAP, PYRAMID, HIIT, MOVEMENT_PATTERN, MOBILITY, FOR_TIME, FORCE_BLOCK }
+enum class SourceTopic { CIRCUIT, TABATA, EMOM, AMRAP, PYRAMID, HIIT, MOVEMENT_PATTERN, MOBILITY, FOR_TIME, ENDURANCE, FORCE_BLOCK }
 
 /** Ce que le livre dit du format tel que l'appli le pratique. */
 enum class Evidence {
@@ -67,11 +67,15 @@ object Sources {
             BookRef("Kelly Starrett", "Becoming a Supple Leopard", "Victory Belt", 2015, "978-1-62860-083-4", "2nd ed."),
         )),
         SourceSheet(SourceTopic.FOR_TIME, Evidence.DIRECT, listOf(crossTraining, kettlebellWod)),
-        SourceSheet(SourceTopic.FORCE_BLOCK, Evidence.RELATED, listOf(
-            BookRef("G. Gregory Haff, N. Travis Triplett (NSCA)", "Essentials of Strength Training and Conditioning", "Human Kinetics", 2016, "978-1-4925-0162-6", "4th ed."),
-        )),
+        // Endurance douce : le chapitre du NSCA sur l'entraînement aérobie (effort long et modéré) ; l'appli
+        // l'applique à un circuit d'exercices faciles plutôt qu'à la course ou au vélo.
+        SourceSheet(SourceTopic.ENDURANCE, Evidence.RELATED, listOf(nsca)),
+        SourceSheet(SourceTopic.FORCE_BLOCK, Evidence.RELATED, listOf(nsca)),
     )
 
+    private val nsca get() = BookRef(
+        "G. Gregory Haff, N. Travis Triplett (NSCA)", "Essentials of Strength Training and Conditioning", "Human Kinetics", 2016, "978-1-4925-0162-6", "4th ed.",
+    )
     private val crossTraining get() = BookRef(
         "Aurélien Broussal-Derval, Stéphane Ganneau", "Méthode cross training", "4 Trainer", 2017, "979-10-91285-35-3",
     )
@@ -90,6 +94,7 @@ object Sources {
             FormatKey.MOVEMENT_PATTERN -> SourceTopic.MOVEMENT_PATTERN
             FormatKey.MOBILITY -> SourceTopic.MOBILITY
             FormatKey.FOR_TIME -> SourceTopic.FOR_TIME
+            FormatKey.ENDURANCE -> SourceTopic.ENDURANCE
         },
     )
 

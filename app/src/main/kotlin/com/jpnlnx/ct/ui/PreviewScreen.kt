@@ -143,6 +143,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                     val level = block.firstOrNull()?.level ?: 0
                     val ctx = LocalContext.current
                     val title = if (p.movementPattern) stringResource(R.string.round_n, b + 1, p.blocks.size) else when (p.format) {
+                        WorkoutFormat.ENDURANCE -> stringResource(R.string.block_n, b + 1)
                         WorkoutFormat.CIRCUIT -> if (p.force.isNotEmpty()) stringResource(R.string.where_circuit_block_n, b + 1) else stringResource(R.string.block_n, b + 1)
                         WorkoutFormat.TABATA -> stringResource(R.string.block_n, b + 1) + " · " + stringResource(R.string.format_tabata)
                         WorkoutFormat.EMOM -> stringResource(R.string.block_n, b + 1) + " · " + stringResource(R.string.emom_block_detail)
@@ -215,6 +216,7 @@ fun PlanSummary(p: WorkoutPlan) {
         Text(
             if (p.movementPattern) stringResource(R.string.movement_pattern_rhythm, s.effortSec, s.transitionSec) else when (p.format) {
                 WorkoutFormat.CIRCUIT -> stringResource(R.string.rhythm_detail, s.effortSec, s.transitionSec, formatSeconds(s.pauseSec))
+                WorkoutFormat.ENDURANCE -> stringResource(R.string.endurance_rhythm, s.effortSec, s.transitionSec)
                 WorkoutFormat.TABATA -> stringResource(R.string.tabata_fixed)
                 WorkoutFormat.EMOM -> stringResource(R.string.format_emom_help)
                 WorkoutFormat.AMRAP -> stringResource(R.string.format_amrap_help)

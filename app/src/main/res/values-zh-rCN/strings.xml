@@ -540,4 +540,11 @@
     <string name="backup_folder_reset">改回下载</string>
     <string name="backup_folder_help">例如 Syncthing 文件夹或 SD 卡，以便在手机之外保留一份副本。若该文件夹无法访问，副本会保存到 下载/BlockT。</string>
     <string name="auto_backups_title">每周副本</string>
+    <string name="format_endurance">轻松耐力</string>
+    <string name="format_endurance_help">简单动作（1-2 级）长时间练习（90 秒），连续进行不休息：主动恢复</string>
+    <string name="source_note_endurance">NSCA 的参考书介绍了有氧耐力训练：中等强度的长时间运动。BlockT 把这一原则用于简单动作组成的循环，而不是跑步或骑车。</string>
+    <string name="pros_endurance">长时间活动全身而不精疲力竭。适合恢复日、初学者和中断后重新开始。温和地锻炼关节和呼吸。</string>
+    <string name="cons_endurance">由于动作保持简单，力量提升有限。长时间练习可能显得单调。不能替代真正的有氧训练（跑步、骑车、游泳）。</string>
+    <string name="endurance_rhythm">运动 %1$d 秒 · 过渡 %2$d 秒 · 不休息</string>
+    <string name="endurance_no_pause">组间不休息</string>
 </resources>

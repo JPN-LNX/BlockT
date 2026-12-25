@@ -542,4 +542,11 @@
     <string name="backup_folder_reset">Back to Downloads</string>
     <string name="backup_folder_help">For example a Syncthing folder or an SD card, to keep a copy off the phone. If the folder can no longer be reached, the copy goes to Downloads/BlockT.</string>
     <string name="auto_backups_title">Weekly copies</string>
+    <string name="format_endurance">Easy endurance</string>
+    <string name="format_endurance_help">Long efforts (90 s) of easy exercises (levels 1-2), linked without breaks: active recovery</string>
+    <string name="source_note_endurance">The NSCA reference describes aerobic endurance training: long efforts at moderate intensity. BlockT applies this principle to a circuit of easy exercises rather than to running or cycling.</string>
+    <string name="pros_endurance">Moves the whole body for a long time without exhaustion. Good for recovery days, beginners and returning after a break. Works the joints and breathing gently.</string>
+    <string name="cons_endurance">Little strength gain, since the exercises stay easy. Long efforts can feel monotonous. Not a substitute for real cardio work (running, cycling, swimming).</string>
+    <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · no break</string>
+    <string name="endurance_no_pause">no break between blocks</string>
 </resources>

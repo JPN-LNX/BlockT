@@ -540,4 +540,11 @@
     <string name="backup_folder_reset">Revenir à Téléchargements</string>
     <string name="backup_folder_help">Par exemple un dossier Syncthing ou une carte SD, pour garder une copie hors du téléphone. Si le dossier n\'est plus accessible, la copie va dans Téléchargements/BlockT.</string>
     <string name="auto_backups_title">Copies hebdomadaires</string>
+    <string name="format_endurance">Endurance douce</string>
+    <string name="format_endurance_help">Efforts longs (90 s) d\'exercices faciles (niveaux 1-2), enchaînés sans pause : récupération active</string>
+    <string name="source_note_endurance">La référence du NSCA décrit l\'entraînement d\'endurance aérobie : des efforts longs à intensité modérée. BlockT applique ce principe à un circuit d\'exercices faciles plutôt qu\'à la course ou au vélo.</string>
+    <string name="pros_endurance">Fait bouger tout le corps longtemps sans s\'épuiser. Bien pour les jours de récupération, les débutants et une reprise après une coupure. Travaille en douceur les articulations et le souffle.</string>
+    <string name="cons_endurance">Peu de gain de force, les exercices restant faciles. Les efforts longs peuvent paraître monotones. Ne remplace pas un vrai travail cardio (course, vélo, natation).</string>
+    <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · sans pause</string>
+    <string name="endurance_no_pause">pas de pause entre les blocs</string>
 </resources>
