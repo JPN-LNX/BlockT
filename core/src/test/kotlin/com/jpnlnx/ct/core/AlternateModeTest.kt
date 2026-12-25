@@ -22,13 +22,13 @@ class AlternateModeTest {
 
     @Test
     fun `la base integree contient les 367 exercices du 7 decembre et 28 etirements`() {
-        assertEquals(455, board.size)
-        assertEquals(455, board.map { it.id }.toSet().size)
+        assertEquals(470, board.size)
+        assertEquals(470, board.map { it.id }.toSet().size)
         assertEquals(111, board.count { it.category == Category.BODYWEIGHT })
         assertEquals(41, board.count { it.category == Category.BAR })
         assertEquals(41, board.count { it.isBar })
         assertEquals(101, board.count { it.category == Category.WEIGHTS })
-        assertEquals(69, board.count { it.category == Category.STRAPS })
+        assertEquals(84, board.count { it.category == Category.STRAPS })
         assertEquals(55, board.count { it.category == Category.BAND })
         assertEquals(50, board.count { it.category == Category.WARMUP })
         assertEquals(28, board.count { it.category == Category.COOLDOWN })
