@@ -83,6 +83,13 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) vm.exportBackup(uri)
     }
+    val csvExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) vm.exportCsv(uri)
+    }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) vm.setBackupFolder(uri)
+    }
+    val autoBackups by vm.autoBackups.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
@@ -217,6 +224,11 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                 onClick = { picker.launch(arrayOf("application/json", "*/*")) },
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(stringResource(R.string.backup_import)) }
+            OutlinedButton(
+                onClick = { csvExporter.launch(vm.csvFileName()) },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.csv_export)) }
+            Text(stringResource(R.string.csv_export_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             SwitchRow(stringResource(R.string.weekly_backup), stringResource(R.string.weekly_backup_help), weeklyBackup.enabled, vm::setWeeklyBackup)
             if (weeklyBackup.enabled) {
                 val last = weeklyBackup.last
@@ -231,6 +243,28 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                 )
+                // Emplacement de la copie hebdomadaire : Téléchargements/BlockT ou un dossier choisi.
+                Text(
+                    stringResource(R.string.backup_folder, weeklyBackup.folder ?: stringResource(R.string.backup_folder_downloads)),
+                    Modifier.padding(top = 8.dp),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { folderPicker.launch(null) }) { Text(stringResource(R.string.backup_folder_choose)) }
+                    if (weeklyBackup.folder != null) {
+                        TextButton(onClick = { vm.setBackupFolder(null) }) { Text(stringResource(R.string.backup_folder_reset)) }
+                    }
+                }
+                Text(stringResource(R.string.backup_folder_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+            // Restauration en un appui depuis une copie hebdomadaire.
+            if (autoBackups.isNotEmpty()) {
+                Text(stringResource(R.string.auto_backups_title), Modifier.padding(top = 12.dp), fontWeight = FontWeight.Medium)
+                autoBackups.take(6).forEach { f ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(autoBackupLabel(f.name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        TextButton(onClick = { pendingRestore = f.uri }) { Text(stringResource(R.string.restore)) }
+                    }
+                }
             }
             Text(
                 stringResource(R.string.backup_signature_help),
@@ -400,4 +434,15 @@ private fun appVersion(): String {
             "${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
         }.getOrDefault("?")
     }
+}
+
+/** « BlockT-auto-hebdo-20261220-073000.json » → « 20/12/2026 07:30 » (format court de la langue). */
+@Composable
+private fun autoBackupLabel(name: String): String {
+    val locale = LocalConfiguration.current.locales[0]
+    val stamp = name.removePrefix(com.jpnlnx.ct.data.WeeklyBackup.PREFIX).removeSuffix(".json")
+    return runCatching {
+        java.time.LocalDateTime.parse(stamp, DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
+            .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(locale))
+    }.getOrDefault(name)
 }

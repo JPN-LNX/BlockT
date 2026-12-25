@@ -528,4 +528,16 @@
     <string name="gear_straps_low">Correas de suspensión, abajo para empezar</string>
     <string name="gear_straps_mid">Correas de suspensión, a media altura para empezar</string>
     <string name="gear_straps_high">Correas de suspensión, arriba para empezar</string>
+    <string name="pull_push_ratio">Tirones %1$d · empujes %2$d: %3$s tirón por 1 empuje</string>
+    <string name="pull_push_no_push">Tirones %1$d · aún ningún empuje</string>
+    <string name="pull_push_help">Tirón = tirones horizontales y verticales; empuje = empujes horizontales y verticales. Busca cerca de 1 a 1.</string>
+    <string name="csv_export">Exportar el historial (CSV)</string>
+    <string name="csv_export_help">Una fila por sesión (fecha, formato, duración, RPE, ejercicios), para abrir en una hoja de cálculo. No es una copia de seguridad: no se puede restaurar.</string>
+    <string name="msg_csv_exported">Historial exportado: %1$d sesiones</string>
+    <string name="backup_folder">Carpeta: %1$s</string>
+    <string name="backup_folder_downloads">Descargas/BlockT</string>
+    <string name="backup_folder_choose">Elegir una carpeta</string>
+    <string name="backup_folder_reset">Volver a Descargas</string>
+    <string name="backup_folder_help">Por ejemplo una carpeta de Syncthing o una tarjeta SD, para tener una copia fuera del móvil. Si la carpeta ya no está disponible, la copia va a Descargas/BlockT.</string>
+    <string name="auto_backups_title">Copias semanales</string>
 </resources>

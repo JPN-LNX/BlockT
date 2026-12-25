@@ -528,4 +528,16 @@
     <string name="gear_straps_low">Sangles, réglées en bas au départ</string>
     <string name="gear_straps_mid">Sangles, réglées à mi-hauteur au départ</string>
     <string name="gear_straps_high">Sangles, réglées en haut au départ</string>
+    <string name="pull_push_ratio">Tirages %1$d · poussées %2$d : %3$s tirage pour 1 poussée</string>
+    <string name="pull_push_no_push">Tirages %1$d · aucune poussée pour l\'instant</string>
+    <string name="pull_push_help">Tirage = tirages horizontaux et verticaux ; poussée = poussées horizontales et verticales. Viser environ 1 pour 1.</string>
+    <string name="csv_export">Exporter l\'historique (CSV)</string>
+    <string name="csv_export_help">Une ligne par séance (date, format, durée, RPE, exercices), à ouvrir dans un tableur. Ce n\'est pas une sauvegarde : il ne se restaure pas.</string>
+    <string name="msg_csv_exported">Historique exporté : %1$d séances</string>
+    <string name="backup_folder">Dossier : %1$s</string>
+    <string name="backup_folder_downloads">Téléchargements/BlockT</string>
+    <string name="backup_folder_choose">Choisir un dossier</string>
+    <string name="backup_folder_reset">Revenir à Téléchargements</string>
+    <string name="backup_folder_help">Par exemple un dossier Syncthing ou une carte SD, pour garder une copie hors du téléphone. Si le dossier n\'est plus accessible, la copie va dans Téléchargements/BlockT.</string>
+    <string name="auto_backups_title">Copies hebdomadaires</string>
 </resources>

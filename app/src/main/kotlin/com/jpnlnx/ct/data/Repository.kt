@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Environment
 import android.os.Build
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.util.Log
 import androidx.room.Room
@@ -12,6 +13,8 @@ import com.jpnlnx.ct.R
 import androidx.room.withTransaction
 import com.jpnlnx.ct.core.Block
 import com.jpnlnx.ct.core.Category
+import com.jpnlnx.ct.core.CsvSession
+import com.jpnlnx.ct.core.HistoryCsv
 import com.jpnlnx.ct.core.DoneExercise
 import com.jpnlnx.ct.core.ForTime
 import com.jpnlnx.ct.core.Exercise
@@ -276,6 +279,12 @@ class Repository(private val context: Context) {
         val json = CtJson.encodeToString(backupOf(prefs.settings, prefs.snapshot()))
         val stamp = LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(now), java.time.ZoneId.systemDefault())
         val name = "BlockT-auto-$tag-" + stamp.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
+        // Dossier choisi dans les Paramètres (Syncthing, carte SD…) ; s'il n'est plus accessible, Téléchargements.
+        prefs.backupFolder?.let { tree ->
+            runCatching { writeInFolder(Uri.parse(tree), name, json) }
+                .onFailure { Log.w("BlockT", "Sauvegarde dans le dossier choisi impossible", it) }
+                .getOrNull()?.let { return it }
+        }
         // Téléchargements via MediaStore à partir d'Android 10 ; avant, il faudrait une permission de stockage :
         // la sauvegarde va alors dans le dossier de l'appli (Android/data/com.jpnlnx.ct/files).
         val downloads = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) null else runCatching {
@@ -296,6 +305,88 @@ class Repository(private val context: Context) {
     }
 
     private fun privateBackupDir(): java.io.File = context.getExternalFilesDir(null) ?: context.filesDir
+
+    /** Document racine d'un dossier choisi avec le sélecteur d'Android (OpenDocumentTree). */
+    private fun folderRoot(tree: Uri): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+
+    /** Écrit [name] dans le dossier choisi ; renvoie le nom affichable de l'emplacement. */
+    private fun writeInFolder(tree: Uri, name: String, json: String): String {
+        val resolver = context.contentResolver
+        val doc = DocumentsContract.createDocument(resolver, folderRoot(tree), "application/json", name) ?: error("createDocument")
+        (resolver.openOutputStream(doc, "wt") ?: error("openOutputStream")).use { it.write(json.toByteArray()) }
+        return folderLabel(tree) + "/" + name
+    }
+
+    /** Nom lisible d'un dossier choisi (« primary:Sync/BlockT » devient « Sync/BlockT »). */
+    fun folderLabel(tree: Uri): String = DocumentsContract.getTreeDocumentId(tree).substringAfter(':').ifEmpty { tree.lastPathSegment.orEmpty() }
+
+    /** Fichiers (nom, adresse) d'un dossier choisi. */
+    private fun folderFiles(tree: Uri): List<Pair<String, Uri>> {
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+        val out = mutableListOf<Pair<String, Uri>>()
+        context.contentResolver.query(
+            children,
+            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+            null, null, null,
+        )?.use { c ->
+            while (c.moveToNext()) out += c.getString(1) to DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0))
+        }
+        return out
+    }
+
+    /** Fichiers de sauvegarde hebdomadaire de Téléchargements/BlockT écrits par l'appli (nom, adresse). */
+    private fun downloadFiles(): List<Pair<String, Uri>> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return emptyList()
+        val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+        val out = mutableListOf<Pair<String, Uri>>()
+        context.contentResolver.query(
+            collection,
+            arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME),
+            "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
+            arrayOf(WeeklyBackup.PREFIX + "%", Environment.DIRECTORY_DOWNLOADS + "/BlockT%"),
+            null,
+        )?.use { c ->
+            while (c.moveToNext()) out += c.getString(1) to android.content.ContentUris.withAppendedId(collection, c.getLong(0))
+        }
+        return out
+    }
+
+    /**
+     * Sauvegardes hebdomadaires que l'appli peut relire, les plus récentes d'abord : dossier choisi, Téléchargements
+     * et dossier de l'appli (sans doublon de nom).
+     */
+    suspend fun weeklyBackups(): List<AutoBackupFile> = withContext(Dispatchers.IO) {
+        val folder = Prefs(context).backupFolder?.let { t -> runCatching { folderFiles(Uri.parse(t)) }.getOrNull() }.orEmpty()
+        val private = privateBackupDir().listFiles()?.map { it.name to Uri.fromFile(it) }.orEmpty()
+        val all = folder + runCatching { downloadFiles() }.getOrDefault(emptyList()) + private
+        all.filter { (n, _) -> n.startsWith(WeeklyBackup.PREFIX) && n.endsWith(".json") }
+            .distinctBy { it.first }
+            .sortedByDescending { it.first }
+            .map { (n, u) -> AutoBackupFile(n, u) }
+    }
+
+    /** Export de l'historique en CSV (une ligne par séance). Renvoie le nombre de séances. */
+    suspend fun exportCsv(uri: Uri, label: (WorkoutPlan) -> String): Int = withContext(Dispatchers.IO) {
+        val rows = db.sessions().all().map { s ->
+            val plan = runCatching { SessionJson.decodePlan(s.planJson) }.getOrNull()
+            val week = plan?.settings?.program?.let { w -> "${w.week}/${w.weeks}" + if (w.deload) " deload" else "" }.orEmpty()
+            CsvSession(
+                startedAt = s.startedAt,
+                activeSec = s.activeSec,
+                completed = s.completed,
+                format = plan?.let(label).orEmpty(),
+                plannedMinutes = plan?.settings?.totalMinutes ?: 0,
+                rpe = s.rpe,
+                programWeek = week,
+                exercises = s.done().map { it.name },
+                rounds = s.rounds?.split(',')?.mapNotNull { it.trim().toIntOrNull() }.orEmpty(),
+                forTimes = ForTime.decode(s.forTimes),
+            )
+        }
+        val out = context.contentResolver.openOutputStream(uri, "wt") ?: error(context.getString(R.string.backup_write_failed))
+        out.use { it.write(HistoryCsv.encode(rows).toByteArray()) }
+        rows.size
+    }
 
     private val weeklyLock = Mutex()
 
@@ -326,6 +417,13 @@ class Repository(private val context: Context) {
      * précédente restent, à supprimer à la main).
      */
     private fun pruneWeeklyBackups() {
+        Prefs(context).backupFolder?.let { t ->
+            runCatching {
+                val tree = Uri.parse(t)
+                val files = folderFiles(tree).toMap()
+                WeeklyBackup.toDelete(files.keys.toList()).forEach { DocumentsContract.deleteDocument(context.contentResolver, files.getValue(it)) }
+            }.onFailure { Log.w("BlockT", "Anciennes sauvegardes du dossier choisi non supprimées", it) }
+        }
         privateBackupDir().let { dir ->
             val names = dir.list()?.toList().orEmpty()
             WeeklyBackup.toDelete(names).forEach { java.io.File(dir, it).delete() }
@@ -463,3 +561,6 @@ class Repository(private val context: Context) {
         context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
     }
 }
+
+/** Une sauvegarde hebdomadaire trouvée sur le téléphone. */
+data class AutoBackupFile(val name: String, val uri: Uri)

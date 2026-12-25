@@ -530,4 +530,16 @@
     <string name="gear_straps_low">Suspension straps, set low to start</string>
     <string name="gear_straps_mid">Suspension straps, set mid-height to start</string>
     <string name="gear_straps_high">Suspension straps, set high to start</string>
+    <string name="pull_push_ratio">Pulls %1$d · pushes %2$d: %3$s pull for 1 push</string>
+    <string name="pull_push_no_push">Pulls %1$d · no push yet</string>
+    <string name="pull_push_help">Pull = horizontal and vertical pulls; push = horizontal and vertical pushes. Aim for about 1 to 1.</string>
+    <string name="csv_export">Export history (CSV)</string>
+    <string name="csv_export_help">One row per workout (date, format, duration, RPE, exercises), to open in a spreadsheet. Not a backup: it cannot be restored.</string>
+    <string name="msg_csv_exported">History exported: %1$d workouts</string>
+    <string name="backup_folder">Folder: %1$s</string>
+    <string name="backup_folder_downloads">Downloads/BlockT</string>
+    <string name="backup_folder_choose">Choose a folder</string>
+    <string name="backup_folder_reset">Back to Downloads</string>
+    <string name="backup_folder_help">For example a Syncthing folder or an SD card, to keep a copy off the phone. If the folder can no longer be reached, the copy goes to Downloads/BlockT.</string>
+    <string name="auto_backups_title">Weekly copies</string>
 </resources>

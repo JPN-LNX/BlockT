@@ -64,3 +64,23 @@ class PrepTest {
         assertTrue("épaules : haut $upperShoulder, bas $lowerShoulder", upperShoulder > lowerShoulder + 20)
     }
 }
+
+class HistoryCsvTest {
+    @Test
+    fun `une ligne par seance, dans l'ordre, champs proteges`() {
+        val zone = java.time.ZoneOffset.UTC
+        val t = java.time.LocalDateTime.of(2026, 12, 20, 7, 30).toInstant(zone).toEpochMilli()
+        val csv = HistoryCsv.encode(
+            listOf(
+                CsvSession(t + 86_400_000, 1500, false, "Tabata", 30, null, "", listOf("Air Squat")),
+                CsvSession(t, 2730, true, "For Time", 45, 8, "3/5", listOf("Kettlebell Swing", "Push-Up; wide"), forTimes = listOf(402, -9)),
+            ),
+            zone,
+        )
+        val lines = csv.removePrefix("\uFEFF").trimEnd().split("\r\n")
+        assertEquals(3, lines.size)
+        assertEquals(HistoryCsv.HEADER.joinToString(";"), lines[0])
+        assertEquals("2026-12-20;07:30;For Time;45;45.5;oui;8;3/5;2;\"Kettlebell Swing | Push-Up; wide\";;6:42 | plafond (9 ex.)", lines[1])
+        assertTrue(lines[2].startsWith("2026-12-21;07:30;Tabata;30;25.0;non;;;1;Air Squat"))
+    }
+}

@@ -528,4 +528,16 @@
     <string name="gear_straps_low">सस्पेंशन स्ट्रैप्स, शुरुआत में नीचे</string>
     <string name="gear_straps_mid">सस्पेंशन स्ट्रैप्स, शुरुआत में बीच की ऊँचाई पर</string>
     <string name="gear_straps_high">सस्पेंशन स्ट्रैप्स, शुरुआत में ऊपर</string>
+    <string name="pull_push_ratio">खींचना %1$d · धकेलना %2$d: 1 धकेलने पर %3$s खींचना</string>
+    <string name="pull_push_no_push">खींचना %1$d · अभी तक कोई धकेलना नहीं</string>
+    <string name="pull_push_help">खींचना = क्षैतिज और ऊर्ध्वाधर खींचना; धकेलना = क्षैतिज और ऊर्ध्वाधर धकेलना। लगभग 1:1 रखें।</string>
+    <string name="csv_export">इतिहास एक्सपोर्ट करें (CSV)</string>
+    <string name="csv_export_help">हर वर्कआउट की एक पंक्ति (तारीख, फ़ॉर्मेट, अवधि, RPE, एक्सरसाइज़), स्प्रेडशीट में खोलने के लिए। यह बैकअप नहीं है: इसे रीस्टोर नहीं किया जा सकता।</string>
+    <string name="msg_csv_exported">इतिहास एक्सपोर्ट हुआ: %1$d वर्कआउट</string>
+    <string name="backup_folder">फ़ोल्डर: %1$s</string>
+    <string name="backup_folder_downloads">डाउनलोड/BlockT</string>
+    <string name="backup_folder_choose">फ़ोल्डर चुनें</string>
+    <string name="backup_folder_reset">डाउनलोड पर वापस</string>
+    <string name="backup_folder_help">जैसे Syncthing फ़ोल्डर या SD कार्ड, ताकि फ़ोन से बाहर एक कॉपी रहे। अगर फ़ोल्डर तक पहुँच न हो, तो कॉपी डाउनलोड/BlockT में जाती है।</string>
+    <string name="auto_backups_title">साप्ताहिक कॉपियाँ</string>
 </resources>

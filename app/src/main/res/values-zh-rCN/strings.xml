@@ -528,4 +528,16 @@
     <string name="gear_straps_low">悬挂训练带，开始时调低</string>
     <string name="gear_straps_mid">悬挂训练带，开始时调到中间</string>
     <string name="gear_straps_high">悬挂训练带，开始时调高</string>
+    <string name="pull_push_ratio">拉 %1$d 次 · 推 %2$d 次：每 1 次推对应 %3$s 次拉</string>
+    <string name="pull_push_no_push">拉 %1$d 次 · 还没有推</string>
+    <string name="pull_push_help">拉 = 水平拉和垂直拉；推 = 水平推和垂直推。目标约为 1 比 1。</string>
+    <string name="csv_export">导出历史记录（CSV）</string>
+    <string name="csv_export_help">每次训练一行（日期、形式、时长、RPE、动作），可用电子表格打开。这不是备份，无法恢复。</string>
+    <string name="msg_csv_exported">已导出历史记录：%1$d 次训练</string>
+    <string name="backup_folder">文件夹：%1$s</string>
+    <string name="backup_folder_downloads">下载/BlockT</string>
+    <string name="backup_folder_choose">选择文件夹</string>
+    <string name="backup_folder_reset">改回下载</string>
+    <string name="backup_folder_help">例如 Syncthing 文件夹或 SD 卡，以便在手机之外保留一份副本。若该文件夹无法访问，副本会保存到 下载/BlockT。</string>
+    <string name="auto_backups_title">每周副本</string>
 </resources>
