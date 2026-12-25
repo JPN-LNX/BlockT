@@ -294,6 +294,16 @@ class SessionGenerator(private val random: Random = Random.Default) {
 
         fun total(eq: Equipment): Int = counts.filterKeys { it.first == eq }.values.sumOf { it.sum() }
 
+        fun copy(): Capacity = Capacity(counts.mapValues { it.value.copyOf() }.toMutableMap())
+
+        /** Comme le tirage : le niveau de la place d'abord, puis les niveaux acceptés dans l'ordre ; false si aucun. */
+        fun takeInOrder(eq: Equipment, slot: Slot): Boolean {
+            val c = counts[eq to slot.zone] ?: return false
+            val l = slot.accepted.firstOrNull { c[it] > 0 } ?: return false
+            c[l]--
+            return true
+        }
+
         fun take(eq: Equipment, e: Exercise) {
             val c = counts[eq to e.zone] ?: return
             val l = e.level.coerceIn(1, 4)
@@ -329,6 +339,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         alreadySeen: Map<Pair<Equipment, Zone>, Int> = emptyMap(),
         capacity: Capacity? = Capacity.UNLIMITED,
     ): List<Equipment> {
+        val initial = capacity?.copy()
         val result = arrayOfNulls<Equipment>(slots.size)
         val remaining = targets.filterValues { it > 0 }.toMutableMap()
         val seenZone = alreadySeen.toMutableMap()
@@ -372,7 +383,33 @@ class SessionGenerator(private val random: Random = Random.Default) {
                 ?: targets.keys.first()
             if (eq in remaining) give(i, eq) else result[i] = eq
         }
+        if (initial != null) repairInSlotOrder(slots, result, initial)
         return result.map { it!! }
+    }
+
+    /**
+     * Les places sont tirées dans l'ordre de la séance, et chacune prend d'abord son propre niveau : un matériel peut
+     * alors manquer d'exercices pour une place que la répartition lui croyait possible (une place de niveau 3 prend
+     * le seul niveau 3 que la répartition gardait pour une place de niveau 4). On échange alors cette place avec celle
+     * d'un autre matériel, si l'échange laisse moins de places impossibles ; les parts ne changent pas.
+     */
+    private fun repairInSlotOrder(slots: List<Slot>, result: Array<Equipment?>, initial: Capacity) {
+        fun failures(): List<Int> {
+            val sim = initial.copy()
+            return slots.indices.filter { i -> result[i]?.let { !sim.takeInOrder(it, slots[i]) } ?: false }
+        }
+        var bad = failures()
+        repeat(slots.size) {
+            val i = bad.firstOrNull() ?: return
+            val swap = slots.indices.shuffled(random).firstOrNull { j ->
+                if (result[j] == null || result[j] == result[i]) return@firstOrNull false
+                val a = result[i]; result[i] = result[j]; result[j] = a
+                val better = failures().size < bad.size
+                if (!better) { result[j] = result[i]; result[i] = a }
+                better
+            } ?: return
+            bad = failures()
+        }
     }
 
     /**
