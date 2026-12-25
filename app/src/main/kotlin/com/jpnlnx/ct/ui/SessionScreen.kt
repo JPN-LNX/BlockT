@@ -219,7 +219,7 @@ fun SessionScreen(vm: MainViewModel) {
                     textAlign = TextAlign.Center,
                 )
             }
-            // Actions sur l'exercice affiché : favori, vidéo, changer, trop dur.
+            // Actions sur l'exercice affiché : favori, vidéo, changer, trop dur, trop facile.
             val shown = if (forTime) stepEx else if (exercising || amrap) phase.exercise else phase.next
             val noVideo = stringResource(R.string.msg_no_video_app)
             if (shown != null) {
@@ -243,8 +243,14 @@ fun SessionScreen(vm: MainViewModel) {
                         val level = tooHard[shown.id] ?: 0
                         TextButton(onClick = { vm.markTooHard(shown) }, enabled = level < Exercise.TOO_HARD_EXCLUDED) {
                             Text(
-                                stringResource(if (level >= 1) R.string.too_hard_again else R.string.too_hard),
+                                stringResource(if (level >= Exercise.TOO_HARD_LESS) R.string.too_hard_again else R.string.too_hard),
                                 color = if (level < Exercise.TOO_HARD_EXCLUDED) DangerRed else TextMuted,
+                            )
+                        }
+                        TextButton(onClick = { vm.markTooEasy(shown) }, enabled = level > Exercise.TOO_EASY_EXCLUDED) {
+                            Text(
+                                stringResource(if (level <= Exercise.TOO_EASY_LESS) R.string.too_easy_again else R.string.too_easy),
+                                color = if (level > Exercise.TOO_EASY_EXCLUDED) EffortGreen else TextMuted,
                             )
                         }
                     }

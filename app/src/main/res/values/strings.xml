@@ -245,6 +245,8 @@
     <string name="watch_video">Watch a video</string>
     <string name="too_hard">Too hard</string>
     <string name="too_hard_again">Too hard (exclude)</string>
+    <string name="too_easy">Too easy</string>
+    <string name="too_easy_again">Too easy (exclude)</string>
     <string name="warmup">Warm-up</string>
     <string name="warmup_help">10 exercises of 30 s, about 5 min</string>
     <string name="level_n">Level %1$d</string>
@@ -451,9 +453,9 @@
     <string name="cooldown_offer">Offered (with Skip)</string>
     <string name="cooldown_off">Off</string>
     <string name="cooldown_help">3 to 4 minutes at the end: 4 to 6 stretches of 30 s chosen for the zones you worked.</string>
-    <string name="too_hard_title">\"Too hard\" exercises</string>
+    <string name="too_hard_title">\"Too hard\" and \"Too easy\" exercises</string>
     <string name="too_hard_count">Exercises marked: %1$d</string>
-    <string name="too_hard_help">First tap on \"Too hard\": the exercise comes up less often. Second tap: it is excluded. Restore it here.</string>
+    <string name="too_hard_help">First tap on \"Too hard\" or \"Too easy\": the exercise comes up less often. Second tap: it is excluded. Restore it here.</string>
     <string name="too_hard_empty">No exercise marked.</string>
     <string name="too_hard_less">Comes up less often</string>
     <string name="too_hard_excluded">Excluded</string>

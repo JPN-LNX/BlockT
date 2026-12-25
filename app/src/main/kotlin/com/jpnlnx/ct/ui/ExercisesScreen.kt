@@ -79,7 +79,6 @@ import com.jpnlnx.ct.core.Zone
 import com.jpnlnx.ct.data.ExerciseEntity
 import androidx.compose.ui.res.stringResource
 import com.jpnlnx.ct.R
-import com.jpnlnx.ct.core.Exercise
 import com.jpnlnx.ct.core.ExerciseSearch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -248,9 +247,11 @@ fun ExercisesScreen(vm: MainViewModel) {
                                         modifier = Modifier.semantics { contentDescription = "unilateral" },
                                     )
                                 }
-                                if (e.tooHard >= Exercise.TOO_HARD_EXCLUDED) {
+                                // « Exclu » ou « Sort moins souvent » : ouvrir l'exercice pour le rétablir.
+                                val model = e.toModel()
+                                if (model.excluded) {
                                     Text("  " + stringResource(R.string.too_hard_excluded), style = MaterialTheme.typography.bodySmall, color = DangerRed)
-                                } else if (e.tooHard > 0) {
+                                } else if (model.lessOften) {
                                     Text("  " + stringResource(R.string.too_hard_less), style = MaterialTheme.typography.bodySmall, color = TransitionOrange)
                                 }
                             }
@@ -286,6 +287,7 @@ fun ExercisesScreen(vm: MainViewModel) {
             onDismiss = { editing = null },
             onSave = { vm.saveExercise(it); editing = null },
             onDelete = if (e.id != 0L) ({ vm.deleteExercise(e); editing = null }) else null,
+            onRestore = { vm.resetTooHard(e.id) },
         )
     }
     importPreview?.let { r -> ImportDialog(r, vm.gaps(r), onConfirm = vm::confirmImport, onCancel = vm::cancelImport) }
@@ -351,8 +353,11 @@ private fun ExerciseDialog(
     onDismiss: () -> Unit,
     onSave: (ExerciseEntity) -> Unit,
     onDelete: (() -> Unit)?,
+    /** Annule « Trop dur » ou « Trop facile » tout de suite (exercice de nouveau tiré normalement). */
+    onRestore: () -> Unit,
 ) {
     var name by remember { mutableStateOf(initial.name) }
+    var tooHard by remember { mutableStateOf(initial.tooHard) }
     var category by remember { mutableStateOf(initial.category) }
     var zone by remember { mutableStateOf(initial.zone) }
     var level by remember { mutableStateOf(initial.level) }
@@ -462,6 +467,19 @@ private fun ExerciseDialog(
                     }
                     Switch(checked = mob, onCheckedChange = null)
                 }
+                // Marqué « Trop dur » ou « Trop facile » pendant une séance : état et bouton Rétablir.
+                if (tooHard != 0) {
+                    val marked = initial.copy(tooHard = tooHard).toModel()
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                        Text(
+                            stringResource(if (marked.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
+                                stringResource(if (marked.excluded) R.string.too_hard_excluded else R.string.too_hard_less),
+                            color = if (marked.excluded) DangerRed else TransitionOrange,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = { tooHard = 0; onRestore() }) { Text(stringResource(R.string.too_hard_reset)) }
+                    }
+                }
                 if (onDelete != null) {
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = { confirmDelete = true }) {
@@ -490,6 +508,7 @@ private fun ExerciseDialog(
                             block = (if (Category.fromCode(category)?.isRoutine == true) Block.CIRCUIT else block).code,
                             pattern = patterns.pattern.code,
                             pattern2 = patterns.pattern2.code,
+                            tooHard = tooHard,
                         )
                     )
                 },
