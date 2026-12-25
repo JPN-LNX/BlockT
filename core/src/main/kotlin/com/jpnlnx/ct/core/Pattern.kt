@@ -165,6 +165,29 @@ object PatternRules {
         "triangleleglift" to Patterns(Pattern.HINGE, Pattern.NONE), // Triangle Leg Lift
         "vrocker" to Patterns(Pattern.ROTATION, Pattern.NONE), // V Rocker
         "windshieldwipers" to Patterns(Pattern.ROTATION, Pattern.NONE), // Windshield Wipers
+        // 25 décembre 2026 : exercices tirés de Santana et Bruscia, schémas validés par JPN que les règles ne donnent pas.
+        "tpushup" to Patterns(Pattern.PUSH_H, Pattern.ROTATION), // T Push-Up
+        "onelegsquat" to Patterns(Pattern.LUNGE, Pattern.NONE), // One-Leg Squat
+        "singlelegrotationalsquat" to Patterns(Pattern.LUNGE, Pattern.NONE), // Single-Leg Rotational Squat
+        "standingbirddog" to Patterns(Pattern.HINGE, Pattern.NONE), // Standing Bird Dog
+        "frogpump" to Patterns(Pattern.HINGE, Pattern.NONE), // Frog Pump
+        "lungeandsquatsequence" to Patterns(Pattern.LUNGE, Pattern.SQUAT), // Lunge and Squat Sequence
+        "sprawl" to Patterns(Pattern.SQUAT, Pattern.NONE), // Sprawl
+        "slowmountainclimber" to Patterns(Pattern.NONE, Pattern.NONE), // Slow Mountain Climber
+        "squatonelegkick" to Patterns(Pattern.NONE, Pattern.NONE), // Squat One Leg Kick
+        "bandstaggeredstancesinglearmpress" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Band Staggered-Stance Single-Arm Press
+        "bandstaggeredstancealternatingpress" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Band Staggered-Stance Alternating Press
+        "banddeclinepress" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Band Decline Press
+        "suspensionslpull" to Patterns(Pattern.PULL_H, Pattern.NONE), // Suspensions L-Pull
+        "dumbbellrotatingreachinglunge" to Patterns(Pattern.LUNGE, Pattern.ROTATION), // Dumbbell Rotating Reaching Lunge
+        "dumbbelllungewithrotation" to Patterns(Pattern.LUNGE, Pattern.ROTATION), // Dumbbell Lunge with Rotation
+        "kettlebellshoulderwalkinglunge" to Patterns(Pattern.CARRY, Pattern.NONE), // Kettlebell Shoulder Walking Lunge
+        "dumbbellmusclesnatch" to Patterns(Pattern.HINGE, Pattern.PUSH_V), // Dumbbell Muscle Snatch
+        "dumbbelloverheadypress" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Dumbbell Overhead Y Press
+        "kettlebellbentpress" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Kettlebell Bent Press
+        "dumbbellcrosspunch" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Dumbbell Cross Punch
+        "dumbbellcrossuppercut" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell Cross Uppercut
+        "dumbbelldiagonalchop" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell Diagonal Chop
     )
 
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)
