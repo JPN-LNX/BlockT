@@ -28,7 +28,7 @@ class ForceBlockTest {
     @Test
     fun `bibliotheque - exercices Force sur chaque materiel, aucun echauffement`() {
         val force = board.filter { it.block == Block.FORCE }
-        assertEquals(46, force.size)
+        assertEquals(47, force.size)
         assertTrue(force.none { it.category == Category.WARMUP })
         // Uniquement des exercices difficiles (niveau 3-4).
         assertTrue(force.all { it.level >= 3 })
