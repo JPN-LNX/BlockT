@@ -1,0 +1,8 @@
+accueil : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QInicio\E']
+personnaliser : java.lang.IllegalStateException: introuvable : BySelector [TEXT='^\QPersonalizar\E.*$']
+apercu : java.lang.IllegalStateException: introuvable : BySelector [TEXT='^\QGenerar\E.*$']
+parametres : java.lang.IllegalStateException: introuvable : BySelector [DESC='\QAjustes\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QProgreso\E']
+exercices : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QEjercicios\E']
+sources : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QFuentes\E']
+seance : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QInicio\E']

@@ -1,0 +1,8 @@
+accueil : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q首页\E']
+personnaliser : java.lang.IllegalStateException: introuvable : BySelector [TEXT='^\Q自定义\E.*$']
+apercu : java.lang.IllegalStateException: introuvable : BySelector [TEXT='^\Q生成\E.*$']
+parametres : java.lang.IllegalStateException: introuvable : BySelector [DESC='\Q设置\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q记录\E']
+exercices : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q动作\E']
+sources : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q参考\E']
+seance : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q首页\E']
