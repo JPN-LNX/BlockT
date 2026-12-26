@@ -556,4 +556,22 @@
     <string name="redo_block">फिर से बनाएँ</string>
     <string name="lock_exercise">फिर से बनाते समय यह एक्सरसाइज़ रखें</string>
     <string name="unlock_exercise">फिर से बनाते समय रखा गया: छोड़ने के लिए टैप करें</string>
+    <string name="day_copy">इसमें कॉपी करें…</string>
+    <string name="day_copy_title">%1$s की सेटिंग्स इसमें कॉपी करें</string>
+    <string name="day_copy_replace">बदल दिया जाएगा</string>
+    <string name="day_copy_confirm">कॉपी करें</string>
+    <string name="day_copied">%1$s में कॉपी किया गया</string>
+    <string name="warmup_count_help">30 सेकंड के %1$d एक्सरसाइज़</string>
+    <string name="msg_no_bodyweight">इस जगह के लिए कोई बॉडीवेट एक्सरसाइज़ नहीं मिली</string>
+    <string name="msg_paused_exercise">%1$s को %2$s तक हटाया गया</string>
+    <string name="change_other">कोई दूसरी एक्सरसाइज़</string>
+    <string name="change_other_help">वही हिस्सा और लेवल, चुने गए उपकरण के साथ</string>
+    <string name="change_bodyweight">उपकरण पास नहीं है</string>
+    <string name="change_bodyweight_help">उसी हिस्से और लेवल की बॉडीवेट एक्सरसाइज़, सिर्फ़ इस वर्कआउट के लिए</string>
+    <string name="change_pause">अभी नहीं</string>
+    <string name="change_pause_help">%1$d दिनों के लिए हटाया जाएगा, फिर अपने-आप लौट आएगा; अभी बदल दिया जाएगा</string>
+    <string name="copy_suffix">(कॉपी)</string>
+    <string name="duplicate_exercise">डुप्लिकेट बनाएँ</string>
+    <string name="paused_until">अभी नहीं: %1$s तक हटाया गया</string>
+    <string name="paused_short">अभी नहीं</string>
 </resources>

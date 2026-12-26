@@ -93,6 +93,7 @@ import com.jpnlnx.ct.core.CooldownMode
 import com.jpnlnx.ct.core.ExerciseChoice
 import com.jpnlnx.ct.core.Equipment
 import com.jpnlnx.ct.core.Finisher
+import com.jpnlnx.ct.core.WARMUP_MINUTES
 import com.jpnlnx.ct.core.FormatKey
 import com.jpnlnx.ct.core.Formats
 import com.jpnlnx.ct.core.ForTime
@@ -526,7 +527,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 }
 
                 Fold("routine", stringResource(R.string.warmup_cooldown),
-                    "${stringResource(R.string.warmup)} ${if (s.warmup) on else off} · ${stringResource(R.string.cooldown)} " +
+                    "${stringResource(R.string.warmup)} ${if (s.warmup) stringResource(R.string.dur_min, s.warmupMinutes) else off} · ${stringResource(R.string.cooldown)} " +
                         stringResource(
                             when (s.cooldown) {
                                 CooldownMode.ON -> R.string.cooldown_on
@@ -544,9 +545,21 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.warmup))
-                            Text(stringResource(R.string.warmup_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                            Text(stringResource(R.string.warmup_count_help, s.warmupCount), style = MaterialTheme.typography.bodySmall, color = TextMuted)
                         }
                         Switch(checked = s.warmup, onCheckedChange = null)
+                    }
+                    // Durée de l'échauffement : 3, 5 ou 8 min.
+                    if (s.warmup) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            WARMUP_MINUTES.forEach { m ->
+                                FilterChip(
+                                    selected = s.warmupMinutes == m,
+                                    onClick = { vm.updateSettings(s.copy(warmupMinutes = m)) },
+                                    label = { Text(stringResource(R.string.dur_min, m)) },
+                                )
+                            }
+                        }
                     }
                     // Retour au calme : ses 3 modes ici seulement (ils étaient aussi dans les Paramètres).
                     Text(stringResource(R.string.cooldown), Modifier.padding(top = 8.dp))
@@ -850,6 +863,7 @@ fun GroupTitle(text: String) {
  * enregistrés ; le jour choisi peut recevoir les réglages actuels (Enregistrer) ou les perdre (Supprimer).
  * Libre reprend les réglages de la séance libre, sans enregistrement possible.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DayPresets(vm: MainViewModel) {
     val presets by vm.dayPresets.collectAsStateWithLifecycle()
@@ -860,6 +874,7 @@ private fun DayPresets(vm: MainViewModel) {
     val loadedText = stringResource(R.string.day_loaded, "%s")
     val savedText = stringResource(R.string.day_saved, "%s")
     val deletedText = stringResource(R.string.day_deleted, "%s")
+    var copyFrom by remember { mutableStateOf<Int?>(null) }
 
     /** Pastille ronde d'un jour (Libre : pastille allongée), point bleu sous un jour enregistré, jour courant entouré. */
     @Composable
@@ -911,17 +926,51 @@ private fun DayPresets(vm: MainViewModel) {
             if (d !in presets) {
                 Text(stringResource(R.string.day_empty, full(d)), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(Modifier.fillMaxWidth()) {
                 TextButton(onClick = { vm.saveDay(d); vm.toast(savedText.format(full(d))) }) {
                     Text(stringResource(R.string.day_save, full(d)))
                 }
                 if (d in presets) {
+                    TextButton(onClick = { copyFrom = d }) { Text(stringResource(R.string.day_copy)) }
                     TextButton(onClick = { vm.deleteDay(d); vm.toast(deletedText.format(full(d))) }) {
                         Text(stringResource(R.string.day_delete), color = DangerRed)
                     }
                 }
             }
         }
+    }
+    // « Copier vers… » : les préférences du jour choisi vont aux jours cochés.
+    copyFrom?.let { from ->
+        var targets by remember(from) { mutableStateOf(emptySet<Int>()) }
+        val copiedText = stringResource(R.string.day_copied, "%s")
+        AlertDialog(
+            onDismissRequest = { copyFrom = null },
+            title = { Text(stringResource(R.string.day_copy_title, full(from))) },
+            text = {
+                Column {
+                    (1..7).filter { it != from }.forEach { t ->
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(value = t in targets, role = Role.Checkbox) {
+                                targets = if (it) targets + t else targets - t
+                            },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = t in targets, onCheckedChange = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(full(t).replaceFirstChar { it.uppercase(locale) } + if (t in presets) " · " + stringResource(R.string.day_copy_replace) else "")
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = targets.isNotEmpty(), onClick = {
+                    vm.copyDay(from, targets)
+                    vm.toast(copiedText.format(targets.sorted().joinToString(", ") { full(it) }))
+                    copyFrom = null
+                }) { Text(stringResource(R.string.day_copy_confirm)) }
+            },
+            dismissButton = { TextButton(onClick = { copyFrom = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }
 

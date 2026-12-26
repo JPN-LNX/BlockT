@@ -31,6 +31,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.R
 import com.jpnlnx.ct.core.Category
 import com.jpnlnx.ct.core.Gear
+import com.jpnlnx.ct.core.SessionGenerator
 import com.jpnlnx.ct.core.StrapHeight
 import com.jpnlnx.ct.core.GearItem
 import com.jpnlnx.ct.core.Equipment
@@ -110,7 +114,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
             if (p.warmup.isNotEmpty()) {
                 item {
                     Panel {
-                        Text(stringResource(R.string.warmup) + " · " + formatDuration(p.warmup.size * 30), fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.warmup) + " · " + formatDuration(p.warmup.size * SessionGenerator.WARMUP_SEC), fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(6.dp))
                         p.warmup.forEach { e -> RoutineRow(e, vm) }
                     }
@@ -134,7 +138,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                             color = TextMuted,
                         )
                         p.force.forEachIndexed { i, pe ->
-                            PlannedRow(pe, vm, onSwap = { vm.swapForce(i) }, locked = i in locks.force, onLock = { vm.toggleLockForce(i) })
+                            PlannedRow(pe, vm, SessionGenerator.Place.Force(i), onSwap = { vm.swapForce(i) }, locked = i in locks.force, onLock = { vm.toggleLockForce(i) })
                         }
                     }
                 }
@@ -167,7 +171,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                     } ?: if (level in 1..4 && !p.settings.mobility) stringResource(R.string.level_n, level) else null
                     PanelTitle(title + (levelText?.let { " · $it" } ?: ""), onRedo = { vm.regenerateBlock(b) })
                     block.forEachIndexed { pos, pe ->
-                        PlannedRow(pe, vm, onSwap = { vm.swap(b, pos) }, locked = (b to pos) in locks.blocks, onLock = { vm.toggleLockBlock(b, pos) })
+                        PlannedRow(pe, vm, SessionGenerator.Place.InBlock(b, pos), onSwap = { vm.swap(b, pos) }, locked = (b to pos) in locks.blocks, onLock = { vm.toggleLockBlock(b, pos) })
                     }
                 }
             }
@@ -175,7 +179,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                 item {
                     Panel {
                         Text(stringResource(R.string.finisher) + " · " + stringResource(R.string.finisher_detail), fontWeight = FontWeight.SemiBold)
-                        PlannedRow(f, vm, onSwap = vm::swapFinisher, locked = locks.finisher, onLock = vm::toggleLockFinisher)
+                        PlannedRow(f, vm, SessionGenerator.Place.Finish, onSwap = vm::swapFinisher, locked = locks.finisher, onLock = vm::toggleLockFinisher)
                     }
                 }
             }
@@ -261,7 +265,17 @@ fun PlanSummary(p: WorkoutPlan) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Unit, locked: Boolean, onLock: () -> Unit) {
+private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, place: SessionGenerator.Place, onSwap: () -> Unit, locked: Boolean, onLock: () -> Unit) {
+    var change by remember { mutableStateOf(false) }
+    if (change) {
+        ChangeSheet(
+            pe.exercise,
+            onOther = onSwap,
+            onBodyweight = { vm.bodyweightInPreview(place) },
+            onPause = { vm.pauseInPreview(place) },
+            onDismiss = { change = false },
+        )
+    }
     val context = LocalContext.current
     val noVideo = stringResource(R.string.msg_no_video_app)
     Row(
@@ -301,7 +315,7 @@ private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Uni
             )
         }
         TextButton(onClick = { openVideoSearch(context, pe.exercise) { vm.toast(noVideo) } }) { Text("▶", color = Accent) }
-        TextButton(onClick = onSwap, enabled = !locked) { Text(stringResource(R.string.swap)) }
+        TextButton(onClick = { change = true }, enabled = !locked) { Text(stringResource(R.string.swap)) }
     }
 }
 

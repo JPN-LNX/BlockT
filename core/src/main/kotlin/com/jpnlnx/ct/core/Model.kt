@@ -295,7 +295,12 @@ data class Exercise(
      * dans la fiche de l'exercice. Sert à regrouper les hauteurs dans un bloc et à prévenir des changements.
      */
     val height: StrapHeight = StrapHeight.guess(name, category),
+    /** « Pas en ce moment » : écarté du tirage jusqu'à cette date (ms), puis il revient seul ; 0 sinon. */
+    val pausedUntil: Long = 0,
 ) {
+    /** Écarté pour quelques jours par « Pas en ce moment ». */
+    val pausedNow: Boolean get() = pausedUntil > System.currentTimeMillis()
+
     /** L'exercice relève du schéma [p], en principal ou en secondaire. */
     fun hasPattern(p: Pattern): Boolean = p != Pattern.NONE && (pattern == p || pattern2 == p)
 
@@ -305,10 +310,13 @@ data class Exercise(
     val isForce: Boolean get() = block == Block.FORCE && !category.isRoutine
 
     /** Exclu par un second appui sur « Trop dur » ou sur « Trop facile ». */
-    val excluded: Boolean get() = tooHard >= TOO_HARD_EXCLUDED || tooHard <= TOO_EASY_EXCLUDED
+    val excluded: Boolean get() = markedExcluded || pausedNow
+
+    /** Exclu par « Trop dur » ou « Trop facile » (second appui), hors « Pas en ce moment ». */
+    val markedExcluded: Boolean get() = tooHard >= TOO_HARD_EXCLUDED || tooHard <= TOO_EASY_EXCLUDED
 
     /** Marqué « Trop dur » ou « Trop facile » au premier appui : gardé une fois sur 4 au tirage. */
-    val lessOften: Boolean get() = tooHard != 0 && !excluded
+    val lessOften: Boolean get() = tooHard != 0 && !markedExcluded
 
     val markedTooEasy: Boolean get() = tooHard < 0
 
@@ -439,6 +447,8 @@ data class SessionSettings(
     val quiet: Boolean = false,
     /** Finisher : 4 min de Tabata sur un seul exercice à la fin du circuit (format Circuit seulement, voir [Finisher]). */
     val finisher: Boolean = false,
+    /** Durée de l'échauffement : 3, 5 (par défaut) ou 8 min, en exercices de 30 s (6, 10 ou 16). */
+    val warmupMinutes: Int = 5,
 ) {
     /** Format choisi, Movement Pattern compris. */
     val formatKey: FormatKey get() = if (movementPattern) FormatKey.MOVEMENT_PATTERN else FormatKey.of(format)
@@ -561,6 +571,9 @@ data class SessionSettings(
     /** Bloc force réellement joué : seulement en format circuit. */
     val forceActive: Boolean get() = forceEnabled && format == WorkoutFormat.CIRCUIT
 
+    /** Nombre d'exercices de 30 s de l'échauffement. */
+    val warmupCount: Int get() = (warmupMinutes.coerceIn(WARMUP_MINUTES.first(), WARMUP_MINUTES.last()) * 60) / SessionGenerator.WARMUP_SEC
+
     /** Finisher demandé et possible : format Circuit, hors Movement Pattern. */
     val finisherActive: Boolean get() = finisher && format == WorkoutFormat.CIRCUIT && !movementPattern
 
@@ -624,6 +637,9 @@ data class PlannedExercise(
     /** Niveau visé : celui du bloc, ou à défaut celui de l'exercice. */
     val targetLevel: Int get() = if (level in 1..4) level else exercise.level
 }
+
+/** Durées d'échauffement proposées, en minutes. */
+val WARMUP_MINUTES = listOf(3, 5, 8)
 
 @Serializable
 data class WorkoutPlan(

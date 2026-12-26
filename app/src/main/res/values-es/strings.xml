@@ -556,4 +556,22 @@
     <string name="redo_block">Rehacer</string>
     <string name="lock_exercise">Conservar este ejercicio al regenerar</string>
     <string name="unlock_exercise">Se conserva al regenerar: toca para liberar</string>
+    <string name="day_copy">Copiar a…</string>
+    <string name="day_copy_title">Copiar los ajustes del %1$s a</string>
+    <string name="day_copy_replace">se reemplaza</string>
+    <string name="day_copy_confirm">Copiar</string>
+    <string name="day_copied">Copiado a %1$s</string>
+    <string name="warmup_count_help">%1$d ejercicios de 30 s</string>
+    <string name="msg_no_bodyweight">Ningún ejercicio con peso corporal encaja en este lugar</string>
+    <string name="msg_paused_exercise">%1$s apartado hasta el %2$s</string>
+    <string name="change_other">Otro ejercicio</string>
+    <string name="change_other_help">Misma zona y nivel, con el material marcado</string>
+    <string name="change_bodyweight">No tengo el material a mano</string>
+    <string name="change_bodyweight_help">Un ejercicio con peso corporal de la misma zona y nivel, solo para esta sesión</string>
+    <string name="change_pause">Ahora no</string>
+    <string name="change_pause_help">Apartado %1$d días, luego vuelve solo; se reemplaza ahora</string>
+    <string name="copy_suffix">(copia)</string>
+    <string name="duplicate_exercise">Duplicar</string>
+    <string name="paused_until">Ahora no: apartado hasta el %1$s</string>
+    <string name="paused_short">Ahora no</string>
 </resources>

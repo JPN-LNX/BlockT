@@ -8,6 +8,9 @@ import androidx.lifecycle.viewModelScope
 import com.jpnlnx.ct.CtApp
 import com.jpnlnx.ct.R
 import com.jpnlnx.ct.core.Locks
+import com.jpnlnx.ct.core.Rotation
+import java.util.Date
+import java.text.DateFormat
 import com.jpnlnx.ct.core.AppLanguage
 import com.jpnlnx.ct.core.Equipment
 import com.jpnlnx.ct.core.Exercise
@@ -52,6 +55,9 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+
+/** « Pas en ce moment » : nombre de jours où l'exercice est écarté. */
+const val PAUSE_DAYS = 14
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val ctApp = app as CtApp
@@ -260,6 +266,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** Enregistre les réglages actuels de l'accueil comme préférences du jour. */
     fun saveDay(day: Int) {
         setDayPresets(_dayPresets.value + (day to _settings.value))
+    }
+
+    /** Copie les préférences enregistrées de [from] vers les jours [to] (celles qu'ils avaient sont remplacées). */
+    fun copyDay(from: Int, to: Set<Int>) {
+        val source = _dayPresets.value[from] ?: return
+        setDayPresets(_dayPresets.value + (to - from).associateWith { source })
     }
 
     fun deleteDay(day: Int) {
@@ -483,39 +495,77 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Bouton « Changer » pendant la séance : remplace l'exercice qui commence (ou qui suit pendant une transition)
      * par un autre de la même zone et du même niveau, avec un matériel coché.
      */
-    fun swapDuringSession() {
+    fun swapDuringSession(target: Exercise? = null) = changeDuringSession(R.string.msg_no_swap, target) { plan, place, library, rotation ->
+        generator.swapAt(plan, place, library, rotation)
+    }
+
+    /** « Pas le matériel sous la main » : l'exercice visé est remplacé par un exercice au poids du corps. */
+    fun bodyweightDuringSession(target: Exercise? = null) = changeDuringSession(R.string.msg_no_bodyweight, target) { plan, place, library, rotation ->
+        generator.bodyweightAt(plan, place, library, rotation)
+    }
+
+    /** « Pas en ce moment » : l'exercice visé est écarté deux semaines, puis changé. */
+    fun pauseDuringSession(chosen: Exercise? = null) {
+        val target = chosen ?: WorkoutEngine.state.value.swapTarget ?: return
+        launchDb {
+            pauseExercise(target)
+            changeDuringSession(R.string.msg_no_swap, target) { plan, place, library, rotation -> generator.swapAt(plan, place, library, rotation) }
+        }
+    }
+
+    private suspend fun pauseExercise(e: Exercise) {
+        val until = System.currentTimeMillis() + PAUSE_DAYS * 86_400_000L
+        repo.db.exercises().setPausedUntil(e.id, until)
+        _message.value = str(R.string.msg_paused_exercise, e.name, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(until)))
+    }
+
+    /** Fiche de l'exercice : « Pas en ce moment » annulé, l'exercice revient au tirage. */
+    fun resumeExercise(id: Long) {
+        launchDb { repo.db.exercises().setPausedUntil(id, 0) }
+    }
+
+    /**
+     * Changement de l'exercice visé pendant la séance (celui en cours, ou le suivant pendant une transition) ; la séance
+     * a pu avancer pendant le calcul : on ne remplace que si l'exercice visé est toujours le même.
+     */
+    private fun changeDuringSession(
+        failMessage: Int,
+        chosen: Exercise?,
+        change: (WorkoutPlan, SessionGenerator.Place, List<Exercise>, Rotation) -> WorkoutPlan?,
+    ) {
         val st = WorkoutEngine.state.value
         val plan = st.plan ?: return
-        val target = st.swapTarget ?: return
+        val target = chosen ?: st.swapTarget ?: return
+        val place = generator.placeOf(plan, target) ?: return
         launchDb {
-            val library = repo.allExercises()
-            val rotation = repo.rotation(plan.settings.formatKey)
-            val forceIndex = plan.force.indexOfFirst { it.exercise.id == target.id }
-            var block = -1
-            var position = -1
-            plan.blocks.forEachIndexed { b, list ->
-                list.forEachIndexed { p, pe -> if (pe.exercise.id == target.id && block < 0) { block = b; position = p } }
-            }
-            val finisher = forceIndex < 0 && block < 0 && plan.finisher?.exercise?.id == target.id
-            val replaced = when {
-                forceIndex >= 0 -> generator.swapForce(plan, forceIndex, library, rotation)
-                block >= 0 -> generator.swap(plan, block, position, library, rotation)
-                finisher -> generator.swapFinisher(plan, library, rotation)
-                else -> null
-            }
-            val now = WorkoutEngine.state.value
+            val replaced = change(plan, place, repo.allExercises(), repo.rotation(plan.settings.formatKey))
             if (replaced == null) {
-                _message.value = str(R.string.msg_no_swap)
+                _message.value = str(failMessage)
                 return@launchDb
             }
-            // La séance a pu avancer pendant le calcul : on ne remplace que si l'exercice visé est toujours le même.
-            if (now.swapTarget?.id != target.id) return@launchDb
-            val newExercise = when {
-                forceIndex >= 0 -> replaced.force[forceIndex].exercise
-                finisher -> replaced.finisher!!.exercise
-                else -> replaced.blocks[block][position].exercise
-            }
-            WorkoutEngine.replacePlan(replaced, newExercise)
+            val now = WorkoutEngine.state.value.phase
+            if (now?.exercise?.id != target.id && now?.next?.id != target.id) return@launchDb
+            WorkoutEngine.replacePlan(replaced, generator.at(replaced, place)!!.exercise)
+        }
+    }
+
+    // ── Aperçu : « Pas le matériel », « Pas en ce moment » ─────────────────
+
+    fun bodyweightInPreview(place: SessionGenerator.Place) {
+        val p = _plan.value ?: return
+        launchDb {
+            val replaced = generator.bodyweightAt(p, place, repo.allExercises(), repo.rotation(p.settings.formatKey))
+            if (replaced == null) _message.value = str(R.string.msg_no_bodyweight) else _plan.value = replaced
+        }
+    }
+
+    fun pauseInPreview(place: SessionGenerator.Place) {
+        val p = _plan.value ?: return
+        val e = generator.at(p, place)?.exercise ?: return
+        launchDb {
+            pauseExercise(e)
+            val replaced = generator.swapAt(p, place, repo.allExercises(), repo.rotation(p.settings.formatKey))
+            if (replaced != null) _plan.value = replaced
         }
     }
 
@@ -530,7 +580,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val current = repo.db.exercises().all().firstOrNull { it.id == e.id }?.tooHard ?: 0
             val value = next(current)
             repo.setTooHard(e.id, value)
-            val excluded = e.copy(tooHard = value).excluded
+            val excluded = e.copy(tooHard = value).markedExcluded
             _message.value = str(if (excluded) R.string.msg_too_hard_excluded else R.string.msg_too_hard_less, e.name)
         }
     }

@@ -556,4 +556,22 @@
     <string name="redo_block">重做</string>
     <string name="lock_exercise">重新生成时保留此动作</string>
     <string name="unlock_exercise">重新生成时保留：点按取消</string>
+    <string name="day_copy">复制到…</string>
+    <string name="day_copy_title">将%1$s的设置复制到</string>
+    <string name="day_copy_replace">将被替换</string>
+    <string name="day_copy_confirm">复制</string>
+    <string name="day_copied">已复制到 %1$s</string>
+    <string name="warmup_count_help">%1$d 个 30 秒动作</string>
+    <string name="msg_no_bodyweight">没有适合此位置的徒手动作</string>
+    <string name="msg_paused_exercise">%1$s 暂停至 %2$s</string>
+    <string name="change_other">换一个动作</string>
+    <string name="change_other_help">相同部位和级别，使用已勾选的器材</string>
+    <string name="change_bodyweight">手边没有器材</string>
+    <string name="change_bodyweight_help">相同部位和级别的徒手动作，仅限本次训练</string>
+    <string name="change_pause">暂时不做</string>
+    <string name="change_pause_help">暂停 %1$d 天后自动恢复；立即替换</string>
+    <string name="copy_suffix">（副本）</string>
+    <string name="duplicate_exercise">复制动作</string>
+    <string name="paused_until">暂时不做：暂停至 %1$s</string>
+    <string name="paused_short">暂时不做</string>
 </resources>

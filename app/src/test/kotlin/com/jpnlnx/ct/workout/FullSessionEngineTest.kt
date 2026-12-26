@@ -15,6 +15,7 @@ import com.jpnlnx.ct.core.WorkoutPlan
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -178,9 +179,9 @@ class FullSessionEngineTest {
         cases.forEachIndexed { n, (name, s) ->
             val plan = SessionGenerator(Random(n)).generate(board, s)
             problems += check(play(name, plan), out).map { "$name : $it" }
-            // La même séance avec un appel de 2 min en plein milieu (pause, puis reprise).
+            // La même séance avec un appel de 1 min 30 en plein milieu (pause, puis reprise au temps restant).
             val half = Timeline.totalSeconds(Timeline.build(plan)) * 500L
-            problems += check(play("$name, appel au milieu", plan, pauseAtMs = half + 333, pauseMs = 120_000), out).map { "$name, appel : $it" }
+            problems += check(play("$name, appel au milieu", plan, pauseAtMs = half + 333, pauseMs = 90_000), out).map { "$name, appel : $it" }
         }
         File("build/full-sessions.txt").apply { parentFile?.mkdirs() }.writeText(out.toString())
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
@@ -244,6 +245,46 @@ class FullSessionEngineTest {
             e.reset()
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
+    }
+
+    /** Pause de plus de 2 min en plein effort : après le « 3, 2, 1 », l'exercice repart de son début, avec son annonce. */
+    @Test
+    fun `longue pause - l'exercice reprend au debut`() = runTest {
+        val plan = SessionGenerator(Random(7)).generate(board, settings(FormatKey.CIRCUIT, 20) { it.copy(warmup = false) })
+        val e = WorkoutEngine
+        val said = mutableListOf<String>()
+        e.phrases = Phrases.EN
+        e.clock = { testScheduler.currentTime }
+        e.speak = { said += it.text }
+        e.silence = {}
+        e.signal = {}
+        e.onEnd = {}
+        e.start(plan, backgroundScope)
+        // Jusqu'au milieu du premier effort.
+        while (e.state.value.phase!!.type != PhaseType.EFFORT) { testScheduler.advanceTimeBy(100); testScheduler.runCurrent() }
+        testScheduler.advanceTimeBy(20_000); testScheduler.runCurrent()
+        val full = e.state.value.phase!!.durationSec * 1000L
+        val index = e.state.value.index
+        assertTrue(e.state.value.remainingMs < full - 15_000)
+        // Pause courte : reprise au temps restant.
+        e.togglePause()
+        val frozen = e.state.value.remainingMs
+        testScheduler.advanceTimeBy(60_000); testScheduler.runCurrent()
+        e.togglePause()
+        testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
+        assertTrue(e.state.value.remainingMs in frozen - 200..frozen)
+        // Pause longue : l'exercice repart à son début et son départ est redit.
+        e.togglePause()
+        testScheduler.advanceTimeBy(WorkoutEngine.LONG_PAUSE_MS + 1_000); testScheduler.runCurrent()
+        said.clear()
+        e.togglePause()
+        testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
+        testScheduler.advanceTimeBy(500); testScheduler.runCurrent()
+        assertEquals(index, e.state.value.index)
+        assertTrue(e.state.value.remainingMs > full - 1_000)
+        assertTrue(said.toString(), said.any { it.endsWith("go!") })
+        e.stop()
+        e.reset()
     }
 
     /** Appel entrant : pause() coupe la voix et fige le chrono ; une seconde pause() ne relance pas la séance. */

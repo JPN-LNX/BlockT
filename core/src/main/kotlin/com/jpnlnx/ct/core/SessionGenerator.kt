@@ -52,7 +52,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         /** Circuit sans pause : dépassement accepté de la durée réglée, pour ne pas perdre un bloc presque entier. */
         const val NO_PAUSE_MARGIN_SEC = 120
 
-        fun warmupSeconds(settings: SessionSettings) = if (settings.warmup) WARMUP_COUNT * WARMUP_SEC else 0
+        fun warmupSeconds(settings: SessionSettings) = if (settings.warmup) settings.warmupCount * WARMUP_SEC else 0
 
         /** Temps réservé au retour au calme : 4 min (3 min pour une séance de moins de 30 min), transition comprise. */
         fun cooldownSeconds(settings: SessionSettings): Int = when {
@@ -252,7 +252,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         // Finisher : un exercice de plus, absent du reste de la séance.
         val finisher = if (s.finisherActive) pickFinisher(exercises, s, (force + main).map { it.exercise.key }.toSet(), rotation) else null
         val worked = force + main + listOfNotNull(finisher)
-        val warm = if (s.warmup) warmup(exercises, rotation, worked.map { it.exercise }) else emptyList()
+        val warm = if (s.warmup) warmup(exercises, rotation, worked.map { it.exercise }, s.warmupCount) else emptyList()
         return WorkoutPlan(
             settings = s,
             warmup = warm,
@@ -300,6 +300,65 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val used = plan.mainExercises.map { it.exercise.key }.toSet()
         val replaced = pickFinisher(exercises, s, used, rotation) ?: return null
         return if (replaced.exercise.key == current.exercise.key) null else plan.copy(finisher = replaced)
+    }
+
+    /** Place d'un exercice de la partie principale : bloc force, place d'un bloc, ou finisher. */
+    sealed interface Place {
+        data class Force(val index: Int) : Place
+        data class InBlock(val block: Int, val position: Int) : Place
+        data object Finish : Place
+    }
+
+    /** Première place de [target] dans la partie principale (null s'il n'y est pas). */
+    fun placeOf(plan: WorkoutPlan, target: Exercise): Place? {
+        plan.force.indexOfFirst { it.exercise.id == target.id }.takeIf { it >= 0 }?.let { return Place.Force(it) }
+        plan.blocks.forEachIndexed { b, list ->
+            list.indexOfFirst { it.exercise.id == target.id }.takeIf { it >= 0 }?.let { return Place.InBlock(b, it) }
+        }
+        return if (plan.finisher?.exercise?.id == target.id) Place.Finish else null
+    }
+
+    fun at(plan: WorkoutPlan, place: Place): PlannedExercise? = when (place) {
+        is Place.Force -> plan.force.getOrNull(place.index)
+        is Place.InBlock -> plan.blocks.getOrNull(place.block)?.getOrNull(place.position)
+        Place.Finish -> plan.finisher
+    }
+
+    /** Changer, où que soit la place. */
+    fun swapAt(plan: WorkoutPlan, place: Place, library: List<Exercise>, rotation: Rotation = Rotation.NONE): WorkoutPlan? = when (place) {
+        is Place.Force -> swapForce(plan, place.index, library, rotation)
+        is Place.InBlock -> swap(plan, place.block, place.position, library, rotation)
+        Place.Finish -> swapFinisher(plan, library, rotation)
+    }
+
+    /**
+     * « Pas le matériel sous la main » : un exercice au poids du corps de la même zone (du même schéma en Movement
+     * Pattern), du niveau le plus proche (en dessous d'abord), absent de la séance, hors séance précédente si possible.
+     * Null si la place est déjà au poids du corps ou si rien ne convient.
+     */
+    fun bodyweightAt(plan: WorkoutPlan, place: Place, library: List<Exercise>, rotation: Rotation = Rotation.NONE): WorkoutPlan? {
+        val current = at(plan, place) ?: return null
+        if (current.exercise.category == Category.BODYWEIGHT || current.exercise.category.isRoutine) return null
+        val used = plan.mainExercises.map { it.exercise.key }.toSet()
+        val s = plan.settings
+        val pool = library.filter { e ->
+            e.category == Category.BODYWEIGHT && !e.excluded && s.allows(e) && e.key !in used && e.zone == current.zone &&
+                (current.pattern == Pattern.NONE || e.hasPattern(current.pattern)) &&
+                (place !is Place.Finish || !e.unilateral) &&
+                (s.circuitMode != CircuitMode.LIGHT || !e.isHard)
+        }.ifEmpty { return null }
+        val target = current.targetLevel
+        val nearest = levelOrder(target).firstNotNullOf { l -> pool.filter { it.level == l }.takeIf { it.isNotEmpty() } }
+        val fresh = nearest.filter { it.id !in rotation.recentIds }.ifEmpty { nearest }
+        val e = choose(fresh, rotation)
+        val replaced = current.copy(exercise = e, equipment = Equipment.BODYWEIGHT, complement = Equipment.BODYWEIGHT !in s.selected)
+        return when (place) {
+            is Place.Force -> plan.copy(force = plan.force.mapIndexed { i, x -> if (i == place.index) replaced else x })
+            is Place.InBlock -> plan.copy(blocks = plan.blocks.mapIndexed { b, list ->
+                if (b != place.block) list else list.mapIndexed { p, x -> if (p == place.position) replaced else x }
+            })
+            Place.Finish -> plan.copy(finisher = replaced)
+        }
     }
 
     /** « Refaire ce bloc » : chaque exercice du bloc qui n'est pas dans [keep] est changé, comme avec Changer. */
@@ -359,7 +418,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
         val worked = rounds.flatten().map { it.exercise.zone }
         return WorkoutPlan(
             settings = s,
-            warmup = if (s.warmup) warmup(available, rotation, rounds.flatten().map { it.exercise }) else emptyList(),
+            warmup = if (s.warmup) warmup(available, rotation, rounds.flatten().map { it.exercise }, s.warmupCount) else emptyList(),
             blocks = rounds,
             cooldown = if (cooldownSec > 0) cooldown(available, worked, cooldownSec, rotation) else emptyList(),
         )
@@ -793,12 +852,12 @@ class SessionGenerator(private val random: Random = Random.Default) {
     }
 
     /**
-     * Échauffement : 10 exercices de la catégorie Échauffement couvrant les 4 zones,
+     * Échauffement : [count] exercices (10 par défaut, 6 à 16 selon la durée réglée) de la catégorie Échauffement couvrant les 4 zones,
      * les mobilisations douces (niveau 1) d'abord, les plus dynamiques ensuite. Accordé à la séance : parmi les
      * échauffements hors séance précédente, ceux qui préparent les articulations les plus sollicitées par [worked]
      * passent avant les autres (voir [WarmupFocus]), les moins récents d'abord dans chaque groupe.
      */
-    fun warmup(exercises: List<Exercise>, rotation: Rotation = Rotation.NONE, worked: List<Exercise> = emptyList()): List<Exercise> {
+    fun warmup(exercises: List<Exercise>, rotation: Rotation = Rotation.NONE, worked: List<Exercise> = emptyList(), count: Int = WARMUP_COUNT): List<Exercise> {
         val focus = WarmupFocus.main(worked)
         val ordered = exercises.filter { it.category == Category.WARMUP && !it.excluded }
             .shuffled(random)
@@ -809,7 +868,7 @@ class SessionGenerator(private val random: Random = Random.Default) {
             ))
         val picked = mutableListOf<Exercise>()
         for (z in Zone.entries) ordered.firstOrNull { it.zone == z }?.let(picked::add)
-        picked += ordered.filter { it !in picked }.take(WARMUP_COUNT - picked.size)
+        picked += ordered.filter { it !in picked }.take(count - picked.size)
         return picked.shuffled(random).sortedBy { it.level }
     }
 

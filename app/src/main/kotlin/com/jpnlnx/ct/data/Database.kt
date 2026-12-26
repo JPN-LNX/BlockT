@@ -56,6 +56,8 @@ data class ExerciseEntity(
     @ColumnInfo(defaultValue = "''") val info: String = "",
     /** Hauteur des sangles réglée à la main (« low », « mid », « high ») ; vide : proposée d'après le nom. */
     @ColumnInfo(defaultValue = "''") val height: String = "",
+    /** « Pas en ce moment » : écarté du tirage jusqu'à cette date (ms) ; 0 sinon. */
+    @ColumnInfo(defaultValue = "0") val pausedUntil: Long = 0,
 ) {
     fun toModel() = Exercise(
         id = id,
@@ -74,6 +76,7 @@ data class ExerciseEntity(
         mob = mob,
         info = info,
         height = StrapHeight.resolve(height, name, Category.fromCode(category) ?: Category.BODYWEIGHT),
+        pausedUntil = pausedUntil,
     )
 
     companion object {
@@ -95,6 +98,7 @@ data class ExerciseEntity(
             mob = e.mob,
             info = e.info,
             height = if (e.height == StrapHeight.guess(e.name, e.category)) "" else e.height.code,
+            pausedUntil = e.pausedUntil,
         )
     }
 }
@@ -158,6 +162,9 @@ interface ExerciseDao {
     @Query("UPDATE exercises SET tooHard = :value WHERE id = :id")
     suspend fun setTooHard(id: Long, value: Int)
 
+    @Query("UPDATE exercises SET pausedUntil = :until WHERE id = :id")
+    suspend fun setPausedUntil(id: Long, until: Long)
+
     @Query("SELECT * FROM exercises WHERE tooHard != 0 ORDER BY name COLLATE NOCASE")
     fun observeTooHard(): Flow<List<ExerciseEntity>>
 
@@ -218,7 +225,7 @@ interface FavoriteDao {
 
 @Database(
     entities = [ExerciseEntity::class, SessionEntity::class, FavoriteEntity::class],
-    version = 11,
+    version = 12,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -291,6 +298,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_10_11 = object : Migration(10, 11) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 if ("height" !in columns(db, "exercises")) Migrations.SQL_10_11.forEach(db::execSQL)
+            }
+        }
+
+        /** v12 : « Pas en ce moment » (exercice écarté deux semaines). */
+        val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if ("pausedUntil" !in columns(db, "exercises")) Migrations.SQL_11_12.forEach(db::execSQL)
             }
         }
 

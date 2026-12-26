@@ -106,6 +106,8 @@ object WorkoutEngine {
 
     /** Durée du « 3, 2, 1 » dit avant que le chrono reparte après une pause. */
     const val RESUME_MS = 3000L
+    /** Pause plus longue : l'exercice en cours reprend à son début (effort, échauffement, étirement). */
+    const val LONG_PAUSE_MS = 2 * 60_000L
 
     /** Tempo guidé du bloc force : 3 s de descente, 1 s de montée, après le départ et avant le décompte final. */
     const val TEMPO_DOWN_SEC = 3
@@ -133,6 +135,8 @@ object WorkoutEngine {
     private var job: Job? = null
     private var scripts: List<Map<Int, List<Spoken>>> = emptyList()
     private var spokenUpTo = -1
+    /** Moment (horloge du chrono) de la dernière mise en pause. */
+    private var pausedAt = 0L
     private var lastBeep = -1
     private var lastTempo = -1
 
@@ -178,6 +182,7 @@ object WorkoutEngine {
             forTimes = saved.forTimes,
         )
         spokenUpTo = ((phase.durationSec * 1000L - saved.remainingMs) / 1000).toInt()
+        pausedAt = clock()
         lastBeep = -1
         holdSwitchSaid = false
         launchLoop(scope)
@@ -380,11 +385,25 @@ object WorkoutEngine {
         when {
             s.paused -> {
                 silence()
-                _state.value = s.copy(paused = false, resumeMs = RESUME_MS)
+                val p = s.phase
+                // Après une longue pause, l'exercice repart de son début (annonces comprises) plutôt que du temps restant.
+                val restart = p != null && clock() - pausedAt >= LONG_PAUSE_MS &&
+                    (p.type == PhaseType.EFFORT || p.type == PhaseType.WARMUP || p.type == PhaseType.COOLDOWN) &&
+                    s.remainingMs < p.durationSec * 1000L
+                if (restart) {
+                    spokenUpTo = -1
+                    lastBeep = -1
+                    holdSwitchSaid = false
+                }
+                _state.value = s.copy(paused = false, resumeMs = RESUME_MS,
+                    remainingMs = if (restart) p!!.durationSec * 1000L else s.remainingMs)
                 speak(Spoken("${(RESUME_MS / 1000).toInt()}"))
                 signal(Signal.COUNTDOWN)
             }
-            else -> _state.value = s.copy(paused = true, resumeMs = 0)
+            else -> {
+                pausedAt = clock()
+                _state.value = s.copy(paused = true, resumeMs = 0)
+            }
         }
     }
 
@@ -393,6 +412,7 @@ object WorkoutEngine {
         val s = _state.value
         if (s.running && !s.paused) {
             silence()
+            pausedAt = clock()
             _state.value = s.copy(paused = true, resumeMs = 0)
         }
     }

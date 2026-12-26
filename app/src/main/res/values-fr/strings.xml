@@ -556,4 +556,22 @@
     <string name="redo_block">Refaire</string>
     <string name="lock_exercise">Garder cet exercice en régénérant</string>
     <string name="unlock_exercise">Gardé en régénérant : toucher pour libérer</string>
+    <string name="day_copy">Copier vers…</string>
+    <string name="day_copy_title">Copier les réglages du %1$s vers</string>
+    <string name="day_copy_replace">remplacé</string>
+    <string name="day_copy_confirm">Copier</string>
+    <string name="day_copied">Copié vers %1$s</string>
+    <string name="warmup_count_help">%1$d exercices de 30 s</string>
+    <string name="msg_no_bodyweight">Aucun exercice au poids du corps ne convient à cette place</string>
+    <string name="msg_paused_exercise">%1$s écarté jusqu\'au %2$s</string>
+    <string name="change_other">Un autre exercice</string>
+    <string name="change_other_help">Même zone et même niveau, avec le matériel coché</string>
+    <string name="change_bodyweight">Pas le matériel sous la main</string>
+    <string name="change_bodyweight_help">Un exercice au poids du corps de la même zone et du même niveau, pour cette séance seulement</string>
+    <string name="change_pause">Pas en ce moment</string>
+    <string name="change_pause_help">Écarté %1$d jours, puis il revient tout seul ; remplacé tout de suite</string>
+    <string name="copy_suffix">(copie)</string>
+    <string name="duplicate_exercise">Dupliquer</string>
+    <string name="paused_until">Pas en ce moment : écarté jusqu\'au %1$s</string>
+    <string name="paused_short">Pas en ce moment</string>
 </resources>
