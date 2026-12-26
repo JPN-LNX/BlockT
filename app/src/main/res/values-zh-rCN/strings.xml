@@ -266,8 +266,9 @@
     <string name="format_pyramid_help">运动时长 20、30、40、50 秒，再 50、40、30、20 秒，每次换新动作</string>
     <string name="amrap_duration">每个 AMRAP 时长</string>
     <string name="total_duration">总时长</string>
+    <string name="minutes_label">分钟</string>
+    <string name="duration_ring_help">沿圆环滑动手指来设置时长</string>
     <string name="duration">时长</string>
-    <string name="free">自定义</string>
     <string name="force_block">力量训练 + 循环</string>
     <string name="force_block_help">热身后做力量三组（拉、推、腿），然后循环</string>
     <string name="force_duration">力量训练时长</string>

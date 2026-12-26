@@ -266,8 +266,9 @@
     <string name="format_pyramid_help">20, 30, 40, 50 फिर 50, 40, 30, 20 सेकंड की मेहनत, हर बार नया एक्सरसाइज़</string>
     <string name="amrap_duration">एक AMRAP की अवधि</string>
     <string name="total_duration">कुल अवधि</string>
+    <string name="minutes_label">मिनट</string>
+    <string name="duration_ring_help">अवधि तय करने के लिए रिंग के चारों ओर उंगली घुमाएँ</string>
     <string name="duration">अवधि</string>
-    <string name="free">अपनी मर्ज़ी</string>
     <string name="force_block">स्ट्रेंथ ब्लॉक + सर्किट</string>
     <string name="force_block_help">वार्म-अप के बाद स्ट्रेंथ ट्राई-सेट (खींचना, धकेलना, पैर), फिर सर्किट</string>
     <string name="force_duration">स्ट्रेंथ ब्लॉक की अवधि</string>
