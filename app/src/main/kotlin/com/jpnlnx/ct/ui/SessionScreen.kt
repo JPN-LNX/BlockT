@@ -6,6 +6,9 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.text.format.DateFormat
+import java.util.Date
+import kotlinx.coroutines.delay
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -41,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -116,6 +121,8 @@ fun SessionScreen(vm: MainViewModel) {
         return
     }
     val color = phaseColor(phase.type)
+    // Fait avancer l'heure de fin affichée pendant une pause (l'état ne change plus).
+    val nowTick by produceState(0L) { while (true) { delay(15_000); value++ } }
     val plan = s.plan
     val blocks = plan?.blocks?.size ?: 0
     val exercising = phase.type == PhaseType.EFFORT || phase.type == PhaseType.WARMUP || phase.type == PhaseType.COOLDOWN
@@ -140,9 +147,13 @@ fun SessionScreen(vm: MainViewModel) {
             Modifier
                 .fillMaxWidth()
                 .background(color)
+                .phaseMotif(phase.type)
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                // Forme de la phase, en plus de la couleur du bandeau.
+                PhaseIcon(phase.type, Color.White, Modifier.size(if (big) 32.dp else 24.dp))
+                Spacer(Modifier.width(10.dp))
                 Text(
                     phaseLabel(phase).uppercase() + if (s.paused) " · " + stringResource(R.string.paused_upper) else "",
                     color = Color.White,
@@ -154,10 +165,20 @@ fun SessionScreen(vm: MainViewModel) {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(stringResource(R.string.ends_in), color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
                     Text(formatClock(s.totalRemainingSec), color = Color.White, fontWeight = FontWeight.Medium, fontSize = if (big) 28.sp else 20.sp)
+                    // Heure de fin prévue, discrète ; tenue à jour pendant une pause.
+                    val endAt = nowTick.let { System.currentTimeMillis() + s.totalRemainingSec * 1000L }
+                    Text(
+                        stringResource(R.string.ends_at, DateFormat.getTimeFormat(context).format(Date(endAt))),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 12.sp,
+                    )
                 }
             }
             val hasForce = plan?.force?.isNotEmpty() == true
             val where = when {
+                // Finisher : « Finisher · Tour 3/8 ».
+                phase.finisher -> stringResource(R.string.finisher) +
+                    if (phase.round > 0) " · " + stringResource(R.string.where_tabata, phase.round, phase.rounds) else ""
                 phase.type == PhaseType.WARMUP -> stringResource(R.string.where_exercise, phase.position + 1, plan?.warmup?.size ?: 0)
                 phase.type == PhaseType.COOLDOWN -> stringResource(R.string.where_stretch, phase.position + 1, plan?.cooldown?.size ?: 0)
                 // Movement Pattern : « Tour 2/4 – HINGE (4/9) » (pendant une transition : l'exercice qui suit).

@@ -547,4 +547,13 @@
     <string name="cons_endurance">مكسب قليل في القوة لأن التمارين تبقى سهلة. قد تبدو الجهود الطويلة رتيبة. لا يغني عن تدريب قلبي حقيقي (الجري، الدراجة، السباحة).</string>
     <string name="endurance_rhythm">جهد %1$d ث · انتقال %2$d ث · بلا استراحة</string>
     <string name="endurance_no_pause">لا استراحة بين الكتل</string>
+    <string name="ends_at">تنتهي نحو %1$s</string>
+    <string name="finisher">التمرين الختامي</string>
+    <string name="finisher_short">تمرين ختامي</string>
+    <string name="finisher_detail">تاباتا 4 دقائق</string>
+    <string name="finisher_option">تمرين ختامي في نهاية الدائرة</string>
+    <string name="finisher_help">4 دقائق من تاباتا (8 × 20 ثانية جهد و10 ثوانٍ راحة) على تمرين واحد قبل التهدئة، تُقتطع من وقت الدائرة.</string>
+    <string name="redo_block">إعادة</string>
+    <string name="lock_exercise">الإبقاء على هذا التمرين عند إعادة الإنشاء</string>
+    <string name="unlock_exercise">محفوظ عند إعادة الإنشاء: المس للإلغاء</string>
 </resources>

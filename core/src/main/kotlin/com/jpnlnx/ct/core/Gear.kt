@@ -24,7 +24,7 @@ data class Gear(val items: List<GearItem>, val firstStraps: StrapHeight = StrapH
 
         /** Tout le matériel de la séance (échauffement, bloc force, partie principale, retour au calme), dans l'ordre de [GearItem]. */
         fun of(plan: WorkoutPlan): Gear {
-            val all = plan.warmup + plan.force.map { it.exercise } + plan.blockExercises.map { it.exercise } + plan.cooldown
+            val all = plan.warmup + plan.mainExercises.map { it.exercise } + plan.cooldown
             val items = all.flatMap { of(it) }.toSet()
             val first = all.firstOrNull { GearItem.STRAPS in of(it) && it.height != StrapHeight.NONE }?.height ?: StrapHeight.NONE
             return Gear(GearItem.entries.filter { it in items }, if (GearItem.STRAPS in items) first else StrapHeight.NONE)

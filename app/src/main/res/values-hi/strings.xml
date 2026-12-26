@@ -547,4 +547,13 @@
     <string name="cons_endurance">एक्सरसाइज़ आसान रहने से ताक़त कम बढ़ती है। लंबी मेहनत एकरस लग सकती है। असली कार्डियो (दौड़, साइकिल, तैराकी) का विकल्प नहीं।</string>
     <string name="endurance_rhythm">मेहनत %1$d सेकंड · ट्रांज़िशन %2$d सेकंड · बिना ब्रेक</string>
     <string name="endurance_no_pause">ब्लॉकों के बीच कोई ब्रेक नहीं</string>
+    <string name="ends_at">लगभग %1$s पर ख़त्म</string>
+    <string name="finisher">फ़िनिशर</string>
+    <string name="finisher_short">फ़िनिशर</string>
+    <string name="finisher_detail">Tabata 4 मिनट</string>
+    <string name="finisher_option">सर्किट के अंत में फ़िनिशर</string>
+    <string name="finisher_help">कूल-डाउन से पहले एक ही एक्सरसाइज़ पर 4 मिनट Tabata (8 × 20 सेकंड मेहनत, 10 सेकंड आराम), सर्किट के समय में से।</string>
+    <string name="redo_block">फिर से बनाएँ</string>
+    <string name="lock_exercise">फिर से बनाते समय यह एक्सरसाइज़ रखें</string>
+    <string name="unlock_exercise">फिर से बनाते समय रखा गया: छोड़ने के लिए टैप करें</string>
 </resources>

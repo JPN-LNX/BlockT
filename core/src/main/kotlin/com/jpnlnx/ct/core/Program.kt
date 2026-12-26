@@ -103,7 +103,7 @@ object Program {
         val s = settings.copy(program = week)
         if (!week.deload) return s
         val minutes = (((settings.totalMinutes * DELOAD_RATIO) / 5).roundToInt() * 5).coerceAtLeast(10).coerceAtMost(settings.totalMinutes)
-        return s.copy(totalMinutes = minutes, forceEnabled = false)
+        return s.copy(totalMinutes = minutes, forceEnabled = false, finisher = false)
     }
 
     /**

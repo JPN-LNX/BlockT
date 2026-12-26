@@ -15,6 +15,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import com.jpnlnx.ct.core.FormatKey
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -90,6 +93,12 @@ fun TrackingScreen(vm: MainViewModel, onRelaunch: () -> Unit) {
     var selected by remember { mutableStateOf<LocalDate?>(LocalDate.now()) }
     val zone = ZoneId.systemDefault()
     val byDay = remember(sessions) { sessions.groupBy { Instant.ofEpochMilli(it.startedAt).atZone(zone).toLocalDate() } }
+    // Format de chaque jour de séance (le dernier de la journée), pour colorer le calendrier.
+    val dayFormats = remember(byDay) {
+        byDay.mapValues { (_, list) ->
+            list.maxBy { it.startedAt }.let { runCatching { it.plan().settings }.getOrNull() }?.let { it.formatKey }
+        }
+    }
     val locale = Locale.getDefault()
 
     Column(Modifier.fillMaxSize()) {
@@ -100,7 +109,7 @@ fun TrackingScreen(vm: MainViewModel, onRelaunch: () -> Unit) {
         ) {
             stats?.let { st -> item { GoalPanel(st, app.weeklyGoal, vm::setWeeklyGoal) } }
             item {
-                Calendar(month, byDay.keys, selected, onMonth = { month = it }, onDay = { selected = it })
+                Calendar(month, dayFormats, selected, onMonth = { month = it }, onDay = { selected = it })
             }
             val daySessions = selected?.let { byDay[it] }.orEmpty()
             if (selected != null) {
@@ -160,10 +169,11 @@ private fun GoalPanel(st: Stats, goal: Int, onGoal: (Int) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Calendar(
     month: YearMonth,
-    marked: Set<LocalDate>,
+    marked: Map<LocalDate, FormatKey?>,
     selected: LocalDate?,
     onMonth: (YearMonth) -> Unit,
     onDay: (LocalDate) -> Unit,
@@ -209,7 +219,7 @@ private fun Calendar(
                                 .fillMaxSize()
                                 .clip(CircleShape)
                                 .clickable { onDay(date) }
-                            if (isMarked) m = m.background(CtBlue)
+                            if (isMarked) m = m.background(marked[date]?.let { formatColor(it.format, it == FormatKey.MOVEMENT_PATTERN) } ?: CtBlue)
                             if (date == selected) m = m.border(2.dp, if (isMarked) (if (dark) Color.White else Color(0xFF0B2A80)) else accent, CircleShape)
                             Box(m, contentAlignment = Alignment.Center) {
                                 Text(
@@ -219,6 +229,27 @@ private fun Calendar(
                                 )
                             }
                         }
+                    }
+                }
+            }
+        }
+        // Légende : les formats du mois affiché.
+        val shown = marked.filterKeys { YearMonth.from(it) == month }.values.filterNotNull().distinct().sortedBy { it.ordinal }
+        if (shown.isNotEmpty()) {
+            FlowRow(
+                Modifier.padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                shown.forEach { key ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(12.dp).clip(CircleShape).background(formatColor(key.format, key == FormatKey.MOVEMENT_PATTERN)))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            if (key == FormatKey.MOVEMENT_PATTERN) stringResource(R.string.format_movement_pattern) else stringResource(formatRes(key.format)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted,
+                        )
                     }
                 }
             }

@@ -549,4 +549,13 @@
     <string name="cons_endurance">Little strength gain, since the exercises stay easy. Long efforts can feel monotonous. Not a substitute for real cardio work (running, cycling, swimming).</string>
     <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · no break</string>
     <string name="endurance_no_pause">no break between blocks</string>
+    <string name="ends_at">ends around %1$s</string>
+    <string name="finisher">Finisher</string>
+    <string name="finisher_short">finisher</string>
+    <string name="finisher_detail">Tabata 4 min</string>
+    <string name="finisher_option">Finisher at the end of the circuit</string>
+    <string name="finisher_help">4 min of Tabata (8 × 20 s effort, 10 s rest) on one exercise before the cool-down, taken from the circuit time.</string>
+    <string name="redo_block">Redo</string>
+    <string name="lock_exercise">Keep this exercise when regenerating</string>
+    <string name="unlock_exercise">Kept when regenerating: tap to release</string>
 </resources>

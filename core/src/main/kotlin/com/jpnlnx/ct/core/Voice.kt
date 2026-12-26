@@ -59,6 +59,8 @@ data class Phrases(
     val lastBlock: String,
     val lastRound: String,
     val lastExercise: String,
+    /** Finisher : annoncé avant le Tabata de fin de circuit. */
+    val finisher: String,
 ) {
     companion object {
         val EN = Phrases(
@@ -90,6 +92,7 @@ data class Phrases(
             lastBlock = "Last block. ",
             lastRound = "Last round. ",
             lastExercise = "Last exercise. ",
+            finisher = "Finisher. ",
         )
 
         val FR = Phrases(
@@ -121,6 +124,7 @@ data class Phrases(
             lastBlock = "Dernier bloc. ",
             lastRound = "Dernier tour. ",
             lastExercise = "Dernier exercice. ",
+            finisher = "Finisher. ",
         )
 
         val ES = Phrases(
@@ -152,6 +156,7 @@ data class Phrases(
             lastBlock = "Último bloque. ",
             lastRound = "Última ronda. ",
             lastExercise = "Último ejercicio. ",
+            finisher = "Finisher. ",
         )
 
         val ZH = Phrases(
@@ -183,6 +188,7 @@ data class Phrases(
             lastBlock = "最后一组。",
             lastRound = "最后一轮。",
             lastExercise = "最后一个动作。",
+            finisher = "终极冲刺。",
         )
 
         val HI = Phrases(
@@ -214,6 +220,7 @@ data class Phrases(
             lastBlock = "आख़िरी ब्लॉक। ",
             lastRound = "आख़िरी राउंड। ",
             lastExercise = "आख़िरी एक्सरसाइज़। ",
+            finisher = "फ़िनिशर। ",
         )
 
         val AR = Phrases(
@@ -245,6 +252,7 @@ data class Phrases(
             lastBlock = "الكتلة الأخيرة. ",
             lastRound = "الجولة الأخيرة. ",
             lastExercise = "التمرين الأخير. ",
+            finisher = "التمرين الختامي. ",
         )
 
         fun of(language: AppLanguage): Phrases = when (language) {

@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jpnlnx.ct.CtApp
 import com.jpnlnx.ct.R
+import com.jpnlnx.ct.core.Locks
 import com.jpnlnx.ct.core.AppLanguage
 import com.jpnlnx.ct.core.Equipment
 import com.jpnlnx.ct.core.Exercise
@@ -43,6 +44,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -388,12 +390,58 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun generate(onReady: () -> Unit = {}) {
+        _locks.value = Locks()
         launchDb {
             repo.seedIfEmpty()
             val all = repo.allExercises()
             val settings = effective(_settings.value)
             _plan.value = generator.generate(all, settings, repo.rotation(settings.formatKey))
             onReady()
+        }
+    }
+
+    // ── Aperçu : exercices verrouillés, « Refaire ce bloc » ────────────────
+
+    private val _locks = MutableStateFlow(Locks())
+    /** Places verrouillées (cadenas) de l'aperçu, gardées par Régénérer et « Refaire ce bloc ». */
+    val locks: StateFlow<Locks> = _locks.asStateFlow()
+
+    fun toggleLockForce(i: Int) = _locks.update { it.copy(force = it.force.toggle(i)) }
+    fun toggleLockBlock(block: Int, position: Int) = _locks.update { it.copy(blocks = it.blocks.toggle(block to position)) }
+    fun toggleLockFinisher() = _locks.update { it.copy(finisher = !it.finisher) }
+    private fun <T> Set<T>.toggle(x: T): Set<T> = if (x in this) this - x else this + x
+
+    /** Régénérer depuis l'aperçu : nouvelle séance, les exercices verrouillés gardés à leur place. */
+    fun regenerate() {
+        val old = _plan.value
+        val locks = _locks.value
+        launchDb {
+            val all = repo.allExercises()
+            val settings = effective(_settings.value)
+            val rotation = repo.rotation(settings.formatKey)
+            val fresh = generator.generate(all, settings, rotation)
+            _plan.value = if (old == null) fresh else generator.keepLocked(fresh, old, locks, all, rotation)
+        }
+    }
+
+    /** « Refaire ce bloc » : les exercices non verrouillés du bloc sont changés. */
+    fun regenerateBlock(block: Int) {
+        val p = _plan.value ?: return
+        val keep = _locks.value.blocks.filter { it.first == block }.map { it.second }.toSet()
+        launchDb { _plan.value = generator.regenerateBlock(p, block, keep, repo.allExercises(), repo.rotation(p.settings.formatKey)) }
+    }
+
+    fun regenerateForce() {
+        val p = _plan.value ?: return
+        val keep = _locks.value.force
+        launchDb { _plan.value = generator.regenerateForce(p, keep, repo.allExercises(), repo.rotation(p.settings.formatKey)) }
+    }
+
+    fun swapFinisher() {
+        val p = _plan.value ?: return
+        launchDb {
+            val replaced = generator.swapFinisher(p, repo.allExercises(), repo.rotation(p.settings.formatKey))
+            if (replaced == null) _message.value = str(R.string.msg_no_swap) else _plan.value = replaced
         }
     }
 
@@ -419,6 +467,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Relance une séance de l'historique, à l'identique. */
     fun loadPlan(plan: WorkoutPlan) {
+        _locks.value = Locks()
         _plan.value = plan
     }
 
@@ -447,9 +496,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             plan.blocks.forEachIndexed { b, list ->
                 list.forEachIndexed { p, pe -> if (pe.exercise.id == target.id && block < 0) { block = b; position = p } }
             }
+            val finisher = forceIndex < 0 && block < 0 && plan.finisher?.exercise?.id == target.id
             val replaced = when {
                 forceIndex >= 0 -> generator.swapForce(plan, forceIndex, library, rotation)
                 block >= 0 -> generator.swap(plan, block, position, library, rotation)
+                finisher -> generator.swapFinisher(plan, library, rotation)
                 else -> null
             }
             val now = WorkoutEngine.state.value
@@ -459,7 +510,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             // La séance a pu avancer pendant le calcul : on ne remplace que si l'exercice visé est toujours le même.
             if (now.swapTarget?.id != target.id) return@launchDb
-            val newExercise = if (forceIndex >= 0) replaced.force[forceIndex].exercise else replaced.blocks[block][position].exercise
+            val newExercise = when {
+                forceIndex >= 0 -> replaced.force[forceIndex].exercise
+                finisher -> replaced.finisher!!.exercise
+                else -> replaced.blocks[block][position].exercise
+            }
             WorkoutEngine.replacePlan(replaced, newExercise)
         }
     }

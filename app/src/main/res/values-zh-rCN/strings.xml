@@ -547,4 +547,13 @@
     <string name="cons_endurance">由于动作保持简单，力量提升有限。长时间练习可能显得单调。不能替代真正的有氧训练（跑步、骑车、游泳）。</string>
     <string name="endurance_rhythm">运动 %1$d 秒 · 过渡 %2$d 秒 · 不休息</string>
     <string name="endurance_no_pause">组间不休息</string>
+    <string name="ends_at">约 %1$s 结束</string>
+    <string name="finisher">终极冲刺</string>
+    <string name="finisher_short">终极冲刺</string>
+    <string name="finisher_detail">Tabata 4 分钟</string>
+    <string name="finisher_option">循环结束后的终极冲刺</string>
+    <string name="finisher_help">放松前用一个动作做 4 分钟 Tabata（8 × 20 秒用力，10 秒休息），时间从循环中扣除。</string>
+    <string name="redo_block">重做</string>
+    <string name="lock_exercise">重新生成时保留此动作</string>
+    <string name="unlock_exercise">重新生成时保留：点按取消</string>
 </resources>

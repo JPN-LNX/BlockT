@@ -21,6 +21,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -58,6 +61,7 @@ import com.jpnlnx.ct.core.WorkoutPlan
 @Composable
 fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
     val plan by vm.plan.collectAsStateWithLifecycle()
+    val locks by vm.locks.collectAsStateWithLifecycle()
     val p = plan ?: run {
         Text(stringResource(R.string.no_plan), Modifier.padding(24.dp))
         return
@@ -123,14 +127,14 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                 item {
                     val s = p.settings
                     Panel {
-                        Text(stringResource(R.string.force_block) + " · " + formatDuration(p.forceSeconds()), fontWeight = FontWeight.SemiBold)
+                        PanelTitle(stringResource(R.string.force_block) + " · " + formatDuration(p.forceSeconds()), onRedo = vm::regenerateForce)
                         Text(
                             stringResource(R.string.force_detail, p.forceSets, s.forceEffortSec, formatSeconds(s.forceRestSec)),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
                         )
                         p.force.forEachIndexed { i, pe ->
-                            PlannedRow(pe, vm, onSwap = { vm.swapForce(i) })
+                            PlannedRow(pe, vm, onSwap = { vm.swapForce(i) }, locked = i in locks.force, onLock = { vm.toggleLockForce(i) })
                         }
                     }
                 }
@@ -161,9 +165,17 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                     val levelText = block.firstOrNull()?.takeIf { p.movementPattern && it.level in 1..4 }?.let { pe ->
                         stringResource(R.string.level_s, if (pe.levelTo > pe.level) "${pe.level}-${pe.levelTo}" else "${pe.level}")
                     } ?: if (level in 1..4 && !p.settings.mobility) stringResource(R.string.level_n, level) else null
-                    Text(title + (levelText?.let { " · $it" } ?: ""), fontWeight = FontWeight.SemiBold)
+                    PanelTitle(title + (levelText?.let { " · $it" } ?: ""), onRedo = { vm.regenerateBlock(b) })
                     block.forEachIndexed { pos, pe ->
-                        PlannedRow(pe, vm, onSwap = { vm.swap(b, pos) })
+                        PlannedRow(pe, vm, onSwap = { vm.swap(b, pos) }, locked = (b to pos) in locks.blocks, onLock = { vm.toggleLockBlock(b, pos) })
+                    }
+                }
+            }
+            p.finisher?.let { f ->
+                item {
+                    Panel {
+                        Text(stringResource(R.string.finisher) + " · " + stringResource(R.string.finisher_detail), fontWeight = FontWeight.SemiBold)
+                        PlannedRow(f, vm, onSwap = vm::swapFinisher, locked = locks.finisher, onLock = vm::toggleLockFinisher)
                     }
                 }
             }
@@ -186,7 +198,7 @@ fun PreviewScreen(vm: MainViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                 .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            OutlinedButton(onClick = { vm.generate() }, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.regenerate)) }
+            OutlinedButton(onClick = { vm.regenerate() }, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.regenerate)) }
             Button(onClick = onStart, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.start)) }
         }
     }
@@ -249,7 +261,7 @@ fun PlanSummary(p: WorkoutPlan) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Unit) {
+private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Unit, locked: Boolean, onLock: () -> Unit) {
     val context = LocalContext.current
     val noVideo = stringResource(R.string.msg_no_video_app)
     Row(
@@ -280,8 +292,25 @@ private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, onSwap: () -> Uni
             }
         }
         Spacer(Modifier.width(4.dp))
+        // Cadenas : l'exercice reste à sa place quand on régénère.
+        IconToggleButton(checked = locked, onCheckedChange = { onLock() }) {
+            Icon(
+                if (locked) Icons.Filled.Lock else Icons.Outlined.Lock,
+                contentDescription = stringResource(if (locked) R.string.unlock_exercise else R.string.lock_exercise),
+                tint = if (locked) Accent else TextMuted,
+            )
+        }
         TextButton(onClick = { openVideoSearch(context, pe.exercise) { vm.toast(noVideo) } }) { Text("▶", color = Accent) }
-        TextButton(onClick = onSwap) { Text(stringResource(R.string.swap)) }
+        TextButton(onClick = onSwap, enabled = !locked) { Text(stringResource(R.string.swap)) }
+    }
+}
+
+/** Titre d'un bloc de l'aperçu, avec le bouton « Refaire » (les exercices verrouillés restent). */
+@Composable
+private fun PanelTitle(text: String, onRedo: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(text, Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+        TextButton(onClick = onRedo) { Text(stringResource(R.string.redo_block)) }
     }
 }
 
