@@ -148,7 +148,9 @@ class SessionRun {
             if (inCall) normalSince = 0L else if (normalSince == 0L) normalSince = now
             if (!inCall && callStart != 0L && callEnd == 0L && now - normalSince >= 2000) { callEnd = normalSince; progressAtCallEnd = progressMs() }
             if (st.paused && pauseSince == 0L) { pauseSince = now; if (inCall) pausedByCall = true }
-            if (!st.paused && pauseSince != 0L) { pausedMs += now - pauseSince; pauseSince = 0L }
+            // Le « 3, 2, 1 » de reprise (3 s, chrono arrêté) compte avec la pause : sans lui, toutes les annonces
+            // après l'appel semblaient demandées 3 s trop tard.
+            if (!st.paused && st.resumeMs == 0L && pauseSince != 0L) { pausedMs += now - pauseSince; pauseSince = 0L }
             // Après l'appel, l'utilisateur relance la séance si elle s'est mise en pause.
             if (st.paused && callEnd != 0L && now - callEnd > 3000 && now - resumeSent > 3000) {
                 resumeSent = now

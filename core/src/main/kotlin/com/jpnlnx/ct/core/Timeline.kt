@@ -416,7 +416,26 @@ object Timeline {
         }
         // Compte à rebours 3, 2, 1 à la fin de chaque phase (sauf les étirements, enchaînés en douceur).
         if (phase.type != PhaseType.COOLDOWN) for (n in 3 downTo 1) if (d - n > 0) say(d - n, "$n")
+        // Plusieurs annonces à la même seconde (départ, hauteur des sangles, moitié de la séance) : une seule phrase,
+        // dite d'un trait, plutôt que des phrases en file d'attente qui partent avec plusieurs secondes de retard.
+        for ((at, list) in lines) lines[at] = merged(list)
         return lines
+    }
+
+    /** Annonces consécutives de même langue réunies en une phrase (« Rest. Next: Suspensions Row. Straps high. »). */
+    private fun merged(list: MutableList<Spoken>): MutableList<Spoken> {
+        val out = mutableListOf<Spoken>()
+        for (l in list) {
+            val last = out.lastOrNull()
+            if (last != null && last.english == l.english) out[out.lastIndex] = Spoken(joined(last.text, l.text), l.english)
+            else out += l
+        }
+        return out
+    }
+
+    private fun joined(a: String, b: String): String {
+        val first = a.trimEnd()
+        return if (first.isEmpty() || first.last() in ".!?:。！？：؟") "$first $b" else "$first. $b"
     }
 
     /**
