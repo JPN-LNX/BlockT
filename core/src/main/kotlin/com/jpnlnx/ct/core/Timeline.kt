@@ -35,6 +35,8 @@ data class Phase(
     val straps: StrapHeight = StrapHeight.NONE,
     /** La hauteur change par rapport au dernier exercice aux sangles (transition allongée à 30 s). */
     val strapsChange: Boolean = false,
+    /** Phase du finisher (Tabata de fin de circuit), son temps d'approche compris. */
+    val finisher: Boolean = false,
 )
 
 object Timeline {
@@ -109,6 +111,7 @@ object Timeline {
             plan.format == WorkoutFormat.MOBILITY -> mobility(plan, phases)
             plan.format == WorkoutFormat.FOR_TIME -> forTime(plan, phases)
         }
+        finisher(plan, phases)
         if (firstCooldown != null) {
             if (phases.size > 1) {
                 phases += Phase(PhaseType.TRANSITION, maxOf(s.transitionSec, GET_READY_SEC), next = firstCooldown, section = Section.COOLDOWN)
@@ -129,7 +132,7 @@ object Timeline {
         plan.blocks.forEachIndexed { b, block ->
             block.forEachIndexed { p, pe ->
                 val next = block.getOrNull(p + 1)?.exercise ?: plan.blocks.getOrNull(b + 1)?.firstOrNull()?.exercise
-                phases += Phase(PhaseType.EFFORT, s.effortSec, pe.exercise, next ?: plan.cooldown.firstOrNull(), b, p)
+                phases += Phase(PhaseType.EFFORT, s.effortSec, pe.exercise, next ?: plan.finisher?.exercise ?: plan.cooldown.firstOrNull(), b, p)
                 if (next == null) return@forEachIndexed
                 if (p == block.lastIndex && s.pauseSec > 0) {
                     phases += Phase(PhaseType.PAUSE, s.pauseSec, next = next, block = b, position = p)
@@ -154,6 +157,27 @@ object Timeline {
                 phases += Phase(PhaseType.TRANSITION, s.transitionSec, next = next.third.exercise, block = next.first, position = next.second,
                     pattern = next.third.pattern)
             }
+        }
+    }
+
+    /**
+     * Finisher : temps d'approche (la pause entre blocs, ou la transition), puis 8 tours de 20 s d'effort et 10 s de
+     * repos sur le même exercice. Ses phases portent le numéro de bloc qui suit le dernier bloc.
+     */
+    private fun finisher(plan: WorkoutPlan, phases: MutableList<Phase>) {
+        val f = plan.finisher?.exercise ?: return
+        val s = plan.settings
+        val b = plan.blocks.size
+        if (phases.size > 1) {
+            phases += Phase(if (s.pauseSec > 0) PhaseType.PAUSE else PhaseType.TRANSITION, Finisher.leadInSec(s), next = f,
+                block = b, position = 0, finisher = true)
+        }
+        for (r in 1..Formats.TABATA_ROUNDS) {
+            val last = r == Formats.TABATA_ROUNDS
+            phases += Phase(PhaseType.EFFORT, Formats.TABATA_WORK, f, if (last) plan.cooldown.firstOrNull() else f, b, 0,
+                round = r, rounds = Formats.TABATA_ROUNDS, format = WorkoutFormat.TABATA, finisher = true)
+            if (!last) phases += Phase(PhaseType.REST, Formats.TABATA_REST, next = f, block = b, position = 0,
+                round = r + 1, rounds = Formats.TABATA_ROUNDS, format = WorkoutFormat.TABATA, finisher = true)
         }
     }
 
@@ -320,7 +344,7 @@ object Timeline {
             phase.section == Section.CIRCUIT -> ph.circuitBlock
             phase.section == Section.COOLDOWN && phase.type == PhaseType.TRANSITION -> ph.coolDown
             else -> ""
-        }
+        } + if (phase.finisher && (phase.type == PhaseType.TRANSITION || phase.type == PhaseType.PAUSE)) ph.finisher else ""
 
         when (phase.type) {
             PhaseType.GET_READY -> say(0, ph.getReady + (nextName?.let { " " + ph.next(it) } ?: ""))
@@ -341,7 +365,7 @@ object Timeline {
             }
             PhaseType.PAUSE -> {
                 say(0, ph.breakBack(d))
-                if (d >= 20 && nextName != null) say(d - 10, ph.next(nextName))
+                if (d >= 20 && nextName != null) say(d - 10, intro + ph.next(nextName))
             }
             PhaseType.EFFORT -> {
                 // Tri-set : le tour est annoncé au premier exercice de chaque tour.
@@ -427,7 +451,7 @@ object Landmarks {
     private val STARTS = setOf(PhaseType.EFFORT, PhaseType.AMRAP, PhaseType.FOR_TIME)
 
     fun of(phases: List<Phase>, index: Int): Landmark {
-        val main = phases.indices.filter { phases[it].section == Section.CIRCUIT && phases[it].type in STARTS }
+        val main = phases.indices.filter { phases[it].section == Section.CIRCUIT && phases[it].type in STARTS && !phases[it].finisher }
         if (main.size < 2) return Landmark.NONE
         val last = lastExercise(phases, main)
         if (index == last) return Landmark.LAST_EXERCISE

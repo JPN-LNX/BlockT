@@ -92,6 +92,7 @@ import com.jpnlnx.ct.core.CircuitMode
 import com.jpnlnx.ct.core.CooldownMode
 import com.jpnlnx.ct.core.ExerciseChoice
 import com.jpnlnx.ct.core.Equipment
+import com.jpnlnx.ct.core.Finisher
 import com.jpnlnx.ct.core.FormatKey
 import com.jpnlnx.ct.core.Formats
 import com.jpnlnx.ct.core.ForTime
@@ -428,7 +429,8 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 Fold("choice", stringResource(R.string.section_exercises),
                     stringResource(if (s.exerciseChoice == ExerciseChoice.FAVORITES) R.string.choice_favorites else R.string.choice_random) +
                         (if (s.quiet) " · " + stringResource(R.string.quiet_short) else "") +
-                        if (circuit && s.forceEnabled) " · " + stringResource(R.string.summary_force_min, s.forceMinutes) else "",
+                        (if (circuit && s.forceEnabled) " · " + stringResource(R.string.summary_force_min, s.forceMinutes) else "") +
+                        if (s.finisherActive) " · " + stringResource(R.string.finisher_short) else "",
                     open, vm::toggleSection) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ExerciseChoice.entries.forEach { c ->
@@ -497,13 +499,27 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                                 vm.updateSettings(s.copy(forceRestSec = it))
                             }
                             val forceSec = SessionGenerator.plannedForceSeconds(s)
-                            val circuitSec = s.totalMinutes * 60 - SessionGenerator.warmupSeconds(s) - SessionGenerator.cooldownSeconds(s) - forceSec
+                            val circuitSec = s.totalMinutes * 60 - SessionGenerator.warmupSeconds(s) - SessionGenerator.cooldownSeconds(s) - forceSec - Finisher.seconds(s)
                             Text(
                                 if (forceSec == 0) stringResource(R.string.force_no_time)
                                 else stringResource(R.string.force_circuit_split, formatDuration(forceSec), formatDuration(circuitSec.coerceAtLeast(0))),
                                 color = TextMuted,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
+                        }
+                        // Finisher : Tabata de 4 min sur un exercice, à la fin du circuit (décoché par défaut).
+                        if (!s.movementPattern) {
+                        Spacer(Modifier.height(16.dp))
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(value = s.finisher, role = Role.Switch) { vm.updateSettings(s.copy(finisher = it)) },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(stringResource(R.string.finisher_option))
+                                Text(stringResource(R.string.finisher_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                            }
+                            Switch(checked = s.finisher, onCheckedChange = null)
+                        }
                         }
                     }
                 }
@@ -1017,6 +1033,7 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
     // Mobilité : ni niveaux, ni favoris, ni échauffement ni retour au calme en plus.
     val extras = if (s.mobility) "" else buildList {
         if (circuit && s.forceEnabled) add(stringResource(R.string.summary_force_min, s.forceMinutes))
+        if (s.finisherActive) add(stringResource(R.string.finisher_short))
         add(stringResource(circuitModeRes(if (s.endurance) CircuitMode.LIGHT else s.circuitMode)))
         add(if (s.exerciseChoice == ExerciseChoice.FAVORITES) "★ " + stringResource(R.string.choice_favorites) else stringResource(R.string.choice_random))
         if (s.quiet) add(stringResource(R.string.quiet_short))

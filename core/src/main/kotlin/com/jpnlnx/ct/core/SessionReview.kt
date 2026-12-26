@@ -10,7 +10,7 @@ data class SessionReview(val planned: Int, val done: Int, val skipped: List<Exer
         fun of(plan: WorkoutPlan?, done: List<Exercise>): SessionReview {
             val doneIds = done.filter { !it.category.isRoutine }.map { it.id }.toSet()
             if (plan == null) return SessionReview(doneIds.size, doneIds.size, emptyList())
-            val planned = (plan.force + plan.blockExercises).map { it.exercise }
+            val planned = plan.mainExercises.map { it.exercise }
                 .filter { !it.category.isRoutine }
                 .distinctBy { it.id }
             val skipped = planned.filter { it.id !in doneIds }

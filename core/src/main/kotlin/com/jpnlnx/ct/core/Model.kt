@@ -437,6 +437,8 @@ data class SessionSettings(
     val formatDefaults: Int = 0,
     /** Mode appartement : sauts et impacts écartés de la séance (voir [Exercise.impact]). */
     val quiet: Boolean = false,
+    /** Finisher : 4 min de Tabata sur un seul exercice à la fin du circuit (format Circuit seulement, voir [Finisher]). */
+    val finisher: Boolean = false,
 ) {
     /** Format choisi, Movement Pattern compris. */
     val formatKey: FormatKey get() = if (movementPattern) FormatKey.MOVEMENT_PATTERN else FormatKey.of(format)
@@ -559,6 +561,9 @@ data class SessionSettings(
     /** Bloc force réellement joué : seulement en format circuit. */
     val forceActive: Boolean get() = forceEnabled && format == WorkoutFormat.CIRCUIT
 
+    /** Finisher demandé et possible : format Circuit, hors Movement Pattern. */
+    val finisherActive: Boolean get() = finisher && format == WorkoutFormat.CIRCUIT && !movementPattern
+
     val selected: List<Equipment> get() = Equipment.entries.filter { (split[it] ?: 0) > 0 }
 
     /** Réglages enregistrés avant le tri-set (séries classiques) : passage aux valeurs du tri-set, le reste gardé. */
@@ -634,6 +639,8 @@ data class WorkoutPlan(
     val forceSkipped: Boolean = false,
     /** Étirements du retour au calme, joués après le dernier bloc. */
     val cooldown: List<Exercise> = emptyList(),
+    /** Finisher : l'exercice du Tabata de 4 min joué après le dernier bloc du circuit (null sans finisher). */
+    val finisher: PlannedExercise? = null,
 ) {
     val format: WorkoutFormat get() = settings.format
 
@@ -641,6 +648,9 @@ data class WorkoutPlan(
     val movementPattern: Boolean get() = settings.movementPattern
 
     val blockExercises: List<PlannedExercise> get() = blocks.flatten()
+
+    /** Exercices de la partie principale : bloc force, blocs et finisher. */
+    val mainExercises: List<PlannedExercise> get() = force + blockExercises + listOfNotNull(finisher)
 
     /** Durée du bloc force, transition vers le circuit comprise (0 sans bloc force). */
     fun forceSeconds(): Int = ForceBlock.seconds(force.size, forceSets, settings)

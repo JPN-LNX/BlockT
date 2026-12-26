@@ -547,4 +547,13 @@
     <string name="cons_endurance">Peu de gain de force, les exercices restant faciles. Les efforts longs peuvent paraître monotones. Ne remplace pas un vrai travail cardio (course, vélo, natation).</string>
     <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · sans pause</string>
     <string name="endurance_no_pause">pas de pause entre les blocs</string>
+    <string name="ends_at">fin vers %1$s</string>
+    <string name="finisher">Finisher</string>
+    <string name="finisher_short">finisher</string>
+    <string name="finisher_detail">Tabata 4 min</string>
+    <string name="finisher_option">Finisher en fin de circuit</string>
+    <string name="finisher_help">4 min de Tabata (8 × 20 s d\'effort, 10 s de repos) sur un seul exercice avant le retour au calme, pris sur le temps du circuit.</string>
+    <string name="redo_block">Refaire</string>
+    <string name="lock_exercise">Garder cet exercice en régénérant</string>
+    <string name="unlock_exercise">Gardé en régénérant : toucher pour libérer</string>
 </resources>

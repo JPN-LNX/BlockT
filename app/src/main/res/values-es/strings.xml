@@ -547,4 +547,13 @@
     <string name="cons_endurance">Poca ganancia de fuerza, ya que los ejercicios son fáciles. Los esfuerzos largos pueden resultar monótonos. No sustituye un verdadero trabajo cardio (carrera, bici, natación).</string>
     <string name="endurance_rhythm">Esfuerzo %1$d s · transición %2$d s · sin pausa</string>
     <string name="endurance_no_pause">sin pausa entre bloques</string>
+    <string name="ends_at">fin hacia las %1$s</string>
+    <string name="finisher">Finisher</string>
+    <string name="finisher_short">finisher</string>
+    <string name="finisher_detail">Tabata 4 min</string>
+    <string name="finisher_option">Finisher al final del circuito</string>
+    <string name="finisher_help">4 min de Tabata (8 × 20 s de esfuerzo, 10 s de descanso) con un solo ejercicio antes de la vuelta a la calma, restados del tiempo del circuito.</string>
+    <string name="redo_block">Rehacer</string>
+    <string name="lock_exercise">Conservar este ejercicio al regenerar</string>
+    <string name="unlock_exercise">Se conserva al regenerar: toca para liberar</string>
 </resources>
