@@ -37,6 +37,7 @@ import com.jpnlnx.ct.data.DuckingMode
 import com.jpnlnx.ct.data.ExerciseEntity
 import com.jpnlnx.ct.data.SessionEntity
 import com.jpnlnx.ct.data.ThemeMode
+import com.jpnlnx.ct.data.counted
 import com.jpnlnx.ct.workout.WorkoutEngine
 import com.jpnlnx.ct.workout.WorkoutService
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -139,14 +140,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val stats: StateFlow<Stats?> = combine(sessionsFlow, _app) { list, a ->
-        Stats.compute(repo.summaries(list), Instant.now(), goal = a.weeklyGoal)
+        Stats.compute(repo.summaries(list.counted()), Instant.now(), goal = a.weeklyGoal)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     private val _period = MutableStateFlow(StatsPeriod.WEEKS_4)
     val period: StateFlow<StatsPeriod> = _period.asStateFlow()
 
     val insights: StateFlow<Insights?> = combine(sessionsFlow, exerciseEntities, _period) { list, lib, p ->
-        Insights.compute(repo.records(list), lib.map { it.toModel() }, p, Instant.now())
+        Insights.compute(repo.records(list.counted()), lib.map { it.toModel() }, p, Instant.now())
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun setPeriod(p: StatsPeriod) {
@@ -304,7 +305,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         Program.week(c, today, sessionDays(list), plannedPerWeek())
     }.stateIn(viewModelScope, SharingStarted.Eagerly, Program.week(prefs.program, LocalDate.now()))
 
-    private fun sessionDays(list: List<SessionEntity>): List<Long> = list.filter { it.completed }
+    private fun sessionDays(list: List<SessionEntity>): List<Long> = list.counted()
         .map { Instant.ofEpochMilli(it.startedAt).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay() }
 
     /** Réglages de la séance pour la semaine du programme (deload : plus court, sans bloc force). */

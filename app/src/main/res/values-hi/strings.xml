@@ -356,6 +356,7 @@
     <string name="streak_weeks">लगातार हफ़्ते</string>
     <string name="weekly_goal">साप्ताहिक लक्ष्य</string>
     <string name="per_week">%1$d / हफ़्ता</string>
+    <string name="completion_percent">%1$d%%</string>
     <string name="stopped_lower">रोका गया</string>
     <string name="hide_exercises">एक्सरसाइज़ छिपाएँ</string>
     <string name="show_exercises">एक्सरसाइज़ देखें</string>

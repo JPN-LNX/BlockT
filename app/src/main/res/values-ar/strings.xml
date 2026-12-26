@@ -356,6 +356,7 @@
     <string name="streak_weeks">أسابيع متتالية</string>
     <string name="weekly_goal">الهدف الأسبوعي</string>
     <string name="per_week">%1$d / أسبوع</string>
+    <string name="completion_percent">%1$d%%</string>
     <string name="stopped_lower">موقوفة</string>
     <string name="hide_exercises">إخفاء التمارين</string>
     <string name="show_exercises">عرض التمارين</string>

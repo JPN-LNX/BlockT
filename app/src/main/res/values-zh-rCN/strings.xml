@@ -356,6 +356,7 @@
     <string name="streak_weeks">连续周数</string>
     <string name="weekly_goal">每周目标</string>
     <string name="per_week">每周 %1$d 次</string>
+    <string name="completion_percent">%1$d%%</string>
     <string name="stopped_lower">已中止</string>
     <string name="hide_exercises">隐藏动作</string>
     <string name="show_exercises">查看动作</string>

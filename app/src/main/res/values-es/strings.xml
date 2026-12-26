@@ -356,6 +356,7 @@
     <string name="streak_weeks">semanas seguidas</string>
     <string name="weekly_goal">Objetivo semanal</string>
     <string name="per_week">%1$d / semana</string>
+    <string name="completion_percent">%1$d %%</string>
     <string name="stopped_lower">detenido</string>
     <string name="hide_exercises">Ocultar ejercicios</string>
     <string name="show_exercises">Ver ejercicios</string>

@@ -13,6 +13,7 @@ import com.jpnlnx.ct.R
 import androidx.room.withTransaction
 import com.jpnlnx.ct.core.Block
 import com.jpnlnx.ct.core.Category
+import com.jpnlnx.ct.core.Completion
 import com.jpnlnx.ct.core.CsvSession
 import com.jpnlnx.ct.core.HistoryCsv
 import com.jpnlnx.ct.core.DoneExercise
@@ -48,6 +49,16 @@ fun WorkoutPlan.toJson(): String = SessionJson.encodePlan(this)
 fun planFromJson(text: String): WorkoutPlan = SessionJson.decodePlan(text)
 fun SessionEntity.plan(): WorkoutPlan = planFromJson(planJson)
 fun SessionEntity.done(): List<Exercise> = SessionJson.decodeDone(doneJson)
+
+private val completionCache = java.util.concurrent.ConcurrentHashMap<SessionEntity, Int>()
+
+/** Complétude de la séance en pourcentage (voir [Completion]), calculée une fois par séance. */
+fun SessionEntity.completion(): Int = completionCache.getOrPut(this) {
+    Completion.percent(runCatching { plan() }.getOrNull(), activeSec, completed, runCatching { done() }.getOrDefault(emptyList()))
+}
+
+/** Séances affichées dans le calendrier et comptées dans les statistiques : au moins 75 % de la séance faite. */
+fun List<SessionEntity>.counted(): List<SessionEntity> = filter { Completion.counts(it.completion()) }
 
 /** 5 : schémas de mouvement « pattern » et « pattern2 » par exercice, option Movement Pattern dans les réglages. */
 const val BACKUP_VERSION = 5
