@@ -165,7 +165,8 @@ interface ExerciseDao {
     @Query("UPDATE exercises SET pausedUntil = :until WHERE id = :id")
     suspend fun setPausedUntil(id: Long, until: Long)
 
-    @Query("SELECT * FROM exercises WHERE tooHard != 0 ORDER BY name COLLATE NOCASE")
+    /** « Mes exclusions » : Trop dur, Trop facile et Pas en ce moment (les pauses finies sont filtrées par l'appelant). */
+    @Query("SELECT * FROM exercises WHERE tooHard != 0 OR pausedUntil > 0 ORDER BY name COLLATE NOCASE")
     fun observeTooHard(): Flow<List<ExerciseEntity>>
 
     @Query("UPDATE exercises SET lastDone = :time WHERE id IN (:ids)")

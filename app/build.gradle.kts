@@ -30,8 +30,8 @@ android {
         // occurrences du fichier) pour détecter les nouvelles versions : ne pas les remplacer par une expression.
         // À chaque nouvelle version publiée : augmenter les deux, ajouter
         // fastlane/metadata/android/*/changelogs/<code>.txt et poser le tag git v<versionName>.
-        versionCode = 61
-        versionName = "1.2.0"
+        versionCode = 62
+        versionName = "1.3.0"
         if (ciBuildNumber != null) {
             val publishedName = versionName
             versionCode = maxOf(versionCode ?: 0, ciBuildNumber)

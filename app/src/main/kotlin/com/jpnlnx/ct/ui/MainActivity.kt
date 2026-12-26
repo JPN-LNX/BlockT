@@ -116,6 +116,7 @@ object Routes {
     const val SOURCES = "sources"
     const val SETTINGS = "settings"
     const val TOO_HARD = "tooHard"
+    const val DATA = "data"
 }
 
 private data class Tab(val route: String, val label: Int, val icon: ImageVector)
@@ -201,7 +202,10 @@ fun CtNavigation(vm: MainViewModel, requestNotifications: () -> Unit) {
             composable(Routes.TRACKING) { TrackingScreen(vm, onRelaunch = { nav.navigate(Routes.PREVIEW) }) }
             composable(Routes.EXERCISES) { ExercisesScreen(vm) }
             composable(Routes.SOURCES) { SourcesScreen(vm) }
-            composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = { nav.popBackStack() }, onTooHard = { nav.navigate(Routes.TOO_HARD) }) }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(vm, onBack = { nav.popBackStack() }, onTooHard = { nav.navigate(Routes.TOO_HARD) }, onData = { nav.navigate(Routes.DATA) })
+            }
+            composable(Routes.DATA) { DataScreen(vm, onBack = { nav.popBackStack() }) }
             composable(Routes.TOO_HARD) { TooHardScreen(vm, onBack = { nav.popBackStack() }) }
         }
     }

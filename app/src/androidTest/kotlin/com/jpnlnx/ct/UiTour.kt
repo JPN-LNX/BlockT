@@ -113,6 +113,11 @@ class UiTour {
             find(By.desc(s(R.string.settings)), 10000).click()
             shot("06_parametres")
             scrollDown(); shot("07_parametres_bas")
+            // Page Données (sauvegarde, copies hebdomadaires, export CSV).
+            scrollTo(By.text(s(R.string.open))).click()
+            find(By.text(s(R.string.backup)), 10000)
+            shot("07b_donnees")
+            device.pressBack()
             device.pressBack()
         }
         step("suivi") {

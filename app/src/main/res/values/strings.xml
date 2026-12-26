@@ -462,10 +462,10 @@
     <string name="cooldown_offer">Offered (with Skip)</string>
     <string name="cooldown_off">Off</string>
     <string name="cooldown_help">3 to 4 minutes at the end: 4 to 6 stretches of 30 s chosen for the zones you worked.</string>
-    <string name="too_hard_title">\"Too hard\" and \"Too easy\" exercises</string>
-    <string name="too_hard_count">Exercises marked: %1$d</string>
-    <string name="too_hard_help">First tap on \"Too hard\" or \"Too easy\": the exercise comes up less often. Second tap: it is excluded. Restore it here.</string>
-    <string name="too_hard_empty">No exercise marked.</string>
+    <string name="too_hard_title">My exclusions</string>
+    <string name="too_hard_count">Exercises set aside: %1$d</string>
+    <string name="too_hard_help">\"Too hard\" or \"Too easy\": first tap, the exercise comes up less often; second tap, it is excluded. \"Not right now\": set aside for 2 weeks. Restore it here.</string>
+    <string name="too_hard_empty">No exercise set aside.</string>
     <string name="too_hard_less">Comes up less often</string>
     <string name="too_hard_excluded">Excluded</string>
     <string name="too_hard_reset">Restore</string>
@@ -494,7 +494,13 @@
     <string name="tuto_2_title">Set up your session</string>
     <string name="tuto_2_body" formatted="false">On the home screen, pick the day, then tap the session card to customize it, section by section:\n\n• Format\n• Total duration\n• Rhythm: effort, transition, pause\n• Equipment: bodyweight, weights, pull-up bar, straps, band, and the share of each in %\n• Body areas\n• Levels\n• Exercises: exercise choice and strength block\n• Warm-up and cool-down</string>
     <string name="tuto_3_title">Generate, then start</string>
-    <string name="tuto_3_body">Generate builds the session: warm-up, strength block, blocks of 4 exercises (upper, lower, core, full body), cool-down. Exercises change from one session to the next.\n\nIn the preview, Change replaces an exercise you don\'t like. Start launches the timer.</string>
+    <string name="tuto_3_body">Generate builds the session: warm-up, strength block, blocks of 4 exercises (upper, lower, core, full body), cool-down. Exercises change from one session to the next.
+
+In the preview:
+• Change: another exercise, \"Equipment not at hand\" (bodyweight version) or \"Not right now\" (set aside 2 weeks). Also available during the session.
+• The padlock keeps an exercise; Redo draws a single block again.
+
+Start launches the timer.</string>
     <string name="tuto_4_title">Let the voice guide you</string>
     <string name="tuto_4_body">A voice announces each exercise and beeps mark the last 3 seconds. The banner takes the color of the phase:</string>
     <string name="tuto_4_after">Pause and Skip stay in the notification, even with the screen off. During the session, tap anywhere on the screen to pause, and tap again to resume.</string>
@@ -577,4 +583,21 @@
     <string name="duplicate_exercise">Duplicate</string>
     <string name="paused_until">Not right now: set aside until %1$s</string>
     <string name="paused_short">Not right now</string>
+    <string name="more_options">More options</string>
+    <string name="fewer_options">Fewer options</string>
+    <string name="more_force_details">Strength: %1$d exercises × %2$d rounds, %3$d s / %4$d s</string>
+    <string name="more_warmup_minutes">Warm-up %1$d min</string>
+    <string name="warmup_duration">Warm-up duration</string>
+    <string name="open">Open</string>
+    <string name="data_page_summary">Backup, weekly copies, CSV export</string>
+    <string name="data_weekly_on">Weekly copy on</string>
+    <string name="data_weekly_off">Weekly copy off</string>
+    <string name="set_display">Display</string>
+    <string name="whats_new_title">New in version 1.3</string>
+    <string name="whats_new_body">• Preview: padlock, Redo a single block, Change with 3 choices (also during the session).
+• Session: end time, phases recognisable without colours, large display, \"3, 2, 1\" on resume, voice landmarks.
+• Customise: apartment mode, optional finisher, 3, 5 or 8 min warm-up, Easy endurance format, under More options when rarely used.
+• Home: copy one day to another.
+• Tracking: calendar coloured by format; only sessions done at 75 % or more count.
+• Settings: Data page with CSV export, My exclusions list.</string>
 </resources>

@@ -460,10 +460,10 @@
     <string name="cooldown_offer">可跳过</string>
     <string name="cooldown_off">关闭</string>
     <string name="cooldown_help">训练结束时 3 到 4 分钟：根据练过的部位选择 4 到 6 个 30 秒拉伸。</string>
-    <string name="too_hard_title">“太难”和“太简单”的动作</string>
-    <string name="too_hard_count">已标记的动作：%1$d</string>
-    <string name="too_hard_help">第一次点“太难”或“太简单”：该动作较少出现。第二次：被排除。可在此恢复。</string>
-    <string name="too_hard_empty">没有已标记的动作。</string>
+    <string name="too_hard_title">我的排除</string>
+    <string name="too_hard_count">已搁置的动作：%1$d</string>
+    <string name="too_hard_help">“太难”或“太简单”：第一次点，该动作较少出现；第二次，被排除。“暂时不做”：搁置 2 周。可在此恢复。</string>
+    <string name="too_hard_empty">没有搁置的动作。</string>
     <string name="too_hard_less">较少出现</string>
     <string name="too_hard_excluded">已排除</string>
     <string name="too_hard_reset">恢复</string>
@@ -492,7 +492,13 @@
     <string name="tuto_2_title">设置你的训练</string>
     <string name="tuto_2_body">在首页选择日期，然后点按训练卡片，逐项自定义：\n\n• 训练形式\n• 总时长\n• 节奏：运动、过渡、休息\n• 器械：自重、哑铃/壶铃、单杠、悬挂带、弹力带，以及各自所占百分比\n• 身体部位\n• 难度\n• 动作：动作选择和力量组\n• 热身和放松</string>
     <string name="tuto_3_title">生成，然后开始</string>
-    <string name="tuto_3_body">“生成”会组成整节训练：热身、力量组、每组 4 个动作（上肢、下肢、核心、全身）、放松整理。每次训练的动作都会轮换。\n\n在预览中，“更换”可替换你不喜欢的动作。“开始”启动计时。</string>
+    <string name="tuto_3_body">“生成”会组成整节训练：热身、力量组、每组 4 个动作（上肢、下肢、核心、全身）、放松整理。每次训练的动作都会轮换。
+
+在预览中：
+• 更换：换一个动作、“手边没有器材”（徒手版本）或“暂时不做”（搁置 2 周）。训练中也可使用。
+• 锁形图标保留某个动作；“重做”只重新抽取一组。
+
+“开始”启动计时。</string>
     <string name="tuto_4_title">跟着语音练</string>
     <string name="tuto_4_body">语音会播报每个动作，最后 3 秒有提示音。顶部横幅会随阶段变色：</string>
     <string name="tuto_4_after">即使锁屏，通知里也可以暂停或跳过。训练中轻触屏幕任意位置即可暂停，再次轻触即可继续。</string>
@@ -575,4 +581,21 @@
     <string name="duplicate_exercise">复制动作</string>
     <string name="paused_until">暂时不做：暂停至 %1$s</string>
     <string name="paused_short">暂时不做</string>
+    <string name="more_options">更多选项</string>
+    <string name="fewer_options">收起选项</string>
+    <string name="more_force_details">力量：%1$d 个动作 × %2$d 轮，%3$d 秒 / %4$d 秒</string>
+    <string name="more_warmup_minutes">热身 %1$d 分钟</string>
+    <string name="warmup_duration">热身时长</string>
+    <string name="open">打开</string>
+    <string name="data_page_summary">备份、每周副本、导出 CSV</string>
+    <string name="data_weekly_on">每周副本已开启</string>
+    <string name="data_weekly_off">每周副本已关闭</string>
+    <string name="set_display">显示</string>
+    <string name="whats_new_title">1.3 版新功能</string>
+    <string name="whats_new_body">• 预览：锁定、只重做一组、“更换”提供 3 种选择（训练中也可用）。
+• 训练：结束时间、不靠颜色也能分辨的阶段、大字显示、恢复时“3、2、1”、语音提示。
+• 自定义：公寓模式、可选的收尾训练、3、5 或 8 分钟热身、轻松耐力格式；不常用的选项放在“更多选项”里。
+• 首页：将某天复制到另一天。
+• 记录：按格式着色的日历；只计算完成 75% 以上的训练。
+• 设置：带 CSV 导出的“数据”页面、“我的排除”列表。</string>
 </resources>

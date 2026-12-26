@@ -184,6 +184,11 @@ class Prefs(private val context: Context) {
         get() = sp.getBoolean("languageChosen", false)
         set(value) = sp.edit().putBoolean("languageChosen", value).apply()
 
+    /** Dernière carte « Nouveautés » fermée (0 : aucune) ; comparée à [WHATS_NEW]. */
+    var whatsNewSeen: Int
+        get() = sp.getInt("whatsNewSeen", 0)
+        set(value) = sp.edit().putInt("whatsNewSeen", value).apply()
+
     /** Tuto de premier lancement vu (ou passé) ; remis à faux par « Revoir le tuto » dans les paramètres. */
     var tutorialSeen: Boolean
         get() = sp.getBoolean("tutorialSeen", false)
