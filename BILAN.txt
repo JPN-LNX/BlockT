@@ -1,0 +1,11 @@
+hasard_1 : plantages 0, blocages 0, instrumentation interrompue 0, 307 actions
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-40 5.8G 5.6G     0 100% /data/user/0
+stockage_seance : plantages 0, blocages 0, instrumentation interrompue 0, 0 actions
+hasard_stockage : plantages 0, blocages 0, instrumentation interrompue 0, 304 actions
+relance_stockage_plein : plantages 0, blocages 0, instrumentation interrompue 0, 0 actions
+relance_stockage_libere : plantages 0, blocages 0, instrumentation interrompue 0, 0 actions
+hasard_2 : plantages 1, blocages 0, instrumentation interrompue 1, 139 actions
+hasard_3 : plantages 0, blocages 0, instrumentation interrompue 0, 560 actions
+hasard_4 : plantages 0, blocages 0, instrumentation interrompue 0, 602 actions
+monkey_5 : plantages 0, blocages 0, instrumentation interrompue 0, 0 actions

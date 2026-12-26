@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jpnlnx.ct.data.MistreatedBackupTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-26T17:54:30" hostname="runnervmee2he" time="384.579">
+  <properties/>
+  <testcase name="sauvegardes abimees - jamais de plantage" classname="com.jpnlnx.ct.data.MistreatedBackupTest" time="384.579"/>
+  <system-out><![CDATA[Sauvegardes abîmées : 2456 cas, 0 problèmes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

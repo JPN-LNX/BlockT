@@ -1,0 +1,8 @@
+
+com.jpnlnx.ct.Malmene:.
+
+Time: 25.872
+
+OK (1 test)
+
+

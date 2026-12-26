@@ -1,0 +1,158 @@
+--------- beginning of system
+12-26 18:14:25.110   525  1939 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-26 18:14:25.110   525  1939 W ActivityTaskManager: callingPackage for (uid=2000, pid=7459) has no WPC
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-26 18:14:25.111   525  1939 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-26 18:14:25.112   525  1939 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-26 18:14:25.112   525  1939 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-26 18:14:25.115   525  1939 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-26 18:14:25.128   525  1939 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-26 18:14:25.128   525  1939 V SplashScreenExceptionList: SplashScreen checking exception for package com.jpnlnx.ct (target sdk:35) -> false
+12-26 18:14:25.128   525  1939 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+--------- beginning of main
+12-26 18:14:25.131   842   884 D SplashScreenView: Build android.window.SplashScreenView{82ba6dd V.E...... ......ID 0,0-0,0}
+12-26 18:14:25.131   842   884 D SplashScreenView: Icon: view: android.widget.ImageView{35b9252 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@1fe7923 size: 420
+12-26 18:14:25.131   842   884 D SplashScreenView: Branding: view: android.view.View{6546e20 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 18:14:25.132   842   876 V WindowManagerShell: Transition requested: android.os.BinderProxy@840d3d9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.jpnlnx.ct/.ui.MainActivity } baseActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} topActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} numActivities=1 lastActiveTime=676972 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6fc819e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{735847f com.jpnlnx.ct.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:14:25.134   525  1939 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.jpnlnx.ct/.ui.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-26 18:14:25.135   525   548 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-26 18:14:25.136   525   556 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-26 18:14:25.141   525   960 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-26 18:14:25.141   525   960 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-26 18:14:25.142   339   339 D Zygote  : Forked child process 7462
+12-26 18:14:25.143   525   556 I ActivityManager: Start proc 7462:com.jpnlnx.ct/u0a192 for next-top-activity {com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity}
+12-26 18:14:25.150   525  1942 D CoreBackPreview: Window{3edf5d1 u0 Splash Screen com.jpnlnx.ct}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5d570a4, mPriority=0, mIsAnimationCallback=false}
+12-26 18:14:25.169   402   402 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 18:14:25.177  7462  7462 I com.jpnlnx.ct: Late-enabling -Xcheck:jni
+12-26 18:14:25.182   525   612 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-26 18:14:25.207  7462  7462 I com.jpnlnx.ct: Using CollectorTypeCC GC.
+12-26 18:14:25.212  7462  7462 W com.jpnlnx.ct: Unexpected CPU variant for x86: x86_64.
+12-26 18:14:25.212  7462  7462 W com.jpnlnx.ct: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 18:14:25.316   418   429 I adbd    : jdwp connection from 7462
+12-26 18:14:25.340   525   545 V WindowManager: Sent Transition #68 createdAt=12-26 18:14:25.116 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.jpnlnx.ct/.ui.MainActivity } baseActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} topActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity} numActivities=1 lastActiveTime=676972 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c588e09 Task{3781955 #19 type=standard A=10192:com.jpnlnx.ct}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{f1680e com.jpnlnx.ct.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:14:25.341   525   545 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-26 18:14:25.341   525   545 V WindowManager:     info={id=68 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c588e09 Task{3781955 #19 type=standard A=10192:com.jpnlnx.ct}}} m=OPEN f=NONE leash=Surface(name=Task=19)/@0x70b1e0d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{e083e90 Task{52ace88 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x51d78e9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-26 18:14:25.343   842   876 V WindowManagerShell: onTransitionReady android.os.BinderProxy@840d3d9: {id=68 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@10ff113} m=OPEN f=NONE leash=Surface(name=Task=19)/@0xc118477 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@6ef9f50} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4dbd8e4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-26 18:14:25.344   842   876 V WindowManagerShell: Playing animation for (#68)android.os.BinderProxy@840d3d9@0
+12-26 18:14:25.344   842   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@7a00490
+12-26 18:14:25.344   842   876 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@7e60189
+12-26 18:14:25.345   842   876 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@a5c958e
+12-26 18:14:25.345   842   876 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@8d121af
+12-26 18:14:25.345   842   876 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-26 18:14:25.345   842   876 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@5a8d9bc
+12-26 18:14:25.345   842   876 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@ea42d45
+12-26 18:14:25.345   842   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a107c9a
+12-26 18:14:25.345   842   876 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=68 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@10ff113} m=OPEN f=NONE leash=Surface(name=Task=19)/@0xc118477 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@6ef9f50} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4dbd8e4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-26 18:14:25.346   842   876 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0c16a8, appThread = android.app.IApplicationThread$Stub$Proxy@4fd05c1, debugName = LauncherToDream }}
+12-26 18:14:25.346   842   876 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@bc27166, appThread = android.app.IApplicationThread$Stub$Proxy@b3b8ca7, debugName = QuickstepLaunchHome }}
+12-26 18:14:25.346   842   876 V WindowManagerShell:  Delegate animation for #68 to null
+12-26 18:14:25.346   842   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@81829cb
+12-26 18:14:25.346   842   876 V WindowManagerShell: start default transition animation, info = {id=68 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@10ff113} m=OPEN f=NONE leash=Surface(name=Task=19)/@0xc118477 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@6ef9f50} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4dbd8e4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-26 18:14:25.346   842   876 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@29a8e4e animAttr=0x13 type=OPEN isEntrance=false
+12-26 18:14:25.351   842   876 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@5d80868 animAttr=0x12 type=OPEN isEntrance=true
+12-26 18:14:25.406   842   876 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@81829cb
+12-26 18:14:25.406   842   876 W Looper  : Slow dispatch took 63ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@9b67967 m=0
+12-26 18:14:25.406   842   876 W Looper  : Slow delivery took 63ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda5@8594314 m=0
+12-26 18:14:25.434   842   876 W Looper  : Drained
+12-26 18:14:25.435   842   876 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#68)android.os.BinderProxy@840d3d9@0
+12-26 18:14:25.479   525   960 W ActivityManager: Slow operation: 132ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+12-26 18:14:25.479   525   960 W ActivityManager: Slow operation: 132ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+12-26 18:14:25.503   525   537 I system_server: NativeAlloc concurrent copying GC freed 693931(23MB) AllocSpace objects, 16(328KB) LOS objects, 45% free, 28MB/52MB, paused 82us,59us total 515.911ms
+12-26 18:14:25.509  7462  7462 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-26 18:14:25.510  7462  7462 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-26 18:14:25.520   525   960 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-26 18:14:25.561   525   538 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-26 18:14:25.590   525   538 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 18:14:25.605   525   549 W system_server: Long monitor contention with owner binder:525_9 (960) at boolean com.android.server.wm.ActivityTaskManagerService$LocalService.attachApplication(com.android.server.wm.WindowProcessController)(ActivityTaskManagerService.java:6454) waiters=2 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 205ms
+12-26 18:14:25.606   525   909 W system_server: Long monitor contention with owner binder:525_9 (960) at boolean com.android.server.wm.ActivityTaskManagerService$LocalService.attachApplication(com.android.server.wm.WindowProcessController)(ActivityTaskManagerService.java:6454) waiters=3 in void com.android.server.wm.BLASTSyncEngine$SyncGroup$1CommitCallback.onCommitted(android.view.SurfaceControl$Transaction) for 187ms
+12-26 18:14:25.607   525   545 V WindowManager: Finish Transition #68: created at 12-26 18:14:25.116 collect-started=0.042ms request-sent=15.924ms started=26.712ms ready=201.643ms sent=223.011ms finished=491.417ms
+12-26 18:14:25.609   842   876 V WindowManagerShell: Track 0 became idle
+12-26 18:14:25.609   842   876 V WindowManagerShell: All active transition animations finished
+12-26 18:14:25.609   842   876 W Looper  : Slow dispatch took 174ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@c274503 m=0
+12-26 18:14:25.616  7462  7462 W ziparchive: Unable to open '/data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/base.dm': No such file or directory
+12-26 18:14:25.616  7462  7462 W ziparchive: Unable to open '/data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/base.dm': No such file or directory
+12-26 18:14:25.634   525   541 D WifiNl80211Manager: Scan result ready event
+12-26 18:14:25.634   525   541 D WifiNative: Scan result ready event
+12-26 18:14:25.664  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.664  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.664  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.665  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.665  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.665  4005  4016 W System  : A resource failed to call release. 
+12-26 18:14:25.720   525   541 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-26 18:14:25.831  7462  7462 D nativeloader: Configuring clns-6 for other apk /data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/lib/x86_64:/data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.jpnlnx.ct
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment: Currently set values for:
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment: ANGLE GameManagerService for com.jpnlnx.ct: false
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment: com.jpnlnx.ct is not listed in per-application setting
+12-26 18:14:25.843  7462  7462 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-26 18:14:25.877   525   541 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7462
+12-26 18:14:25.895  7462  7487 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:14:25.896  7462  7487 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:14:25.900  7462  7487 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:14:25.945  7462  7462 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-26 18:14:25.946  7462  7462 W OpenGLRenderer: Unknown dataspace 0
+12-26 18:14:26.171   525   541 D CoreBackPreview: Window{9bd951f u0 com.jpnlnx.ct/com.jpnlnx.ct.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cd6b0b1, mPriority=0, mIsAnimationCallback=false}
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Common causes for lock verification issues are non-optimized dex code
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: and incorrect proguard optimizations.
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-26 18:14:26.203  7462  7462 W com.jpnlnx.ct: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-26 18:14:26.295  7462  7483 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10192; state: ENABLED
+12-26 18:14:26.310   842   842 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 18:14:26.479  7462  7484 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+--------- beginning of kernel
+12-26 18:14:26.718     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 18:14:26.521   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 18:14:26.521  7462  7484 I Gralloc4: mapper 4.x is not supported
+12-26 18:14:27.517  7462  7492 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
+12-26 18:14:27.518  7462  7492 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
+12-26 18:14:27.520   525   545 W ziparchive: Unable to open '/data/app/~~jHHb0bykgtDDQWWz2HY0ig==/com.jpnlnx.ct-brScj8BmTJXbYpV9aFnOYQ==/base.dm': No such file or directory
+12-26 18:14:27.521   525   545 I ActivityTaskManager: Displayed com.jpnlnx.ct/.ui.MainActivity for user 0: +2s408ms
+12-26 18:14:27.564   842   883 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f2b19aa
+12-26 18:14:27.566   525   960 W InputManager-JNI: Input channel object '3edf5d1 Splash Screen com.jpnlnx.ct (client)' was disposed without first being removed with the input manager!
+12-26 18:14:27.600   525   909 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-26 18:14:27.661   525  1939 D CoreBackPreview: Window{3edf5d1 u0 Splash Screen com.jpnlnx.ct EXITING}: Setting back callback null
+12-26 18:14:27.721  4005  4243 D OneSearchSuggestProvider: Shut down the binder channel
+12-26 18:14:27.725  4005  4034 I ImeTracker: com.google.android.apps.nexuslauncher:a33f21fd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 18:14:27.733   525  1942 I ImeTracker: com.google.android.apps.nexuslauncher:a33f21fd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:14:27.863   525   546 W Looper  : Slow dispatch took 117ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@2e0859d m=0
+12-26 18:14:27.879  7462  7476 I OpenGLRenderer: Davey! duration=1998ms; Flags=1, FrameTimelineVsyncId=111952, IntendedVsync=677707769399, Vsync=677774436063, InputEventId=0, HandleInputStart=677789697745, AnimationStart=677789700089, PerformTraversalsStart=677789765441, DrawStart=678390691391, FrameDeadline=677724436065, FrameInterval=677789666867, FrameStartTime=16666666, SyncQueued=678419801056, SyncStart=678421036239, IssueDrawCommandsStart=678422435377, SwapBuffers=679567701419, FrameCompleted=679707970032, DequeueBufferDuration=3206, QueueBufferDuration=299709, GpuCompleted=679707970032, SwapBuffersCompleted=679697938899, DisplayPresentTime=0, CommandSubmissionCompleted=679567701419, 
+12-26 18:14:27.902  7462  7462 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+12-26 18:14:28.113  7462  7476 I OpenGLRenderer: Davey! duration=2100ms; Flags=0, FrameTimelineVsyncId=111975, IntendedVsync=677841102727, Vsync=679741102651, InputEventId=0, HandleInputStart=679743110227, AnimationStart=679743113754, PerformTraversalsStart=679815888642, DrawStart=679846558125, FrameDeadline=679741102651, FrameInterval=679742634521, FrameStartTime=16666666, SyncQueued=679855790299, SyncStart=679855860011, IssueDrawCommandsStart=679855924572, SwapBuffers=679858254816, FrameCompleted=679941233546, DequeueBufferDuration=2624, QueueBufferDuration=154818, GpuCompleted=679941233546, SwapBuffersCompleted=679933426523, DisplayPresentTime=35192962023424, CommandSubmissionCompleted=679858254816, 
+12-26 18:14:28.391   525   541 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-26 18:14:28.391   525   541 I ImeTracker: com.jpnlnx.ct:871242f7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 18:14:28.391   525   541 I ImeTracker: com.jpnlnx.ct:871242f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:14:28.393  1579  1579 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 18:14:28.393  1579  1579 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 18:14:28.393  1579  1579 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.jpnlnx.ct fieldId=0 fieldName=null extras=null}, false)
+12-26 18:14:28.393  1579  1579 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 18:14:28.394  1579  1579 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 18:14:28.412  1031  1335 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 18:14:28.412  1031  1335 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 18:14:28.416  4985  4996 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 18:14:28.417  4985  4996 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 18:14:28.419  4985  4996 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-26 18:14:28.427  4985  4996 I FontLog : Pulling font file for id = 9, cache size = 6 [CONTEXT service_id=132 ]
+12-26 18:14:28.435  4985  4996 I FontLog : Pulling font file for id = 9, cache size = 6 [CONTEXT service_id=132 ]
+12-26 18:14:28.718   525  3648 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-26 18:14:31.709  7462  7500 D ProfileInstaller: Installing profile for com.jpnlnx.ct
+12-26 18:14:34.456  1031  1335 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 18:14:34.456  1031  1335 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1

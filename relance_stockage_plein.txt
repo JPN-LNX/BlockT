@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.jpnlnx.ct/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.jpnlnx.ct/.ui.MainActivity
+TotalTime: 2357
+WaitTime: 2359
+Complete
