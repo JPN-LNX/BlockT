@@ -358,6 +358,7 @@
     <string name="streak_weeks">weeks in a row</string>
     <string name="weekly_goal">Weekly goal</string>
     <string name="per_week">%1$d / week</string>
+    <string name="completion_percent">%1$d%%</string>
     <string name="stopped_lower">stopped</string>
     <string name="hide_exercises">Hide exercises</string>
     <string name="show_exercises">Show exercises</string>

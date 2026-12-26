@@ -67,6 +67,8 @@ import com.jpnlnx.ct.core.StatsPeriod
 import com.jpnlnx.ct.core.WorkoutFormat
 import com.jpnlnx.ct.core.Zone
 import com.jpnlnx.ct.data.SessionEntity
+import com.jpnlnx.ct.data.completion
+import com.jpnlnx.ct.data.counted
 import com.jpnlnx.ct.data.done
 import com.jpnlnx.ct.data.plan
 import java.time.DayOfWeek
@@ -92,7 +94,8 @@ fun TrackingScreen(vm: MainViewModel, onRelaunch: () -> Unit) {
     var month by remember { mutableStateOf(YearMonth.now()) }
     var selected by remember { mutableStateOf<LocalDate?>(LocalDate.now()) }
     val zone = ZoneId.systemDefault()
-    val byDay = remember(sessions) { sessions.groupBy { Instant.ofEpochMilli(it.startedAt).atZone(zone).toLocalDate() } }
+    // Séances faites à 75 % au moins : les autres (annulées en amont, arrêtées tôt) n'apparaissent pas.
+    val byDay = remember(sessions) { sessions.counted().groupBy { Instant.ofEpochMilli(it.startedAt).atZone(zone).toLocalDate() } }
     // Format de chaque jour de séance (le dernier de la journée), pour colorer le calendrier.
     val dayFormats = remember(byDay) {
         byDay.mapValues { (_, list) ->
@@ -266,7 +269,8 @@ private fun SessionCard(s: SessionEntity, vm: MainViewModel, onRelaunch: () -> U
     val time = Instant.ofEpochMilli(s.startedAt).atZone(ZoneId.systemDefault()).toLocalTime()
     Panel {
         Text(
-            time.format(DateTimeFormatter.ofPattern("HH:mm")) + (if (s.completed) "" else " · " + stringResource(R.string.stopped_lower)),
+            time.format(DateTimeFormatter.ofPattern("HH:mm")) + (if (s.completed) "" else " · " + stringResource(R.string.stopped_lower)) +
+                " · " + stringResource(R.string.completion_percent, s.completion()),
             fontWeight = FontWeight.SemiBold,
         )
         plan?.let {
