@@ -25,8 +25,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.R
+import java.text.DateFormat
+import java.util.Date
 
-/** Exercices marqués « Trop dur » ou « Trop facile » : moins souvent tirés ou exclus, avec un bouton pour annuler. */
+/**
+ * « Mes exclusions » : exercices marqués « Trop dur » ou « Trop facile » (moins souvent tirés ou exclus) et exercices
+ * écartés « Pas en ce moment », chacun avec Rétablir.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TooHardScreen(vm: MainViewModel, onBack: () -> Unit) {
@@ -50,12 +55,21 @@ fun TooHardScreen(vm: MainViewModel, onBack: () -> Unit) {
                     Column(Modifier.weight(1f)) {
                         Text(e.name)
                         val ex = e.toModel()
-                        Text(
-                            stringResource(if (ex.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
-                                stringResource(if (ex.markedExcluded) R.string.too_hard_excluded else R.string.too_hard_less),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (ex.markedExcluded) DangerRed else TransitionOrange,
-                        )
+                        if (e.tooHard != 0) {
+                            Text(
+                                stringResource(if (ex.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
+                                    stringResource(if (ex.markedExcluded) R.string.too_hard_excluded else R.string.too_hard_less),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (ex.markedExcluded) DangerRed else TransitionOrange,
+                            )
+                        }
+                        if (ex.pausedNow) {
+                            Text(
+                                stringResource(R.string.paused_until, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(e.pausedUntil))),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TextMuted,
+                            )
+                        }
                     }
                     TextButton(onClick = { vm.resetTooHard(e.id) }) { Text(stringResource(R.string.too_hard_reset)) }
                 }

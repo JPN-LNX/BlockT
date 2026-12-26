@@ -460,10 +460,10 @@
     <string name="cooldown_offer">Propuesta (con Saltar)</string>
     <string name="cooldown_off">Desactivada</string>
     <string name="cooldown_help">De 3 a 4 minutos al final: de 4 a 6 estiramientos de 30 s según las zonas trabajadas.</string>
-    <string name="too_hard_title">Ejercicios \"Demasiado difícil\" y \"Demasiado fácil\"</string>
-    <string name="too_hard_count">Ejercicios marcados: %1$d</string>
-    <string name="too_hard_help">Primer toque en \"Demasiado difícil\" o \"Demasiado fácil\": el ejercicio sale menos. Segundo toque: se excluye. Restáuralo aquí.</string>
-    <string name="too_hard_empty">Ningún ejercicio marcado.</string>
+    <string name="too_hard_title">Mis exclusiones</string>
+    <string name="too_hard_count">Ejercicios apartados: %1$d</string>
+    <string name="too_hard_help">\"Demasiado difícil\" o \"Demasiado fácil\": primer toque, el ejercicio sale menos; segundo toque, se excluye. \"Ahora no\": apartado 2 semanas. Restáuralo aquí.</string>
+    <string name="too_hard_empty">Ningún ejercicio apartado.</string>
     <string name="too_hard_less">Sale con menos frecuencia</string>
     <string name="too_hard_excluded">Excluido</string>
     <string name="too_hard_reset">Restaurar</string>
@@ -492,7 +492,13 @@
     <string name="tuto_2_title">Configura tu sesión</string>
     <string name="tuto_2_body">En el inicio, elige el día y toca la tarjeta de la sesión para personalizarla, sección por sección:\n\n• Formato\n• Duración total\n• Ritmo: esfuerzo, transición, pausa\n• Material: peso corporal, pesas, barra de dominadas, correas, banda elástica, y el porcentaje de cada uno\n• Zonas del cuerpo\n• Niveles\n• Ejercicios: elección de ejercicios y bloque de fuerza\n• Calentamiento y vuelta a la calma</string>
     <string name="tuto_3_title">Genera y empieza</string>
-    <string name="tuto_3_body">Generar crea la sesión: calentamiento, bloque de fuerza, bloques de 4 ejercicios (superior, inferior, core, cuerpo completo), vuelta a la calma. Los ejercicios cambian de una sesión a otra.\n\nEn la vista previa, Cambiar sustituye un ejercicio que no te guste. Empezar pone en marcha el cronómetro.</string>
+    <string name="tuto_3_body">Generar crea la sesión: calentamiento, bloque de fuerza, bloques de 4 ejercicios (superior, inferior, core, cuerpo completo), vuelta a la calma. Los ejercicios cambian de una sesión a otra.
+
+En la vista previa:
+• Cambiar: otro ejercicio, \"No tengo el material a mano\" (versión con peso corporal) o \"Ahora no\" (apartado 2 semanas). También durante la sesión.
+• El candado conserva un ejercicio; Rehacer vuelve a sortear un solo bloque.
+
+Empezar pone en marcha el cronómetro.</string>
     <string name="tuto_4_title">Déjate guiar</string>
     <string name="tuto_4_body">Una voz anuncia cada ejercicio y unos pitidos marcan los 3 últimos segundos. La banda toma el color de la fase:</string>
     <string name="tuto_4_after">Pausa y Saltar siguen en la notificación, incluso con la pantalla apagada. Durante la sesión, toca la pantalla en cualquier lugar para pausar y vuelve a tocar para reanudar.</string>
@@ -575,4 +581,21 @@
     <string name="duplicate_exercise">Duplicar</string>
     <string name="paused_until">Ahora no: apartado hasta el %1$s</string>
     <string name="paused_short">Ahora no</string>
+    <string name="more_options">Más opciones</string>
+    <string name="fewer_options">Menos opciones</string>
+    <string name="more_force_details">Fuerza: %1$d ejercicios × %2$d rondas, %3$d s / %4$d s</string>
+    <string name="more_warmup_minutes">Calentamiento %1$d min</string>
+    <string name="warmup_duration">Duración del calentamiento</string>
+    <string name="open">Abrir</string>
+    <string name="data_page_summary">Copia de seguridad, copias semanales, exportar CSV</string>
+    <string name="data_weekly_on">Copia semanal activada</string>
+    <string name="data_weekly_off">Copia semanal desactivada</string>
+    <string name="set_display">Pantalla</string>
+    <string name="whats_new_title">Novedades de la versión 1.3</string>
+    <string name="whats_new_body">• Vista previa: candado, Rehacer un solo bloque, Cambiar con 3 opciones (también durante la sesión).
+• Sesión: hora de fin, fases reconocibles sin colores, formato grande, \"3, 2, 1\" al reanudar, referencias de voz.
+• Personalizar: modo apartamento, finisher opcional, calentamiento de 3, 5 u 8 min, formato Resistencia suave; las opciones poco usadas en Más opciones.
+• Inicio: copiar un día a otro.
+• Seguimiento: calendario coloreado por formato; solo cuentan las sesiones hechas al 75 % o más.
+• Ajustes: página Datos con exportación CSV, lista Mis exclusiones.</string>
 </resources>

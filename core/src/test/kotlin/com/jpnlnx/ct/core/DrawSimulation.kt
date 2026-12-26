@@ -88,6 +88,10 @@ object DrawSimulation {
             zones = zones,
             movementBodyweight = r.nextBoolean(),
             formatDefaults = SessionSettings.FORMAT_DEFAULTS,
+            // Options arrivées en décembre 2026 : mode appartement, finisher, durée d'échauffement.
+            quiet = r.nextInt(5) == 0,
+            finisher = r.nextInt(3) == 0,
+            warmupMinutes = WARMUP_MINUTES.random(r),
         )
         if (key == FormatKey.MOVEMENT_PATTERN) s = s.withMovementPattern(true)
         return Program.apply(s, program)
@@ -99,6 +103,8 @@ object DrawSimulation {
             0 -> it.copy(favorite = true)
             1 -> it.copy(tooHard = 1)
             2 -> it.copy(tooHard = 2)
+            3 -> it.copy(tooHard = -2)
+            4 -> it.copy(pausedUntil = Long.MAX_VALUE)
             else -> it
         }
     }
@@ -134,6 +140,9 @@ object DrawSimulation {
         append(" calme=").append(s.cooldown)
         s.program?.let { append(" prog=${it.week}/${it.weeks}${if (it.progression) "" else "-plat"}") }
         if (s.movementPattern && !s.movementBodyweight) append(" sans-PdC")
+        if (s.quiet) append(" appartement")
+        if (s.finisher) append(" finisher")
+        if (s.warmup) append(" échauffement=${s.warmupMinutes}min")
     }
 
     /** Génère [n] séances et contrôle chacune. */
@@ -175,6 +184,31 @@ object DrawSimulation {
         }
         if (plan.warmup.size != plan.warmup.distinctBy { it.key }.size) add("Échauffement : doublon", plan.warmup.map { it.name }.toString())
         if (s.warmup && !s.mobility && plan.warmup.isEmpty()) add("Échauffement : coché mais vide", "")
+        if (s.warmup && !s.mobility && plan.warmup.size > s.warmupCount) add("Échauffement : plus d'exercices que la durée réglée", "${plan.warmup.size} pour ${s.warmupMinutes} min")
+        if (s.warmup && !s.mobility && plan.warmup.isNotEmpty() && plan.warmup.size < s.warmupCount) {
+            report.add("Info : échauffement plus court que réglé (pas assez d'exercices d'échauffement)", "$label : ${plan.warmup.size} pour ${s.warmupMinutes} min")
+        }
+
+        // Mode appartement : aucun exercice avec saut ou impact, nulle part dans la séance.
+        if (s.quiet) {
+            (plan.warmup + plan.cooldown + (plan.force + plan.blockExercises + listOfNotNull(plan.finisher)).map { it.exercise })
+                .filter { it.impact }.forEach { add("Mode appartement : exercice avec impact", it.name) }
+        }
+
+        // Finisher : seulement s'il est actif, hors deload ; exercice ni exclu, ni repris de la séance, ni unilatéral.
+        plan.finisher?.let { f ->
+            if (!s.finisherActive) add("Finisher : présent sans être actif", f.exercise.name)
+            if (s.program?.deload == true) add("Finisher : présent en semaine de deload", f.exercise.name)
+            if (f.exercise.excluded) add("Finisher : exercice exclu", f.exercise.name)
+            if (f.exercise.unilateral) add("Finisher : exercice unilatéral", f.exercise.name)
+            if (f.exercise.category.isRoutine) add("Finisher : échauffement ou étirement", f.exercise.name)
+            if (!f.equipment.accepts(f.exercise)) add("Finisher : matériel incohérent", f.exercise.name)
+            if (f.equipment !in selected && !(f.equipment == Equipment.BODYWEIGHT && f.complement)) add("Finisher : matériel non coché", f.exercise.name)
+            if (f.exercise.key in (plan.force + plan.blockExercises).map { it.exercise.key }) add("Finisher : exercice déjà dans la séance", f.exercise.name)
+        }
+        if (s.finisherActive && s.program?.deload != true && plan.finisher == null && plan.blockExercises.isNotEmpty()) {
+            report.add("Info : finisher demandé, aucun exercice ne convient", label)
+        }
         plan.cooldown.forEach { e ->
             if (e.category != Category.COOLDOWN) add("Retour au calme : catégorie", e.name)
             if (!e.availableWith(selected)) add("Retour au calme : matériel non coché", e.name)

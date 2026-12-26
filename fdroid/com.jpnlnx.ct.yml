@@ -13,14 +13,14 @@ RepoType: git
 Repo: https://github.com/JPN-LNX/BlockT.git
 
 Builds:
-  - versionName: 1.2.0
-    versionCode: 61
-    commit: v1.2.0
+  - versionName: 1.3.0
+    versionCode: 62
+    commit: v1.3.0
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.2.0
-CurrentVersionCode: 61
+CurrentVersion: 1.3.0
+CurrentVersionCode: 62

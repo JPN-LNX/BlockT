@@ -5,9 +5,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.selection.toggleable
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -42,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -58,14 +54,10 @@ import com.jpnlnx.ct.core.AppLanguage
 import com.jpnlnx.ct.data.DuckingMode
 import com.jpnlnx.ct.data.ThemeMode
 import kotlin.math.roundToInt
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit) {
+fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit, onData: () -> Unit) {
     val voice by vm.voice.collectAsStateWithLifecycle()
     val app by vm.app.collectAsStateWithLifecycle()
     val tooHard by vm.tooHard.collectAsStateWithLifecycle()
@@ -73,23 +65,9 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
     val programWeek by vm.programWeek.collectAsStateWithLifecycle()
     val weeklyBackup by vm.weeklyBackup.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshWeeklyBackup() }
-    var pendingRestore by remember { mutableStateOf<Uri?>(null) }
     var chooseLanguage by remember { mutableStateOf(false) }
     var chooseInfoLanguage by remember { mutableStateOf(false) }
     var showPrinciples by remember { mutableStateOf(false) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) pendingRestore = uri
-    }
-    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) vm.exportBackup(uri)
-    }
-    val csvExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-        if (uri != null) vm.exportCsv(uri)
-    }
-    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) vm.setBackupFolder(uri)
-    }
-    val autoBackups by vm.autoBackups.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
@@ -155,12 +133,15 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
             SwitchRow(stringResource(R.string.beeps), stringResource(R.string.beeps_help), app.beeps, vm::setBeeps)
             SwitchRow(stringResource(R.string.vibrations), stringResource(R.string.vibrations_help), app.vibrations, vm::setVibrations)
             SwitchRow(stringResource(R.string.force_tempo), stringResource(R.string.force_tempo_help), app.forceTempo, vm::setForceTempo)
-            SwitchRow(stringResource(R.string.big_display), stringResource(R.string.big_display_help), app.bigDisplay, vm::setBigDisplay)
             Text(stringResource(R.string.music_during_voice), Modifier.padding(top = 8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = app.ducking == DuckingMode.DUCK, onClick = { vm.setDucking(DuckingMode.DUCK) }, label = { Text(stringResource(R.string.music_duck)) })
                 FilterChip(selected = app.ducking == DuckingMode.PAUSE, onClick = { vm.setDucking(DuckingMode.PAUSE) }, label = { Text(stringResource(R.string.music_pause)) })
             }
+
+            Spacer(Modifier.height(16.dp))
+            SectionTitle(stringResource(R.string.set_display))
+            SwitchRow(stringResource(R.string.big_display), stringResource(R.string.big_display_help), app.bigDisplay, vm::setBigDisplay)
 
             GroupTitle(stringResource(R.string.set_group_training))
             SectionTitle(stringResource(R.string.program_title))
@@ -211,67 +192,19 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                 TextButton(onClick = onTooHard) { Text(stringResource(R.string.see_list)) }
             }
 
+            // Données : sauvegarde, copies hebdomadaires, dossier et export CSV sur une page à part.
             GroupTitle(stringResource(R.string.set_group_data))
-            SectionTitle(stringResource(R.string.backup))
-            Text(stringResource(R.string.backup_help), style = MaterialTheme.typography.bodyMedium)
-            OutlinedButton(
-                onClick = { exporter.launch(vm.backupFileName()) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-            ) { Text(stringResource(R.string.backup_export)) }
-            OutlinedButton(
-                onClick = { picker.launch(arrayOf("application/json", "*/*")) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.backup_import)) }
-            OutlinedButton(
-                onClick = { csvExporter.launch(vm.csvFileName()) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.csv_export)) }
-            Text(stringResource(R.string.csv_export_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            SwitchRow(stringResource(R.string.weekly_backup), stringResource(R.string.weekly_backup_help), weeklyBackup.enabled, vm::setWeeklyBackup)
-            if (weeklyBackup.enabled) {
-                val last = weeklyBackup.last
-                val locale = LocalConfiguration.current.locales[0]
-                Text(
-                    if (last == null) stringResource(R.string.weekly_backup_none)
-                    else stringResource(
-                        R.string.weekly_backup_last,
-                        Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault()).toLocalDate()
-                            .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                )
-                // Emplacement de la copie hebdomadaire : Téléchargements/BlockT ou un dossier choisi.
-                Text(
-                    stringResource(R.string.backup_folder, weeklyBackup.folder ?: stringResource(R.string.backup_folder_downloads)),
-                    Modifier.padding(top = 8.dp),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { folderPicker.launch(null) }) { Text(stringResource(R.string.backup_folder_choose)) }
-                    if (weeklyBackup.folder != null) {
-                        TextButton(onClick = { vm.setBackupFolder(null) }) { Text(stringResource(R.string.backup_folder_reset)) }
-                    }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.data_page_summary))
+                    Text(
+                        if (weeklyBackup.enabled) stringResource(R.string.data_weekly_on) else stringResource(R.string.data_weekly_off),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted,
+                    )
                 }
-                Text(stringResource(R.string.backup_folder_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                TextButton(onClick = onData) { Text(stringResource(R.string.open)) }
             }
-            // Restauration en un appui depuis une copie hebdomadaire.
-            if (autoBackups.isNotEmpty()) {
-                Text(stringResource(R.string.auto_backups_title), Modifier.padding(top = 12.dp), fontWeight = FontWeight.Medium)
-                autoBackups.take(6).forEach { f ->
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(autoBackupLabel(f.name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                        TextButton(onClick = { pendingRestore = f.uri }) { Text(stringResource(R.string.restore)) }
-                    }
-                }
-            }
-            Text(
-                stringResource(R.string.backup_signature_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextMuted,
-                modifier = Modifier.padding(top = 4.dp),
-            )
 
             GroupTitle(stringResource(R.string.set_group_about))
             SectionTitle(stringResource(R.string.principles_title))
@@ -305,18 +238,6 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onTooHard: () -> Unit)
                 textAlign = TextAlign.Center,
             )
         }
-    }
-
-    pendingRestore?.let { uri ->
-        AlertDialog(
-            onDismissRequest = { pendingRestore = null },
-            title = { Text(stringResource(R.string.restore_title)) },
-            text = { Text(stringResource(R.string.restore_text)) },
-            confirmButton = {
-                TextButton(onClick = { vm.importBackup(uri); pendingRestore = null }) { Text(stringResource(R.string.restore)) }
-            },
-            dismissButton = { TextButton(onClick = { pendingRestore = null }) { Text(stringResource(R.string.cancel)) } },
-        )
     }
 
     if (showPrinciples) {
@@ -434,15 +355,4 @@ private fun appVersion(): String {
             "${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
         }.getOrDefault("?")
     }
-}
-
-/** « BlockT-auto-hebdo-20261220-073000.json » → « 20/12/2026 07:30 » (format court de la langue). */
-@Composable
-private fun autoBackupLabel(name: String): String {
-    val locale = LocalConfiguration.current.locales[0]
-    val stamp = name.removePrefix(com.jpnlnx.ct.data.WeeklyBackup.PREFIX).removeSuffix(".json")
-    return runCatching {
-        java.time.LocalDateTime.parse(stamp, DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
-            .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(locale))
-    }.getOrDefault(name)
 }

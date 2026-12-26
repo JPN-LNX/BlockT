@@ -460,10 +460,10 @@
     <string name="cooldown_offer">Proposé (avec Passer)</string>
     <string name="cooldown_off">Désactivé</string>
     <string name="cooldown_help">3 à 4 minutes en fin de séance : 4 à 6 étirements de 30 s choisis selon les zones travaillées.</string>
-    <string name="too_hard_title">Exercices « Trop dur » et « Trop facile »</string>
-    <string name="too_hard_count">Exercices marqués : %1$d</string>
-    <string name="too_hard_help">Premier appui sur « Trop dur » ou « Trop facile » : l\'exercice sort moins souvent. Second appui : il est exclu. Rétablissez-le ici.</string>
-    <string name="too_hard_empty">Aucun exercice marqué.</string>
+    <string name="too_hard_title">Mes exclusions</string>
+    <string name="too_hard_count">Exercices écartés : %1$d</string>
+    <string name="too_hard_help">« Trop dur » ou « Trop facile » : premier appui, l\'exercice sort moins souvent ; second appui, il est exclu. « Pas en ce moment » : écarté 2 semaines. Rétablissez-le ici.</string>
+    <string name="too_hard_empty">Aucun exercice écarté.</string>
     <string name="too_hard_less">Sort moins souvent</string>
     <string name="too_hard_excluded">Exclu</string>
     <string name="too_hard_reset">Rétablir</string>
@@ -492,7 +492,13 @@
     <string name="tuto_2_title">Réglez votre séance</string>
     <string name="tuto_2_body" formatted="false">Sur l\'accueil, choisissez le jour, puis touchez la carte de la séance pour la personnaliser, section par section :\n\n• Format\n• Durée totale\n• Rythme : effort, transition, pause\n• Matériel : poids du corps, poids, barre de traction, sangles, élastique, et la part de chacun en %\n• Zones du corps\n• Niveaux\n• Exercices : choix des exercices et bloc force\n• Échauffement et retour au calme</string>
     <string name="tuto_3_title">Générez, puis lancez</string>
-    <string name="tuto_3_body">Générer compose la séance : échauffement, bloc force, blocs de 4 exercices (haut, bas, core, full body), retour au calme. Les exercices changent d\'une séance à l\'autre.\n\nDans l\'aperçu, Changer remplace un exercice qui ne vous plaît pas. Démarrer lance le chrono.</string>
+    <string name="tuto_3_body">Générer compose la séance : échauffement, bloc force, blocs de 4 exercices (haut, bas, core, full body), retour au calme. Les exercices changent d\'une séance à l\'autre.
+
+Dans l\'aperçu :
+• Changer : un autre exercice, « Pas le matériel sous la main » (version au poids du corps) ou « Pas en ce moment » (écarté 2 semaines). Aussi pendant la séance.
+• Le cadenas garde un exercice ; Refaire tire à nouveau un seul bloc.
+
+Démarrer lance le chrono.</string>
     <string name="tuto_4_title">Laissez-vous guider</string>
     <string name="tuto_4_body">Une voix annonce chaque exercice et des bips marquent les 3 dernières secondes. Le bandeau prend la couleur de la phase :</string>
     <string name="tuto_4_after">Pause et Passer restent dans la notification, même écran éteint. Pendant la séance, touchez l’écran n’importe où pour mettre en pause, et retouchez pour reprendre.</string>
@@ -575,4 +581,21 @@
     <string name="duplicate_exercise">Dupliquer</string>
     <string name="paused_until">Pas en ce moment : écarté jusqu\'au %1$s</string>
     <string name="paused_short">Pas en ce moment</string>
+    <string name="more_options">Plus d\'options</string>
+    <string name="fewer_options">Moins d\'options</string>
+    <string name="more_force_details">Force : %1$d exercices × %2$d tours, %3$d s / %4$d s</string>
+    <string name="more_warmup_minutes">Échauffement %1$d min</string>
+    <string name="warmup_duration">Durée de l\'échauffement</string>
+    <string name="open">Ouvrir</string>
+    <string name="data_page_summary">Sauvegarde, copies hebdomadaires, export CSV</string>
+    <string name="data_weekly_on">Copie hebdomadaire activée</string>
+    <string name="data_weekly_off">Copie hebdomadaire désactivée</string>
+    <string name="set_display">Affichage</string>
+    <string name="whats_new_title">Nouveautés de la version 1.3</string>
+    <string name="whats_new_body">• Aperçu : cadenas, Refaire un seul bloc, Changer avec 3 choix (aussi pendant la séance).
+• Séance : heure de fin, phases repérables sans les couleurs, grand format, « 3, 2, 1 » à la reprise, repères vocaux.
+• Personnaliser : mode appartement, finisher en option, échauffement de 3, 5 ou 8 min, format Endurance douce ; les options rares sous Plus d\'options.
+• Accueil : copier un jour vers un autre.
+• Suivi : calendrier coloré par format ; seules les séances faites à 75 % au moins comptent.
+• Paramètres : page Données avec export CSV, liste Mes exclusions.</string>
 </resources>

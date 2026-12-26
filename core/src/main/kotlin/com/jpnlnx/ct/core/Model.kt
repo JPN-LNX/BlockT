@@ -448,7 +448,7 @@ data class SessionSettings(
     /** Finisher : 4 min de Tabata sur un seul exercice à la fin du circuit (format Circuit seulement, voir [Finisher]). */
     val finisher: Boolean = false,
     /** Durée de l'échauffement : 3, 5 (par défaut) ou 8 min, en exercices de 30 s (6, 10 ou 16). */
-    val warmupMinutes: Int = 5,
+    val warmupMinutes: Int = DEFAULT_WARMUP_MINUTES,
 ) {
     /** Format choisi, Movement Pattern compris. */
     val formatKey: FormatKey get() = if (movementPattern) FormatKey.MOVEMENT_PATTERN else FormatKey.of(format)
@@ -579,6 +579,10 @@ data class SessionSettings(
 
     val selected: List<Equipment> get() = Equipment.entries.filter { (split[it] ?: 0) > 0 }
 
+    /** Détails du bloc force (exercices, tours, effort, repos) aux valeurs par défaut : rien à signaler sous « Plus d'options ». */
+    val hasDefaultForceDetails: Boolean get() =
+        forceExercises == 3 && forceSets == 4 && forceEffortSec == 40 && forceRestSec == 40
+
     /** Réglages enregistrés avant le tri-set (séries classiques) : passage aux valeurs du tri-set, le reste gardé. */
     fun withCurrentForceDefaults(): SessionSettings = if (forceDefaults >= FORCE_DEFAULTS) this else copy(
         forceExercises = 3, forceSets = 4, forceEffortSec = 40, forceRestSec = 40, forceDefaults = FORCE_DEFAULTS,
@@ -587,6 +591,7 @@ data class SessionSettings(
     companion object {
         const val FORCE_DEFAULTS = 2
         const val FORMAT_DEFAULTS = 2
+        const val DEFAULT_WARMUP_MINUTES = 5
         const val MOVEMENT_EFFORT_SEC = 50
         const val MOVEMENT_TRANSITION_SEC = 15
         /** Endurance douce : effort de base, et plage du curseur (pas de 15 s). */

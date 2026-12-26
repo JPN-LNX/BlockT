@@ -122,6 +122,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun finishTutorial() {
         prefs.tutorialSeen = true
         _tutorialSeen.value = true
+        // Premier lancement : le tuto présente déjà tout, la carte « Nouveautés » n'a pas lieu d'être.
+        dismissWhatsNew()
+    }
+
+    /** Carte « Nouveautés » de l'accueil, après une mise à jour (tuto déjà vu), jusqu'à ce qu'elle soit fermée. */
+    private val _whatsNew = MutableStateFlow(prefs.tutorialSeen && prefs.whatsNewSeen < WHATS_NEW)
+    val whatsNew: StateFlow<Boolean> = _whatsNew.asStateFlow()
+
+    fun dismissWhatsNew() {
+        prefs.whatsNewSeen = WHATS_NEW
+        _whatsNew.value = false
     }
 
     /** « Revoir le tuto » depuis les paramètres. */
@@ -154,8 +165,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _period.value = p
     }
 
-    /** Exercices marqués « Trop dur », pour la liste des paramètres. */
-    val tooHard: StateFlow<List<ExerciseEntity>> = repo.db.exercises().observeTooHard().orOnStorageError(emptyList())
+    /** « Mes exclusions » des paramètres : exercices marqués Trop dur ou Trop facile, ou écartés « Pas en ce moment ». */
+    val tooHard: StateFlow<List<ExerciseEntity>> = repo.db.exercises().observeTooHard()
+        .map { list -> System.currentTimeMillis().let { now -> list.filter { it.tooHard != 0 || it.pausedUntil > now } } }
+        .orOnStorageError(emptyList())
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val _plan = MutableStateFlow<WorkoutPlan?>(null)
@@ -586,8 +599,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** « Mes exclusions » > Rétablir : l'exercice revient au tirage normal (marque et « Pas en ce moment » effacées). */
     fun resetTooHard(id: Long) {
-        launchDb { repo.setTooHard(id, 0) }
+        launchDb {
+            repo.setTooHard(id, 0)
+            repo.db.exercises().setPausedUntil(id, 0)
+        }
     }
 
     /** Effort ressenti de la séance qui vient de finir (null : passé). */
@@ -808,3 +825,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             (plan.settings.program?.let { w -> " · S${w.week}/${w.weeks}" + if (w.deload) " Deload" else "" } ?: "")
     }
 }
+
+/** Numéro de la carte « Nouveautés » en cours (1 : version 1.3) ; à augmenter avec un nouveau texte whats_new_body. */
+const val WHATS_NEW = 1

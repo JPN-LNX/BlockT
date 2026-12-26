@@ -272,17 +272,24 @@ class SessionGenerator(private val random: Random = Random.Default) {
      * À défaut, un exercice Poids du corps en complément ; null si rien ne convient.
      */
     internal fun pickFinisher(exercises: List<Exercise>, s: SessionSettings, used: Set<String>, rotation: Rotation): PlannedExercise? {
-        val zone = if (Zone.FULL in s.activeZones) Zone.FULL else s.activeZones.last()
+        // Full body de préférence ; si la séance a déjà pris tous ceux qui conviennent (séance longue, bibliothèque
+        // réduite), une autre zone cochée, de la dernière à la première.
+        val zones = (listOf(if (Zone.FULL in s.activeZones) Zone.FULL else s.activeZones.last()) + s.activeZones.reversed()).distinct()
         val light = s.circuitMode == CircuitMode.LIGHT
         val wanted = if (light) 1..2 else 2..3
-        fun pool(eqs: List<Equipment>) = exercises.filter { e ->
+        fun pool(eqs: List<Equipment>, zone: Zone) = exercises.filter { e ->
             !e.category.isRoutine && !e.unilateral && e.zone == zone && e.key !in used && eqs.any { it.accepts(e) } && (!light || !e.isHard)
         }
         var complement = false
-        var candidates = pool(s.selected.ifEmpty { listOf(Equipment.BODYWEIGHT) })
-        if (candidates.isEmpty() && Equipment.BODYWEIGHT !in s.selected) {
-            candidates = pool(listOf(Equipment.BODYWEIGHT))
-            complement = true
+        var candidates = emptyList<Exercise>()
+        for (zone in zones) {
+            complement = false
+            candidates = pool(s.selected.ifEmpty { listOf(Equipment.BODYWEIGHT) }, zone)
+            if (candidates.isEmpty() && Equipment.BODYWEIGHT !in s.selected) {
+                candidates = pool(listOf(Equipment.BODYWEIGHT), zone)
+                complement = true
+            }
+            if (candidates.isNotEmpty()) break
         }
         if (candidates.isEmpty()) return null
         val leveled = candidates.filter { it.level in wanted }.ifEmpty { candidates }

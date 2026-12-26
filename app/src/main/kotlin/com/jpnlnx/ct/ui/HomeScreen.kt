@@ -30,11 +30,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -170,6 +175,11 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
             )
+            val whatsNew by vm.whatsNew.collectAsStateWithLifecycle()
+            if (whatsNew) {
+                WhatsNewCard(vm::dismissWhatsNew)
+                Spacer(Modifier.height(20.dp))
+            }
             week?.let { w ->
                 ProgramBand(w, stats?.weeks?.lastOrNull()?.sessions ?: 0, vm.plannedSessions(), onSettings)
                 Spacer(Modifier.height(20.dp))
@@ -459,18 +469,6 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
-                    // Mode appartement : ni saut ni impact au sol.
-                    Spacer(Modifier.height(16.dp))
-                    Row(
-                        Modifier.fillMaxWidth().toggleable(value = s.quiet, role = Role.Switch) { vm.updateSettings(s.copy(quiet = it)) },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.quiet_mode))
-                            Text(stringResource(R.string.quiet_mode_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-                        }
-                        Switch(checked = s.quiet, onCheckedChange = null)
-                    }
                     if (circuit) {
                         Spacer(Modifier.height(16.dp))
                         Row(
@@ -487,6 +485,37 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                             ValueSlider(stringResource(R.string.force_duration), stringResource(R.string.dur_min, s.forceMinutes), s.forceMinutes, 5, 60, 5) {
                                 vm.updateSettings(s.copy(forceMinutes = it))
                             }
+                            val forceSec = SessionGenerator.plannedForceSeconds(s)
+                            val circuitSec = s.totalMinutes * 60 - SessionGenerator.warmupSeconds(s) - SessionGenerator.cooldownSeconds(s) - forceSec - Finisher.seconds(s)
+                            Text(
+                                if (forceSec == 0) stringResource(R.string.force_no_time)
+                                else stringResource(R.string.force_circuit_split, formatDuration(forceSec), formatDuration(circuitSec.coerceAtLeast(0))),
+                                color = TextMuted,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
+                    // Options rarement changées : repliées sous « Plus d'options », avec leurs valeurs hors défaut.
+                    val forceDetails = circuit && s.forceEnabled && !s.hasDefaultForceDetails
+                    MoreOptions(
+                        listOfNotNull(
+                            stringResource(R.string.quiet_short).takeIf { s.quiet },
+                            stringResource(R.string.more_force_details, s.forceExercises, s.forceSets, s.forceEffortSec, s.forceRestSec).takeIf { forceDetails },
+                            stringResource(R.string.finisher_short).replaceFirstChar { it.uppercase() }.takeIf { s.finisherActive },
+                        ),
+                    ) {
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(value = s.quiet, role = Role.Switch) { vm.updateSettings(s.copy(quiet = it)) },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(stringResource(R.string.quiet_mode))
+                                Text(stringResource(R.string.quiet_mode_help), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                            }
+                            Switch(checked = s.quiet, onCheckedChange = null)
+                        }
+                    if (circuit) {
+                        if (s.forceEnabled) {
                             ValueSlider(stringResource(R.string.force_exercises), "${s.forceExercises}", s.forceExercises, 1, 6, 1) {
                                 vm.updateSettings(s.copy(forceExercises = it))
                             }
@@ -499,14 +528,6 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                             ValueSlider(stringResource(R.string.rest_between), formatSeconds(s.forceRestSec), s.forceRestSec, 20, 180, 5) {
                                 vm.updateSettings(s.copy(forceRestSec = it))
                             }
-                            val forceSec = SessionGenerator.plannedForceSeconds(s)
-                            val circuitSec = s.totalMinutes * 60 - SessionGenerator.warmupSeconds(s) - SessionGenerator.cooldownSeconds(s) - forceSec - Finisher.seconds(s)
-                            Text(
-                                if (forceSec == 0) stringResource(R.string.force_no_time)
-                                else stringResource(R.string.force_circuit_split, formatDuration(forceSec), formatDuration(circuitSec.coerceAtLeast(0))),
-                                color = TextMuted,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
                         }
                         // Finisher : Tabata de 4 min sur un exercice, à la fin du circuit (décoché par défaut).
                         if (!s.movementPattern) {
@@ -522,6 +543,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                             Switch(checked = s.finisher, onCheckedChange = null)
                         }
                         }
+                    }
                     }
                 }
                 }
@@ -549,8 +571,13 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                         }
                         Switch(checked = s.warmup, onCheckedChange = null)
                     }
-                    // Durée de l'échauffement : 3, 5 ou 8 min.
-                    if (s.warmup) {
+                    // Durée de l'échauffement (3, 5 ou 8 min) : sous « Plus d'options », sa valeur affichée si elle n'est pas 5 min.
+                    if (s.warmup) MoreOptions(
+                        listOfNotNull(
+                            stringResource(R.string.more_warmup_minutes, s.warmupMinutes).takeIf { s.warmupMinutes != SessionSettings.DEFAULT_WARMUP_MINUTES },
+                        ),
+                    ) {
+                        Text(stringResource(R.string.warmup_duration))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             WARMUP_MINUTES.forEach { m ->
                                 FilterChip(
@@ -847,6 +874,59 @@ private fun ImposedText(text: String, modifier: Modifier = Modifier) {
 }
 
 /** Titre de thème dans « Personnaliser » et les Paramètres. */
+/** Carte « Nouveautés » après une mise à jour : un résumé de la version, fermée d'un toucher sur ×. */
+@Composable
+private fun WhatsNewCard(onClose: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Accent.copy(alpha = 0.08f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(start = 16.dp, bottom = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.whats_new_title),
+                    Modifier.weight(1f).padding(top = 4.dp),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Accent,
+                )
+                IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close)) }
+            }
+            Text(stringResource(R.string.whats_new_body), Modifier.padding(end = 16.dp), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/**
+ * Lien « Plus d'options » qui déplie des réglages rarement changés. Replié, il affiche en bleu les valeurs
+ * qui ne sont pas celles par défaut (ex. « Mode appartement · Finisher »), pour qu'aucun réglage ne soit oublié.
+ */
+@Composable
+fun MoreOptions(changed: List<String>, content: @Composable () -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Spacer(Modifier.height(8.dp))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(value = expanded, role = Role.Button) { expanded = it }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(if (expanded) R.string.fewer_options else R.string.more_options), color = Accent, fontWeight = FontWeight.Medium)
+            if (!expanded && changed.isNotEmpty()) {
+                Text(changed.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+        }
+        Icon(
+            if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+            contentDescription = null,
+            tint = Accent,
+        )
+    }
+    if (expanded) Column { content() }
+}
+
 @Composable
 fun GroupTitle(text: String) {
     Text(
