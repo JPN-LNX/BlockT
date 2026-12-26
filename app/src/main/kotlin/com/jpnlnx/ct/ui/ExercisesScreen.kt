@@ -55,6 +55,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -253,10 +254,13 @@ fun ExercisesScreen(vm: MainViewModel) {
                                 }
                                 // « Exclu » ou « Sort moins souvent » : ouvrir l'exercice pour le rétablir.
                                 val model = e.toModel()
-                                if (model.excluded) {
+                                if (model.markedExcluded) {
                                     Text("  " + stringResource(R.string.too_hard_excluded), style = MaterialTheme.typography.bodySmall, color = DangerRed)
                                 } else if (model.lessOften) {
                                     Text("  " + stringResource(R.string.too_hard_less), style = MaterialTheme.typography.bodySmall, color = TransitionOrange)
+                                }
+                                if (model.pausedNow) {
+                                    Text("  " + stringResource(R.string.paused_short), style = MaterialTheme.typography.bodySmall, color = TransitionOrange)
                                 }
                             }
                         }
@@ -289,15 +293,29 @@ fun ExercisesScreen(vm: MainViewModel) {
         ) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add)) }
     }
 
+    val copySuffix = stringResource(R.string.copy_suffix)
     editing?.let { e ->
-        ExerciseDialog(
-            initial = e,
-            builtinInfo = vm.exerciseInfo.builtin(e.name, vm.infoLanguage),
-            onDismiss = { editing = null },
-            onSave = { vm.saveExercise(it); editing = null },
-            onDelete = if (e.id != 0L) ({ vm.deleteExercise(e); editing = null }) else null,
-            onRestore = { vm.resetTooHard(e.id) },
-        )
+        // Une copie ouverte depuis « Dupliquer » repart d'un formulaire neuf.
+        key(e) {
+            val builtin = vm.exerciseInfo.builtin(e.name, vm.infoLanguage)
+            ExerciseDialog(
+                initial = e,
+                builtinInfo = builtin,
+                onDismiss = { editing = null },
+                onSave = { vm.saveExercise(it); editing = null },
+                onDelete = if (e.id != 0L) ({ vm.deleteExercise(e); editing = null }) else null,
+                onRestore = { vm.resetTooHard(e.id) },
+                onResume = { vm.resumeExercise(e.id) },
+                // Dupliquer : nouvel exercice à modifier, avec les mêmes réglages et la même description ;
+                // ni favori, ni marque, ni rotation.
+                onDuplicate = if (e.id != 0L) ({
+                    editing = e.copy(
+                        id = 0, name = "${e.name} $copySuffix", favorite = false, tooHard = 0, lastDone = null, pausedUntil = 0,
+                        info = e.info.ifBlank { builtin.orEmpty() },
+                    )
+                }) else null,
+            )
+        }
     }
     infoFor?.let { e ->
         val model = e.toModel()
@@ -370,7 +388,12 @@ private fun ExerciseDialog(
     onDelete: (() -> Unit)?,
     /** Annule « Trop dur » ou « Trop facile » tout de suite (exercice de nouveau tiré normalement). */
     onRestore: () -> Unit,
+    /** Annule « Pas en ce moment » tout de suite. */
+    onResume: () -> Unit,
+    /** Ouvre une copie modifiable de l'exercice (null pour un nouvel exercice). */
+    onDuplicate: (() -> Unit)?,
 ) {
+    var pausedUntil by remember { mutableStateOf(initial.pausedUntil) }
     var name by remember { mutableStateOf(initial.name) }
     var tooHard by remember { mutableStateOf(initial.tooHard) }
     var category by remember { mutableStateOf(initial.category) }
@@ -517,12 +540,27 @@ private fun ExerciseDialog(
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
                         Text(
                             stringResource(if (marked.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
-                                stringResource(if (marked.excluded) R.string.too_hard_excluded else R.string.too_hard_less),
-                            color = if (marked.excluded) DangerRed else TransitionOrange,
+                                stringResource(if (marked.markedExcluded) R.string.too_hard_excluded else R.string.too_hard_less),
+                            color = if (marked.markedExcluded) DangerRed else TransitionOrange,
                             modifier = Modifier.weight(1f),
                         )
                         TextButton(onClick = { tooHard = 0; onRestore() }) { Text(stringResource(R.string.too_hard_reset)) }
                     }
+                }
+                // « Pas en ce moment » : écarté jusqu'à une date, bouton Rétablir.
+                if (pausedUntil > System.currentTimeMillis()) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                        Text(
+                            stringResource(R.string.paused_until, java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(pausedUntil))),
+                            color = TransitionOrange,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = { pausedUntil = 0; onResume() }) { Text(stringResource(R.string.too_hard_reset)) }
+                    }
+                }
+                if (onDuplicate != null) {
+                    Spacer(Modifier.height(8.dp))
+                    TextButton(onClick = onDuplicate) { Text(stringResource(R.string.duplicate_exercise)) }
                 }
                 if (onDelete != null) {
                     Spacer(Modifier.height(8.dp))
@@ -553,6 +591,7 @@ private fun ExerciseDialog(
                             pattern = patterns.pattern.code,
                             pattern2 = patterns.pattern2.code,
                             tooHard = tooHard,
+                            pausedUntil = pausedUntil,
                             // Texte intégré laissé tel quel : rien n'est enregistré, la description suit les mises à jour et la langue des infos.
                             info = info.trim().takeIf { it != builtinInfo?.trim() }.orEmpty(),
                             // Hauteur proposée d'après le nom laissée telle quelle : rien n'est enregistré.

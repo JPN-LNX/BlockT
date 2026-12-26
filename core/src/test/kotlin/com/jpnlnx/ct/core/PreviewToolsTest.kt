@@ -125,3 +125,73 @@ class PreviewToolsTest {
         return v!!
     }
 }
+
+/** « Pas le matériel sous la main », « Pas en ce moment », durée d'échauffement. */
+class ChangeOptionsTest {
+    private val board: List<Exercise> = ExerciseImporter.parseBoardJson(File("../app/src/main/assets/exercise_board.json").readText())
+    private val weights = SessionSettings(split = mapOf(Equipment.WEIGHTS to 50, Equipment.STRAPS to 50), totalMinutes = 45, forceEnabled = true)
+
+    @Test
+    fun `pas le materiel - un exercice au poids du corps de la meme zone et du niveau le plus proche`() {
+        var done = 0
+        for (seed in 0 until 20) {
+            val gen = SessionGenerator(Random(seed))
+            val plan = gen.generate(board, weights)
+            plan.blocks.forEachIndexed { b, list ->
+                list.forEachIndexed { pos, pe ->
+                    val place = SessionGenerator.Place.InBlock(b, pos)
+                    val out = gen.bodyweightAt(plan, place, board) ?: return@forEachIndexed
+                    val n = out.blocks[b][pos]
+                    assertEquals(Category.BODYWEIGHT, n.exercise.category)
+                    assertEquals(Equipment.BODYWEIGHT, n.equipment)
+                    assertEquals(pe.zone, n.zone)
+                    assertTrue(kotlin.math.abs(n.exercise.level - pe.targetLevel) <= 1)
+                    assertTrue(out.mainExercises.count { it.exercise.key == n.exercise.key } == 1)
+                    done++
+                }
+            }
+            plan.force.indices.forEach { i ->
+                gen.bodyweightAt(plan, SessionGenerator.Place.Force(i), board)?.let { assertEquals(Category.BODYWEIGHT, it.force[i].exercise.category) }
+            }
+        }
+        assertTrue(done > 100)
+        // Déjà au poids du corps : rien à faire.
+        val bw = SessionGenerator(Random(1)).generate(board, SessionSettings(totalMinutes = 30))
+        assertNull(SessionGenerator(Random(1)).bodyweightAt(bw, SessionGenerator.Place.InBlock(0, 0), board))
+        // Movement Pattern : le schéma de la place est gardé.
+        val mp = SessionGenerator(Random(2)).generate(board, weights.withFormatKey(FormatKey.MOVEMENT_PATTERN))
+        mp.blocks[0].forEachIndexed { pos, pe ->
+            SessionGenerator(Random(3)).bodyweightAt(mp, SessionGenerator.Place.InBlock(0, pos), board)?.let {
+                assertTrue(it.blocks[0][pos].exercise.hasPattern(pe.pattern))
+            }
+        }
+    }
+
+    @Test
+    fun `pas en ce moment - ecarte jusqu'a la date, puis revient`() {
+        val e = board.first { it.name == "Kettlebell Swing" }
+        assertTrue(e.copy(pausedUntil = System.currentTimeMillis() + 86_400_000L).excluded)
+        assertFalse(e.copy(pausedUntil = System.currentTimeMillis() - 1).excluded)
+        assertFalse(e.copy(pausedUntil = System.currentTimeMillis() + 86_400_000L).markedExcluded)
+        val paused = board.map { if (it.category == Category.WEIGHTS) it.copy(pausedUntil = System.currentTimeMillis() + 86_400_000L) else it }
+        repeat(10) { seed ->
+            val plan = SessionGenerator(Random(seed)).generate(paused, weights)
+            assertTrue(plan.mainExercises.none { it.exercise.category == Category.WEIGHTS })
+        }
+    }
+
+    @Test
+    fun `duree d'echauffement 3, 5 ou 8 min`() {
+        for ((minutes, count) in listOf(3 to 6, 5 to 10, 8 to 16)) {
+            val s = SessionSettings(totalMinutes = 45, warmupMinutes = minutes)
+            assertEquals(count, s.warmupCount)
+            val plan = SessionGenerator(Random(minutes)).generate(board, s)
+            assertEquals(count, plan.warmup.size)
+            assertEquals(count, plan.warmup.distinctBy { it.id }.size)
+            assertTrue(plan.estimatedSeconds() <= 45 * 60 + SessionGenerator.NO_PAUSE_MARGIN_SEC)
+        }
+        // Plus d'échauffement, moins de circuit.
+        assertTrue(SessionGenerator.blockCount(SessionSettings(totalMinutes = 45, warmupMinutes = 8)) <
+            SessionGenerator.blockCount(SessionSettings(totalMinutes = 45, warmupMinutes = 3)))
+    }
+}

@@ -556,4 +556,22 @@
     <string name="redo_block">إعادة</string>
     <string name="lock_exercise">الإبقاء على هذا التمرين عند إعادة الإنشاء</string>
     <string name="unlock_exercise">محفوظ عند إعادة الإنشاء: المس للإلغاء</string>
+    <string name="day_copy">نسخ إلى…</string>
+    <string name="day_copy_title">نسخ إعدادات %1$s إلى</string>
+    <string name="day_copy_replace">سيُستبدل</string>
+    <string name="day_copy_confirm">نسخ</string>
+    <string name="day_copied">نُسخ إلى %1$s</string>
+    <string name="warmup_count_help">%1$d تمارين مدة كل منها 30 ث</string>
+    <string name="msg_no_bodyweight">لا يوجد تمرين بوزن الجسم يناسب هذا المكان</string>
+    <string name="msg_paused_exercise">استُبعد %1$s حتى %2$s</string>
+    <string name="change_other">تمرين آخر</string>
+    <string name="change_other_help">المنطقة والمستوى نفسهما، بالمعدات المحددة</string>
+    <string name="change_bodyweight">المعدات ليست في متناول اليد</string>
+    <string name="change_bodyweight_help">تمرين بوزن الجسم من المنطقة والمستوى نفسهما، لهذه الحصة فقط</string>
+    <string name="change_pause">ليس الآن</string>
+    <string name="change_pause_help">يُستبعد %1$d يومًا ثم يعود تلقائيًا؛ ويُستبدل فورًا</string>
+    <string name="copy_suffix">(نسخة)</string>
+    <string name="duplicate_exercise">تكرار</string>
+    <string name="paused_until">ليس الآن: مستبعد حتى %1$s</string>
+    <string name="paused_short">ليس الآن</string>
 </resources>

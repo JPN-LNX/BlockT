@@ -558,4 +558,22 @@
     <string name="redo_block">Redo</string>
     <string name="lock_exercise">Keep this exercise when regenerating</string>
     <string name="unlock_exercise">Kept when regenerating: tap to release</string>
+    <string name="day_copy">Copy to…</string>
+    <string name="day_copy_title">Copy %1$s\'s settings to</string>
+    <string name="day_copy_replace">replaced</string>
+    <string name="day_copy_confirm">Copy</string>
+    <string name="day_copied">Copied to %1$s</string>
+    <string name="warmup_count_help">%1$d exercises of 30 s</string>
+    <string name="msg_no_bodyweight">No bodyweight exercise fits this spot</string>
+    <string name="msg_paused_exercise">%1$s set aside until %2$s</string>
+    <string name="change_other">Another exercise</string>
+    <string name="change_other_help">Same zone and level, with the equipment you checked</string>
+    <string name="change_bodyweight">Equipment not at hand</string>
+    <string name="change_bodyweight_help">A bodyweight exercise of the same zone and level, for this workout only</string>
+    <string name="change_pause">Not right now</string>
+    <string name="change_pause_help">Set aside for %1$d days, then it comes back on its own; replaced right away</string>
+    <string name="copy_suffix">(copy)</string>
+    <string name="duplicate_exercise">Duplicate</string>
+    <string name="paused_until">Not right now: set aside until %1$s</string>
+    <string name="paused_short">Not right now</string>
 </resources>

@@ -52,6 +52,9 @@ object Migrations {
     /** v10 → v11 : hauteur des sangles, vide (automatique : proposée d'après le nom) pour tous. */
     val SQL_10_11 = listOf("ALTER TABLE exercises ADD COLUMN height TEXT NOT NULL DEFAULT ''")
 
+    /** v12 : « Pas en ce moment » (exercice écarté jusqu'à une date, 0 sinon). */
+    val SQL_11_12 = listOf("ALTER TABLE exercises ADD COLUMN pausedUntil INTEGER NOT NULL DEFAULT 0")
+
     /** Exercice lu dans la table pendant la migration : identifiant, nom et code de catégorie. */
     data class Row(val id: Long, val name: String, val category: String)
 

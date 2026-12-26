@@ -126,7 +126,7 @@ class Repository(private val context: Context) {
             AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
             AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8,
             AppDatabase.MIGRATION_8_9,
-            AppDatabase.MIGRATION_9_10, AppDatabase.MIGRATION_10_11,
+            AppDatabase.MIGRATION_9_10, AppDatabase.MIGRATION_10_11, AppDatabase.MIGRATION_11_12,
         )
         .build()
 
@@ -213,7 +213,7 @@ class Repository(private val context: Context) {
                         // Hauteur des sangles réglée à la main gardée ; sinon celle de la bibliothèque (ou proposée d'après le nom).
                         val fromBoard = ExerciseEntity.from(b.copy(id = row.id, halfway = halfway, block = block, pattern = pattern, pattern2 = pattern2, mob = mob), row.lastDone)
                         db.exercises().upsert(
-                            fromBoard.copy(favorite = row.favorite, tooHard = row.tooHard, info = row.info, height = row.height.ifEmpty { fromBoard.height })
+                            fromBoard.copy(favorite = row.favorite, tooHard = row.tooHard, info = row.info, height = row.height.ifEmpty { fromBoard.height }, pausedUntil = row.pausedUntil)
                         )
                     } else if (b.id.toString() !in prevIds || b.id in byId) {
                         // Nouveau (un exercice de la bibliothèque que tu as supprimé n'est pas ramené).

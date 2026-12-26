@@ -52,9 +52,9 @@ fun TooHardScreen(vm: MainViewModel, onBack: () -> Unit) {
                         val ex = e.toModel()
                         Text(
                             stringResource(if (ex.markedTooEasy) R.string.too_easy else R.string.too_hard) + " · " +
-                                stringResource(if (ex.excluded) R.string.too_hard_excluded else R.string.too_hard_less),
+                                stringResource(if (ex.markedExcluded) R.string.too_hard_excluded else R.string.too_hard_less),
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (ex.excluded) DangerRed else TransitionOrange,
+                            color = if (ex.markedExcluded) DangerRed else TransitionOrange,
                         )
                     }
                     TextButton(onClick = { vm.resetTooHard(e.id) }) { Text(stringResource(R.string.too_hard_reset)) }

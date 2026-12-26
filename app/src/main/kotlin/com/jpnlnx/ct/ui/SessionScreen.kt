@@ -101,6 +101,9 @@ fun SessionScreen(vm: MainViewModel) {
     val nameSize = if (big) 44.sp else MaterialTheme.typography.headlineMedium.fontSize
     var confirmStop by remember { mutableStateOf(false) }
     var infoFor by remember { mutableStateOf<Exercise?>(null) }
+    // Changer : un autre exercice, un exercice sans matériel, ou « Pas en ce moment », rangés dans une feuille
+    // pour garder l'écran de séance lisible.
+    var changeFor by remember { mutableStateOf<Exercise?>(null) }
     BackHandler(enabled = s.running) { confirmStop = true }
 
     // L'écran reste allumé et en portrait tant que la séance est affichée.
@@ -290,7 +293,7 @@ fun SessionScreen(vm: MainViewModel) {
                         }
                     }
                     if (s.swapTarget != null) {
-                        TextButton(onClick = vm::swapDuringSession) { Text("⇄ " + stringResource(R.string.swap), color = Accent) }
+                        TextButton(onClick = { changeFor = s.swapTarget }) { Text("⇄ " + stringResource(R.string.swap), color = Accent) }
                     }
                     if (!routine && phase.type == PhaseType.EFFORT) {
                         val level = tooHard[shown.id] ?: 0
@@ -397,6 +400,15 @@ fun SessionScreen(vm: MainViewModel) {
     }
 
     infoFor?.let { e -> ExerciseInfoSheet(e.name, vm.infoText(e), onDismiss = { infoFor = null }) }
+    changeFor?.let { e ->
+        ChangeSheet(
+            e,
+            onOther = { vm.swapDuringSession(e) },
+            onBodyweight = { vm.bodyweightDuringSession(e) },
+            onPause = { vm.pauseDuringSession(e) },
+            onDismiss = { changeFor = null },
+        )
+    }
 
     if (confirmStop) {
         AlertDialog(
@@ -411,6 +423,46 @@ fun SessionScreen(vm: MainViewModel) {
             },
             dismissButton = { TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.keep_going)) } },
         )
+    }
+}
+
+/**
+ * Feuille du bouton Changer : un autre exercice (comme avant), un exercice au poids du corps quand le matériel manque,
+ * ou « Pas en ce moment » (écarté deux semaines, puis changé).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ChangeSheet(e: Exercise, onOther: () -> Unit, onBodyweight: () -> Unit, onPause: () -> Unit, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 24.dp)
+                .navigationBarsPadding(),
+        ) {
+            Text(e.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(12.dp))
+            ChangeChoice(stringResource(R.string.change_other), stringResource(R.string.change_other_help)) { onOther(); onDismiss() }
+            if (e.category != Category.BODYWEIGHT && !e.category.isRoutine) {
+                ChangeChoice(stringResource(R.string.change_bodyweight), stringResource(R.string.change_bodyweight_help)) { onBodyweight(); onDismiss() }
+            }
+            ChangeChoice(stringResource(R.string.change_pause), stringResource(R.string.change_pause_help, PAUSE_DAYS)) { onPause(); onDismiss() }
+        }
+    }
+}
+
+@Composable
+private fun ChangeChoice(title: String, help: String, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 4.dp),
+    ) {
+        Text(title, color = Accent, fontWeight = FontWeight.Medium, fontSize = 18.sp)
+        Text(help, style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }
 }
 
