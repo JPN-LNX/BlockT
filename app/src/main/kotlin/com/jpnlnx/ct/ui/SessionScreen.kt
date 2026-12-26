@@ -216,6 +216,18 @@ fun SessionScreen(vm: MainViewModel) {
             }
             if (where.isNotEmpty()) Text(where, color = Color.White.copy(alpha = 0.9f))
         }
+        // Avancement de toute la séance : barre fine sous le bandeau.
+        val totalSec = remember(s.phases) { s.phases.sumOf { it.durationSec }.coerceAtLeast(1) }
+        LinearProgressIndicator(
+            progress = { (1f - s.totalRemainingSec / totalSec.toFloat()).coerceIn(0f, 1f) },
+            color = Accent,
+            trackColor = SoftGrey,
+            drawStopIndicator = {},
+            gapSize = 0.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp),
+        )
 
         Column(
             Modifier
@@ -313,36 +325,53 @@ fun SessionScreen(vm: MainViewModel) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
-            if (s.resumeSec > 0) {
-                Text(stringResource(R.string.resume_in), color = Accent, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("${s.resumeSec}", fontSize = if (big) 200.sp else 120.sp, fontWeight = FontWeight.Light, color = Accent)
-            } else {
-                // For Time : le chrono monte, plafond affiché dessous.
-                Text(
-                    if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
-                    fontSize = when {
-                        amrap || forTime -> if (big) 120.sp else 80.sp
-                        big -> 200.sp
-                        else -> 120.sp
-                    },
-                    lineHeight = if (big) 200.sp else 120.sp,
-                    fontWeight = FontWeight.Light,
-                    color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
-                )
-            }
-            if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted)
-            LinearProgressIndicator(
-                progress = { if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress },
-                color = color,
+            // Chrono dans un anneau coloré par la phase, qui se vide avec le temps (For Time : se remplit par étape).
+            val ringSize = if (big) 320.dp else 240.dp
+            ProgressRing(
+                progress = if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress,
+                color = if (s.resumeSec > 0) Accent else color,
                 trackColor = SoftGrey,
-                drawStopIndicator = {},
-                gapSize = 0.dp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(if (big) 20.dp else 12.dp)
-                    .clip(RoundedCornerShape(6.dp)),
-            )
+                size = ringSize,
+                stroke = if (big) 22.dp else 16.dp,
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
+                    if (s.resumeSec > 0) {
+                        Text(stringResource(R.string.resume_in), color = Accent, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text("${s.resumeSec}", fontSize = if (big) 140.sp else 96.sp, lineHeight = if (big) 140.sp else 96.sp, fontWeight = FontWeight.Light, color = Accent)
+                    } else {
+                        // For Time : le chrono monte, plafond affiché dessous.
+                        Text(
+                            if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
+                            fontSize = when {
+                                amrap || forTime -> if (big) 80.sp else 56.sp
+                                big -> 150.sp
+                                else -> 104.sp
+                            },
+                            lineHeight = if (big) 150.sp else 104.sp,
+                            fontWeight = FontWeight.Light,
+                            color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
+                        )
+                        if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted)
+                    }
+                }
+            }
+            // Circuit : les 4 exercices du bloc en pastilles, l'exercice en cours allongé.
+            if (phase.format == WorkoutFormat.CIRCUIT && phase.block >= 0 && phase.position in 0..3 &&
+                (phase.type == PhaseType.EFFORT || phase.type == PhaseType.TRANSITION)
+            ) {
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    for (i in 0..3) {
+                        Box(
+                            Modifier
+                                .size(width = if (i == phase.position) 22.dp else 8.dp, height = 8.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(if (i <= phase.position) color else MaterialTheme.colorScheme.outline)
+                        )
+                    }
+                }
+            }
             Spacer(Modifier.height(16.dp))
             if (forTime) {
                 Button(

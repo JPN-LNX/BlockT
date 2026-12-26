@@ -266,8 +266,9 @@
     <string name="format_pyramid_help">Efforts de 20, 30, 40, 50 puis 50, 40, 30, 20 s, un nouvel exercice à chaque fois</string>
     <string name="amrap_duration">Durée d\'un AMRAP</string>
     <string name="total_duration">Durée totale</string>
+    <string name="minutes_label">minutes</string>
+    <string name="duration_ring_help">Glissez le doigt autour de l’anneau pour régler la durée</string>
     <string name="duration">Durée</string>
-    <string name="free">Libre</string>
     <string name="force_block">Bloc force + circuit</string>
     <string name="force_block_help">Tri-set de force (tirage, poussée, jambes) après l\'échauffement, puis le circuit</string>
     <string name="force_duration">Durée du bloc force</string>

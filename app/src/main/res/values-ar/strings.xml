@@ -266,8 +266,9 @@
     <string name="format_pyramid_help">جهد مدته 20، 30، 40، 50 ثم 50، 40، 30، 20 ث، بتمرين جديد في كل مرة</string>
     <string name="amrap_duration">مدة AMRAP</string>
     <string name="total_duration">المدة الإجمالية</string>
+    <string name="minutes_label">دقيقة</string>
+    <string name="duration_ring_help">مرّر إصبعك حول الحلقة لضبط المدة</string>
     <string name="duration">المدة</string>
-    <string name="free">مخصّص</string>
     <string name="force_block">مجموعة قوة + دائري</string>
     <string name="force_block_help">ثلاثية قوة (سحب، دفع، أرجل) بعد الإحماء، ثم التمرين الدائري</string>
     <string name="force_duration">مدة مجموعة القوة</string>

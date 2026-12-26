@@ -117,7 +117,6 @@ private val PRESETS = listOf(15, 20, 30, 45, 60)
 @Composable
 fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Unit) {
     val s by vm.settings.collectAsStateWithLifecycle()
-    var custom by remember { mutableStateOf(s.totalMinutes !in PRESETS) }
     var busy by remember { mutableStateOf(false) }
     var showSheet by remember { mutableStateOf(false) }
     val open by vm.openSections.collectAsStateWithLifecycle()
@@ -250,19 +249,41 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
                 }
 
                 Fold("duration", stringResource(R.string.total_duration), stringResource(R.string.dur_min, s.totalMinutes), open, vm::toggleSection) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Anneau de durée : on glisse le doigt autour (10 à 120 min, par 5), ou on touche une durée toute faite.
+                    val durationText = stringResource(R.string.dur_min, s.totalMinutes)
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        DialRing(
+                            value = s.totalMinutes,
+                            min = 10,
+                            max = 120,
+                            step = 5,
+                            color = Accent,
+                            trackColor = MaterialTheme.colorScheme.primaryContainer,
+                            size = 200.dp,
+                            description = stringResource(R.string.total_duration),
+                            valueText = durationText,
+                            onChange = { vm.updateSettings(s.copy(totalMinutes = it)) },
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("${s.totalMinutes}", fontSize = 56.sp, lineHeight = 56.sp, fontWeight = FontWeight.Light)
+                                Text(stringResource(R.string.minutes_label), color = TextMuted, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        Text(
+                            stringResource(R.string.duration_ring_help),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                        )
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
                         PRESETS.forEach { m ->
                             FilterChip(
-                                selected = !custom && s.totalMinutes == m,
-                                onClick = { custom = false; vm.updateSettings(s.copy(totalMinutes = m)) },
+                                selected = s.totalMinutes == m,
+                                onClick = { vm.updateSettings(s.copy(totalMinutes = m)) },
                                 label = { Text(stringResource(R.string.dur_min, m)) },
                             )
-                        }
-                        FilterChip(selected = custom, onClick = { custom = true }, label = { Text(stringResource(R.string.free)) })
-                    }
-                    if (custom) {
-                        ValueSlider(stringResource(R.string.duration), stringResource(R.string.dur_min, s.totalMinutes), s.totalMinutes, 10, 120, 5) {
-                            vm.updateSettings(s.copy(totalMinutes = it))
                         }
                     }
                 }
