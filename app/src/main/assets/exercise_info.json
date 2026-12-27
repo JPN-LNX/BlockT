@@ -3095,6 +3095,14 @@
   "hi": "एंकर की ओर पीठ, हैंडल पकड़े बाँहें आगे सीधी, आगे झुकें। बाँहें बगल में T आकार में खोलें, फिर कसकर वापस मिलाएँ।",
   "zh": "背对锚点，双臂前伸握把手，身体前倾。双臂向两侧打开成T形，再用力合拢。"
  },
+ "Suspensions Chest Press to Standing Roll-Out": {
+  "ar": "ظهرك لنقطة التثبيت، مِل للأمام ممسكًا بالمقبضين. نفّذ ضغطة صدر واحدة، ثم ارفع اليدين مفرودتين فوق الرأس في حركة رول آوت، وعُد وكرّر.",
+  "en": "Facing away from the anchor, lean forward with the handles. Do one chest press, then with straight arms raise the hands overhead into a roll-out, come back and repeat.",
+  "es": "De espaldas al anclaje, inclínate hacia delante con las asas. Haz un press de pecho y luego, con los brazos estirados, sube las manos por encima de la cabeza en un roll-out; vuelve y repite.",
+  "fr": "Dos au point d'ancrage, penché en avant, poignées en main. Faire une pompe inclinée, puis bras tendus monter les mains au-dessus de la tête en roll-out, revenir et recommencer.",
+  "hi": "एंकर की ओर पीठ करके, हैंडल पकड़कर आगे झुकें। एक चेस्ट प्रेस करें, फिर सीधी बाँहों से हाथ सिर के ऊपर ले जाकर रोल-आउट करें, लौटें और दोहराएँ।",
+  "zh": "背对锚点，握住把手身体前倾。做一次胸推，然后手臂伸直把双手举过头顶做前滚伸展，回来后重复。"
+ },
  "Suspensions Chest Stretch": {
   "en": "Face away from the anchor with your arms open wide on the handles. Step forward and let the arms drift back until you feel the chest open, then hold.",
   "fr": "Dos à l'ancrage, bras ouverts en croix aux poignées. Avancer d'un pas en laissant les bras partir en arrière jusqu'à sentir la poitrine s'ouvrir, et tenir.",
@@ -3111,6 +3119,14 @@
   "hi": "हैंडल पकड़कर झुके हुए पुश-अप की स्थिति में आगे झुकें। नीचे जाते समय एक हाथ को घड़ी की सुई की तरह बगल में ले जाएँ, धकेलकर बीच में लौटें, फिर दूसरी ओर करें।",
   "zh": "身体前倾成上斜俯卧撑姿势，双手握把手。下放时一只手像钟表指针一样向侧面打开，推回中间，左右交替。"
  },
+ "Suspensions Clock Pull": {
+  "ar": "مواجهًا نقطة التثبيت، مِل للخلف ومقبض في كل يد. تبقى ذراع مفرودة أمامك بينما تنفتح الأخرى مفرودة نحو ساعة من الساعة (12، 3…) ثم تعود. بدّل الجانبين بالتناوب.",
+  "en": "Facing the anchor, lean back with a handle in each hand. Keep one arm straight in front while the other opens straight out toward a clock position (12, 3 o'clock...), then bring it back. Alternate sides.",
+  "es": "De cara al anclaje, inclínate atrás con un asa en cada mano. Un brazo queda recto al frente mientras el otro se abre estirado hacia una hora del reloj (las 12, las 3…) y vuelve. Alterna los lados.",
+  "fr": "Face au point d'ancrage, penché en arrière, une poignée dans chaque main. Un bras reste tendu devant, l'autre s'ouvre tendu vers une heure de l'horloge (midi, 3 h…), puis revient. Alterner les côtés.",
+  "hi": "एंकर की ओर, दोनों हाथों में एक-एक हैंडल लेकर पीछे झुकें। एक बाँह सामने सीधी रहे, दूसरी सीधी घड़ी की किसी दिशा (12, 3 बजे…) की ओर खुले, फिर लौटे। बारी-बारी से दोनों तरफ़।",
+  "zh": "面向锚点，双手各握一个把手身体后倾。一只手臂在前方保持伸直，另一只伸直向外打开到时钟的某个位置（12点、3点……），再收回。左右交替。"
+ },
  "Suspensions Crab Plank": {
   "en": "Sit with your heels in the foot cradles and your hands on the floor behind you. Lift your hips until your body is straight and facing the ceiling, then hold.",
   "fr": "Assis, talons dans les sangles, mains au sol derrière soi. Monter le bassin jusqu'à avoir le corps droit, face au plafond, et tenir.",
@@ -3126,6 +3142,14 @@
   "fr": "Poignées tenues pour l'équilibre, reculer une jambe en la croisant derrière l'autre, comme une révérence, et descendre en fente. Revenir debout et changer de jambe à mi-temps.",
   "hi": "संतुलन के लिए हैंडल पकड़ें, एक पैर को पीछे ले जाकर दूसरे के पीछे क्रॉस करें, जैसे झुककर अभिवादन करते हैं, और लंज में नीचे आएँ। खड़े होकर आधे समय पर पैर बदलें।",
   "zh": "握住把手保持平衡，一条腿向后并交叉到另一条腿后方，像行屈膝礼一样下蹲成弓步。回到站立，时间过半时换腿。"
+ },
+ "Suspensions Curtsy to Lateral Lunge": {
+  "ar": "ممسكًا بالمقبضين، اعبر بساق قطريًا خلف الأخرى في اندفاع الانحناءة. عند الصعود، ضع تلك الساق جانبًا واجلس في اندفاع جانبي. بدّل الساق في المنتصف.",
+  "en": "Holding the handles, step one leg diagonally behind the other into a curtsy lunge. On the way up, place that leg out to the side and sit back into a lateral lunge. Switch legs halfway.",
+  "es": "Con las asas en las manos, cruza una pierna en diagonal por detrás de la otra en zancada de reverencia. Al subir, lleva esa pierna al lado y siéntate en zancada lateral. Cambia de pierna a mitad.",
+  "fr": "Poignées en main, croiser une jambe en diagonale derrière l'autre en fente révérence. En remontant, poser cette jambe sur le côté et s'asseoir en fente latérale. Changer de jambe à mi-temps.",
+  "hi": "हैंडल पकड़कर एक पैर को दूसरे के पीछे तिरछा ले जाकर कर्टसी लंज करें। ऊपर आते समय उसी पैर को बगल में रखें और लेटरल लंज में बैठें। आधे समय पर पैर बदलें।",
+  "zh": "握住把手，一条腿斜向后交叉成屈膝礼弓步。起身时将这条腿向侧面迈出，臀部后坐成侧弓步。中途换腿。"
  },
  "Suspensions Dip": {
   "ar": "اضبط الأحزمة على ارتفاع الورك وأمسك المقبضين بذراعين ممدودتين، والقدمان على الأرض أمامك للمساعدة. اثنِ المرفقين لإنزال جسمك، ثم ادفع للصعود.",
@@ -3399,6 +3423,22 @@
   "hi": "एंकर की ओर हैंडल पकड़कर। बाँहें आगे रखकर पीछे लंज, फिर खड़े होते हुए बाँहें T में खोलें। पैर बदलें।",
   "zh": "面向锚点握把手。后弓步，手臂前伸，站起时双臂打开成T形。左右腿交替。"
  },
+ "Suspensions Lunge with Overhead Reach": {
+  "ar": "مواجهًا نقطة التثبيت وممسكًا بالمقبضين، ارجع بخطوة إلى الاندفاع مع رفع الذراعين مفرودتين فوق الرأس لإطالة الجسم كله. عُد إلى الوقوف وبدّل الساقين.",
+  "en": "Facing the anchor, holding the handles, step back into a lunge while raising your straight arms overhead to lengthen the whole body. Return to standing and alternate legs.",
+  "es": "De cara al anclaje, con las asas, da un paso atrás en zancada mientras subes los brazos estirados por encima de la cabeza para alargar todo el cuerpo. Vuelve de pie y alterna las piernas.",
+  "fr": "Face au point d'ancrage, poignées en main, reculer en fente arrière en montant les bras tendus au-dessus de la tête pour grandir tout le corps. Revenir debout et alterner les jambes.",
+  "hi": "एंकर की ओर हैंडल पकड़कर पीछे कदम रखकर लंज करें, साथ में सीधी बाँहें सिर के ऊपर उठाकर पूरे शरीर को लंबा करें। खड़े होकर पैर बारी-बारी बदलें।",
+  "zh": "面向锚点握住把手，向后迈步成弓步，同时双臂伸直举过头顶，使全身拉长。回到站立，左右腿交替。"
+ },
+ "Suspensions Lying Fly": {
+  "ar": "استلقِ على ظهرك تحت نقطة التثبيت والذراعان مفرودتان للأعلى ممسكتين بالمقبضين. افتح الذراعين على شكل Y أو T أو W لرفع الظهر عن الأرض، ثم انزل ببطء. مدى أوسع من النسخة الواقفة.",
+  "en": "Lie on your back under the anchor, arms straight up holding the handles. Open the arms into a Y, T or W to lift your back off the floor, then lower slowly. Wider range than the standing version.",
+  "es": "Túmbate boca arriba bajo el anclaje, brazos estirados hacia arriba con las asas. Abre los brazos en Y, T o W para despegar la espalda del suelo y baja despacio. Más recorrido que la versión de pie.",
+  "fr": "Allongé sur le dos sous le point d'ancrage, bras tendus vers le haut, poignées en main. Ouvrir les bras en Y, en T ou en W pour décoller le dos du sol, puis redescendre lentement. Plus d'amplitude qu'en version debout.",
+  "hi": "एंकर के नीचे पीठ के बल लेटें, बाँहें सीधी ऊपर, हैंडल हाथ में। बाँहों को Y, T या W में खोलकर पीठ ज़मीन से उठाएँ, फिर धीरे नीचे आएँ। खड़े होकर करने से ज़्यादा रेंज।",
+  "zh": "仰卧在锚点下方，双臂向上伸直握住把手。将手臂打开成Y、T或W形，使背部离开地面，然后慢慢放下。动作幅度比站姿更大。"
+ },
  "Suspensions Mountain Climber": {
   "ar": "في لوح بذراعين مفرودتين والقدمان في الأحزمة، اجلب ركبة نحو الصدر ثم الأخرى بالتناوب دون أن يهبط الظهر.",
   "en": "In a straight-arm plank with the feet in the straps, alternately drive one knee toward the chest, then the other, without letting the back sag.",
@@ -3454,6 +3494,14 @@
   "fr": "Pieds dans les sangles, mains au sol. Monter les hanches haut en V, puis plier les coudes pour descendre la tête entre les mains et repousser.",
   "hi": "पैर स्ट्रैप में, हाथ ज़मीन पर। कूल्हे ऊँचे उठाकर V बनाएँ, फिर कोहनियाँ मोड़कर सिर हाथों के बीच नीचे लाएँ और ऊपर धकेलें।",
   "zh": "双脚套在带子里，双手撑地。臀部高高抬起成倒V，再屈肘让头部降到双手之间，再推起。"
+ },
+ "Suspensions Plank Walk": {
+  "ar": "القدمان في الحزامين، في وضع البلانك بذراعين مفرودتين. امشِ على يديك بضع خطوات صغيرة نحو جانب ثم نحو الآخر، مع إبقاء الحوض ثابتًا ومستويًا.",
+  "en": "Feet in the foot cradles, hold a straight-arm plank. Walk your hands a few small steps to one side, then back to the other, keeping the hips level and still.",
+  "es": "Pies en las correas, plancha con brazos estirados. Camina con las manos unos pasos cortos hacia un lado y luego hacia el otro, con la cadera estable y nivelada.",
+  "fr": "Pieds dans les sangles, en planche bras tendus. Marcher sur les mains de quelques petits pas vers un côté, puis vers l'autre, en gardant le bassin stable et à niveau.",
+  "hi": "पैर स्ट्रैप में, सीधी बाँहों से प्लैंक। हाथों से कुछ छोटे कदम एक तरफ़ चलें, फिर दूसरी तरफ़, कूल्हे स्थिर और समतल रखें।",
+  "zh": "双脚套入脚环，直臂平板支撑。双手向一侧小步移动几步，再移回另一侧，髋部保持平稳不晃动。"
  },
  "Suspensions Power Row": {
   "en": "Hold one handle with one arm, feet together, and lean back with the torso turned open, free arm reaching toward the floor. Pull explosively while rotating the chest back toward the anchor and reach the free arm to the strap. Switch arms halfway.",
@@ -3519,6 +3567,22 @@
   "hi": "एंकर की ओर, सीधी बाँहों से हैंडल पकड़कर पीछे झुकें, शरीर सीधी रेखा में। छाती को हाथों तक खींचें, कोहनियाँ पसलियों की ओर, फिर नियंत्रण से नीचे। कठिन करने के लिए पैर आगे करें।",
   "zh": "面向锚点，直臂握把手身体后倾，身体成一直线。将胸部拉向双手，肘部贴向肋骨，再受控放下。双脚前移可加大难度。"
  },
+ "Suspensions Row to Overhead Press": {
+  "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان مفرودتان. اسحب المقبضين إلى الصدر، ثم ارفع المرفقين وادفع اليدين فوق الرأس قبل العودة إلى وضع البداية.",
+  "en": "Facing the anchor, lean back with arms straight. Row the handles to your chest, then lift the elbows and press the hands up overhead before lowering back to the start.",
+  "es": "De cara al anclaje, inclínate atrás con los brazos estirados. Lleva las asas al pecho, luego sube los codos y empuja las manos por encima de la cabeza antes de volver al inicio.",
+  "fr": "Face au point d'ancrage, penché en arrière bras tendus. Tirer les poignées vers la poitrine, puis lever les coudes et pousser les mains au-dessus de la tête avant de revenir au départ.",
+  "hi": "एंकर की ओर मुँह करके, बाँहें सीधी रखकर पीछे झुकें। हैंडल छाती तक खींचें, फिर कोहनियाँ ऊपर उठाकर हाथों को सिर के ऊपर धकेलें और वापस शुरुआती स्थिति में आएँ।",
+  "zh": "面向锚点，双臂伸直身体后倾。将把手拉向胸部，然后抬高肘部，把双手向上推过头顶，再回到起始姿势。"
+ },
+ "Suspensions Scissor Kick Side Plank": {
+  "ar": "القدمان في الحزامين، في بلانك جانبي على اليد والحوض مرتفع. افتح الساقين وأغلقهما كالمقص دون أن يهبط الحوض. بدّل الجانب في المنتصف.",
+  "en": "Feet in the foot cradles, hold a side plank on your hand with the hips high. Open and close the legs like scissors without letting the hips drop. Switch sides halfway.",
+  "es": "Pies en las correas, plancha lateral sobre la mano con la cadera alta. Abre y cierra las piernas como unas tijeras sin dejar caer la cadera. Cambia de lado a mitad.",
+  "fr": "Pieds dans les sangles, en planche latérale sur la main, bassin haut. Ouvrir et fermer les jambes en ciseaux sans laisser tomber le bassin. Changer de côté à mi-temps.",
+  "hi": "पैर स्ट्रैप में, हाथ पर साइड प्लैंक, कूल्हे ऊपर। कूल्हे गिराए बिना पैरों को कैंची की तरह खोलें और बंद करें। आधे समय पर तरफ़ बदलें।",
+  "zh": "双脚套入脚环，单手支撑侧平板，髋部抬高。双腿像剪刀一样开合，髋部不要下沉。中途换边。"
+ },
  "Suspensions Side Plank": {
   "ar": "القدمان فوق بعضهما في حاملات الأحزمة وساعد على الأرض تحت الكتف. ارفع الوركين على استقامة واثبت. بدّل الجهة في المنتصف.",
   "en": "Feet stacked in the foot cradles, one forearm on the floor under the shoulder. Lift the hips into a straight line and hold. Switch sides halfway.",
@@ -3566,6 +3630,14 @@
   "fr": "Face au point d'ancrage, une poignée en main, penché en arrière. Tirer la poitrine vers la main sans tourner le buste, puis redescendre lentement. Changer de bras à mi-temps.",
   "hi": "एंकर की ओर, एक हैंडल पकड़कर पीछे झुकें। धड़ घुमाए बिना छाती हाथ तक खींचें, फिर धीरे नीचे। आधे समय पर बाँह बदलें।",
   "zh": "面向锚点，单手握一个把手身体后倾。将胸部拉向手，躯干不扭转，再慢慢放下。中途换手。"
+ },
+ "Suspensions Single-Arm Swimmer Pull": {
+  "ar": "نفس وضعية سحب السبّاح، مع مقبض واحد فوق الرأس والذراع مفرودة. اخفض الذراع مفرودة نحو الورك دون أن يدور الجذع. بدّل الذراع في المنتصف.",
+  "en": "Same position as the swimmer pull, holding one handle overhead with a straight arm. Sweep the arm down to the hip without letting the torso rotate. Switch arms halfway.",
+  "es": "Misma posición que el swimmer pull, con una sola asa sujeta por encima de la cabeza y el brazo estirado. Baja el brazo recto hasta la cadera sin dejar que el tronco gire. Cambia de brazo a mitad.",
+  "fr": "Même position que le Swimmer Pull, une seule poignée tenue bras tendu au-dessus de la tête. Ramener le bras tendu vers la hanche sans laisser le buste tourner. Changer de bras à mi-temps.",
+  "hi": "स्विमर पुल वाली स्थिति, एक हैंडल सीधी बाँह से सिर के ऊपर पकड़ें। धड़ को घूमने दिए बिना सीधी बाँह को कूल्हे तक नीचे लाएँ। आधे समय पर बाँह बदलें।",
+  "zh": "与游泳式下拉相同的姿势，单手伸直握住把手举过头顶。手臂伸直向下划到髋部，躯干不要旋转。中途换手。"
  },
  "Suspensions Single-Leg Chest Press": {
   "ar": "ظهرك لنقطة التثبيت واليدان في المقبضين، مِل للأمام على قدم واحدة. أنزل الصدر بين اليدين وادفع دون لفّ. بدّل القدم في المنتصف.",
@@ -3806,6 +3878,14 @@
   "fr": "Pieds dans les sangles, mains au sol en planche. Faire des pompes en gardant le corps droit et les pieds stables dans les sangles.",
   "hi": "पैर स्ट्रैप के फ़ुट क्रेडल में, हाथ ज़मीन पर प्लैंक में। शरीर सीधा और पैर स्ट्रैप में स्थिर रखते हुए पुश-अप करें।",
   "zh": "双脚套在脚托里，双手撑地成平板。保持身体挺直、双脚稳定地做俯卧撑。"
+ },
+ "Suspensions Swimmer Pull": {
+  "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان مفرودتان فوق الرأس. اخفض الذراعين مفرودتين نحو الوركين كحركة السباحة لتعديل الجسم، ثم عُد ببطء.",
+  "en": "Facing the anchor, lean back with straight arms raised overhead. Sweep both arms down to your hips, keeping them straight like a swimming stroke, to bring the body upright, then return slowly.",
+  "es": "De cara al anclaje, inclínate atrás con los brazos estirados por encima de la cabeza. Baja ambos brazos rectos hasta las caderas, como una brazada, para enderezar el cuerpo, y vuelve despacio.",
+  "fr": "Face au point d'ancrage, penché en arrière, bras tendus au-dessus de la tête. Ramener les deux bras tendus vers les hanches, comme un mouvement de nage, pour redresser le corps, puis revenir lentement.",
+  "hi": "एंकर की ओर मुँह करके पीछे झुकें, सीधी बाँहें सिर के ऊपर। तैराकी के स्ट्रोक की तरह दोनों सीधी बाँहों को कूल्हों तक नीचे लाएँ ताकि शरीर सीधा हो, फिर धीरे लौटें।",
+  "zh": "面向锚点，身体后倾，双臂伸直举过头顶。保持手臂伸直，像游泳划水一样向下划到髋部，使身体站直，然后慢慢还原。"
  },
  "Suspensions T Fly": {
   "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان مفرودتان أمامك. افتح الذراعين جانبًا على شكل T مع شد لوحي الكتف ثم عُد ببطء.",
