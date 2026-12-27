@@ -270,6 +270,8 @@
     <string name="total_duration">Total duration</string>
     <string name="minutes_label">minutes</string>
     <string name="duration_ring_help">Slide your finger around the ring to set the duration</string>
+    <string name="ring_exercise">exercise</string>
+    <string name="ring_session">workout %1$d %%</string>
     <string name="duration">Duration</string>
     <string name="force_block">Strength block + circuit</string>
     <string name="force_block_help">Strength tri-set (pull, push, legs) after the warm-up, then the circuit</string>
