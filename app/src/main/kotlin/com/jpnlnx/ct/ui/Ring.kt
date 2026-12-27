@@ -1,5 +1,8 @@
 package com.jpnlnx.ct.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -8,7 +11,9 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.roundToInt
 
@@ -44,6 +50,18 @@ fun ProgressRing(
     modifier: Modifier = Modifier,
     stroke: Dp = 16.dp,
     content: @Composable BoxScope.() -> Unit,
+) = ProgressRing({ progress }, color, trackColor, size, modifier, stroke, content)
+
+/** Même anneau, l'avancement lu au moment du dessin : une animation ne redessine que l'arc, sans recomposer. */
+@Composable
+fun ProgressRing(
+    progress: () -> Float,
+    color: Color,
+    trackColor: Color,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    stroke: Dp = 16.dp,
+    content: @Composable BoxScope.() -> Unit,
 ) {
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
@@ -51,12 +69,29 @@ fun ProgressRing(
             val inset = w / 2
             val arcSize = Size(this.size.width - w, this.size.height - w)
             drawArc(trackColor, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(w))
-            val p = progress.coerceIn(0f, 1f)
+            val p = progress().coerceIn(0f, 1f)
             if (p > 0f) drawArc(color, -90f, 360f * p, false, Offset(inset, inset), arcSize, style = Stroke(w, cap = StrokeCap.Round))
         }
         content()
     }
 }
+
+/**
+ * Avancement lissé : le chrono avance par pas de 100 ms, l'anneau glisse d'un pas au suivant à chaque image.
+ * Un grand saut (nouvelle phase, Revenir, Passer) est pris tel quel, sans animation.
+ */
+@Composable
+fun rememberSmoothProgress(target: Float): () -> Float {
+    val anim = remember { Animatable(target) }
+    LaunchedEffect(target) {
+        if (abs(target - anim.value) > 0.2f) anim.snapTo(target)
+        else anim.animateTo(target, tween(durationMillis = SMOOTH_MS, easing = LinearEasing))
+    }
+    return { anim.value }
+}
+
+/** Un peu plus long que le pas du chrono (100 ms) : l'arc ne s'arrête jamais entre deux pas. */
+private const val SMOOTH_MS = 120
 
 /**
  * Anneau de réglage d'une valeur (durée de la séance) : on glisse le doigt autour, ou on touche un point de l'anneau.

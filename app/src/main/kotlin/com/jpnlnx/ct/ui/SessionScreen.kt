@@ -322,8 +322,11 @@ fun SessionScreen(vm: MainViewModel) {
             val outerStroke = if (big) 8.dp else 6.dp
             val sessionText = stringResource(R.string.ring_session, (sessionProgress * 100).toInt())
             // Double anneau : l'anneau fin extérieur (bleu) pour la séance, l'anneau épais intérieur pour l'exercice.
+            // Anneaux lissés entre deux pas du chrono (100 ms), pour un décompte fluide.
+            val smoothSession = rememberSmoothProgress(sessionProgress)
+            val smoothExercise = rememberSmoothProgress(if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress)
             ProgressRing(
-                progress = sessionProgress,
+                progress = smoothSession,
                 color = Accent,
                 trackColor = MaterialTheme.colorScheme.primaryContainer,
                 size = ringSize + (outerStroke + 14.dp) * 2,
@@ -331,7 +334,7 @@ fun SessionScreen(vm: MainViewModel) {
                 modifier = Modifier.semantics { contentDescription = sessionText },
             ) {
                 ProgressRing(
-                    progress = if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress,
+                    progress = smoothExercise,
                     color = if (s.resumeSec > 0) Accent else color,
                     trackColor = SoftGrey,
                     size = ringSize,
