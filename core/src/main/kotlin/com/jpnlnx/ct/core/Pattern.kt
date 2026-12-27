@@ -195,6 +195,12 @@ object PatternRules {
         "suspensionssinglelegsquattorow" to Patterns(Pattern.LUNGE, Pattern.PULL_H), // Suspensions Single-Leg Squat to Row
         "suspensionsproneironcross" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Suspensions Prone Iron Cross
         "suspensionssinglelegexcursion" to Patterns(Pattern.LUNGE, Pattern.NONE), // Suspensions Single-Leg Excursion
+        // 27 décembre 2026 : suspensions de barre remises en CORE (gainage contre l'extension), et poussées verticales
+        // ajoutées que les règles ne classent pas.
+        "barhanginghollowhold" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Hanging Hollow Hold
+        "barhangingtuckhold" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Hanging Tuck Hold
+        "dumbbellzpress" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Dumbbell Z Press
+        "dumbbellsinglearmpushjerk" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Dumbbell Single-Arm Push Jerk
     )
 
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)

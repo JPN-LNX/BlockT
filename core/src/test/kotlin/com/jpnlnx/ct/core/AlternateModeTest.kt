@@ -22,15 +22,15 @@ class AlternateModeTest {
 
     @Test
     fun `la base integree contient les 367 exercices du 7 decembre et 28 etirements`() {
-        assertEquals(482, board.size)
-        assertEquals(482, board.map { it.id }.toSet().size)
-        assertEquals(111, board.count { it.category == Category.BODYWEIGHT })
-        assertEquals(41, board.count { it.category == Category.BAR })
-        assertEquals(41, board.count { it.isBar })
-        assertEquals(101, board.count { it.category == Category.WEIGHTS })
-        assertEquals(92, board.count { it.category == Category.STRAPS })
-        assertEquals(56, board.count { it.category == Category.BAND })
-        assertEquals(50, board.count { it.category == Category.WARMUP })
+        assertEquals(509, board.size)
+        assertEquals(509, board.map { it.id }.toSet().size)
+        assertEquals(112, board.count { it.category == Category.BODYWEIGHT })
+        assertEquals(42, board.count { it.category == Category.BAR })
+        assertEquals(42, board.count { it.isBar })
+        assertEquals(109, board.count { it.category == Category.WEIGHTS })
+        assertEquals(94, board.count { it.category == Category.STRAPS })
+        assertEquals(58, board.count { it.category == Category.BAND })
+        assertEquals(63, board.count { it.category == Category.WARMUP })
         assertEquals(31, board.count { it.category == Category.COOLDOWN })
         // 10 échauffements inspirés du yoga vinyasa, sur les 4 zones.
         val yoga = board.filter { it.category == Category.WARMUP && it.id in 544L..553L }
@@ -55,7 +55,10 @@ class AlternateModeTest {
     @Test
     fun `echauffement - pas d'elastique ni de barre si le materiel n'est pas coche`() {
         val needs = board.filter { it.category == Category.WARMUP && it.extraEquipment.isNotEmpty() }.map { it.name }.toSet()
-        assertEquals(setOf("Band Pull-Apart", "Band External Rotation", "Bar Scapular Pull-Ups"), needs)
+        // Plus les 13 étirements aux sangles du 27 décembre 2026 (identifiants 855 à 867), qui demandent les sangles.
+        val straps = board.filter { it.id in 855L..867L }.map { it.name }.toSet()
+        assertEquals(13, straps.size)
+        assertEquals(setOf("Band Pull-Apart", "Band External Rotation", "Bar Scapular Pull-Ups") + straps, needs)
         repeat(30) { seed ->
             val plan = SessionGenerator(Random(seed)).generate(board, settings(Equipment.BODYWEIGHT to 100))
             assertTrue(plan.warmup.none { it.name in needs })
