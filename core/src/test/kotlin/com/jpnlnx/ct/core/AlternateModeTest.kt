@@ -55,7 +55,10 @@ class AlternateModeTest {
     @Test
     fun `echauffement - pas d'elastique ni de barre si le materiel n'est pas coche`() {
         val needs = board.filter { it.category == Category.WARMUP && it.extraEquipment.isNotEmpty() }.map { it.name }.toSet()
-        assertEquals(setOf("Band Pull-Apart", "Band External Rotation", "Bar Scapular Pull-Ups"), needs)
+        // Plus les 13 étirements aux sangles du 27 décembre 2026 (identifiants 855 à 867), qui demandent les sangles.
+        val straps = board.filter { it.id in 855L..867L }.map { it.name }.toSet()
+        assertEquals(13, straps.size)
+        assertEquals(setOf("Band Pull-Apart", "Band External Rotation", "Bar Scapular Pull-Ups") + straps, needs)
         repeat(30) { seed ->
             val plan = SessionGenerator(Random(seed)).generate(board, settings(Equipment.BODYWEIGHT to 100))
             assertTrue(plan.warmup.none { it.name in needs })
