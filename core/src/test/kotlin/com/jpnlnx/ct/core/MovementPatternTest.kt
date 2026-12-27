@@ -373,10 +373,32 @@ class MovementPatternTest {
                     // Au niveau du tour, sauf si aucun candidat de ce schéma n'existe à ce niveau.
                     val exists = pool.any { fits(it, pe.pattern) && it.level in levels[r] && !(r == 3 && MovementPattern.excludedFromLastRound(it)) }
                     if (exists && MovementPattern.distance(pe.exercise.level, levels[r]) > 0) {
-                        // Seul cas admis : les candidats à ce niveau sont déjà pris dans la séance.
-                        val free = pool.filter { fits(it, pe.pattern) && it.level in levels[r] && it.key !in plan.blockExercises.map { x -> x.exercise.key } }
+                        // Seuls cas admis : les candidats à ce niveau sont déjà pris dans la séance, ou écartés par les
+                        // limites du secondaire (secondaire du tour déjà pris, même schéma principal qu'une place voisine).
+                        val k = round.indexOf(pe)
+                        val neighbours = listOfNotNull(round.getOrNull(k - 1), round.getOrNull(k + 1)).map { it.exercise.pattern }
+                        val free = pool.filter {
+                            it.pattern == pe.pattern && it.pattern !in neighbours && it.level in levels[r] &&
+                                it.key !in plan.blockExercises.map { x -> x.exercise.key }
+                        }
                         assertTrue("${pe.exercise.name} (tour ${r + 1})", free.isEmpty())
                     }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `secondaire limite - un par tour, jamais deux schemas principaux identiques d'affilee`() {
+        repeat(30) { seed ->
+            for (minutes in listOf(45, 60, 75)) {
+                val plan = SessionGenerator(Random(seed)).generate(board, mp(minutes))
+                plan.blocks.forEachIndexed { r, round ->
+                    val secondary = round.filter { it.exercise.pattern != it.pattern }
+                    assertTrue("tour ${r + 1} : ${secondary.map { it.exercise.name }}", secondary.size <= 1)
+                }
+                plan.blockExercises.zipWithNext().forEach { (a, b) ->
+                    assertTrue("${a.exercise.name} puis ${b.exercise.name}", a.exercise.pattern != b.exercise.pattern)
                 }
             }
         }
