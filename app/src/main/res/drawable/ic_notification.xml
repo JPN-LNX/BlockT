@@ -1,37 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- BlockT : chrono dont le cadran est coupé en 4 blocs (couleurs des phases). -->
+<!-- BlockT : chrono à double anneau (séance et exercice), en blanc pour la barre de notification. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group
-            android:pivotX="54"
-            android:pivotY="54"
-            android:scaleX="1.4"
-            android:scaleY="1.4"
-            android:translateY="-6">
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M48,28h12v5h-12zM52,32h4v6h-4z" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="9"
-            android:pathData="M56.19,42.13 A18,18 0 0 1 71.87,57.81" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="9"
-            android:pathData="M71.87,62.19 A18,18 0 0 1 56.19,77.87" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="9"
-            android:pathData="M51.81,77.87 A18,18 0 0 1 36.13,62.19" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="9"
-            android:pathData="M36.13,57.81 A18,18 0 0 1 51.81,42.13" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M54,57a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
-    </group>
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.5,1h3a0.6,0.6 0,0 1,0.6 0.6v1.3a0.6,0.6 0,0 1,-0.6 0.6h-3a0.6,0.6 0,0 1,-0.6 -0.6v-1.3a0.6,0.6 0,0 1,0.6 -0.6z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M12,4.6A8.7,8.7 0,1 1,6.04 19.64" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M12,8.3A5,5 0,1 1,7.01 13.61" />
 </vector>

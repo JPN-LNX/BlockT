@@ -268,6 +268,8 @@
     <string name="total_duration">Duración total</string>
     <string name="minutes_label">minutos</string>
     <string name="duration_ring_help">Desliza el dedo alrededor del anillo para ajustar la duración</string>
+    <string name="ring_exercise">ejercicio</string>
+    <string name="ring_session">sesión %1$d %%</string>
     <string name="duration">Duración</string>
     <string name="force_block">Bloque de fuerza + circuito</string>
     <string name="force_block_help">Tri-set de fuerza (tirón, empuje, piernas) tras el calentamiento, luego el circuito</string>

@@ -268,6 +268,8 @@
     <string name="total_duration">कुल अवधि</string>
     <string name="minutes_label">मिनट</string>
     <string name="duration_ring_help">अवधि तय करने के लिए रिंग के चारों ओर उंगली घुमाएँ</string>
+    <string name="ring_exercise">व्यायाम</string>
+    <string name="ring_session">सत्र %1$d %%</string>
     <string name="duration">अवधि</string>
     <string name="force_block">स्ट्रेंथ ब्लॉक + सर्किट</string>
     <string name="force_block_help">वार्म-अप के बाद स्ट्रेंथ ट्राई-सेट (खींचना, धकेलना, पैर), फिर सर्किट</string>
