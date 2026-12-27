@@ -103,6 +103,14 @@
   "hi": "बार से बैंड पकड़कर एक पैर तिरछा पीछे ले जाकर कर्टसी लंज करें, फिर वही घुटना आगे ऊपर लाएँ। आधे समय पर बदलें।",
   "zh": "握住单杠上的弹力带，一条腿斜向后交叉成屈膝礼弓步，再将该膝盖向前上提。中途换腿。"
  },
+ "Band Assisted Hip Hinge": {
+  "en": "Face the band hanging from the bar and hold it with both hands at chest height. Push the hips back with soft knees and a flat back until you feel the hamstrings stretch, then squeeze the glutes to stand tall.",
+  "fr": "Face à l'élastique qui pend de la barre, le tenir à deux mains à hauteur de poitrine. Reculer les hanches, genoux souples et dos plat, jusqu'à sentir l'arrière des cuisses s'étirer, puis serrer les fessiers pour se redresser.",
+  "es": "De frente a la banda que cuelga de la barra, sujétala con ambas manos a la altura del pecho. Lleva la cadera atrás con las rodillas flexionadas y la espalda recta hasta notar los isquiotibiales, y aprieta los glúteos para erguirte.",
+  "zh": "面向挂在单杠上的弹力带，双手在胸前握住。膝盖微屈、背部平直地向后推髋，直到大腿后侧有拉伸感，再夹紧臀部站直。",
+  "hi": "बार से लटकते बैंड की ओर मुँह करके उसे दोनों हाथों से छाती की ऊँचाई पर पकड़ें। घुटने ढीले और पीठ सपाट रखकर कूल्हे पीछे धकेलें जब तक जाँघ के पीछे खिंचाव न लगे, फिर नितंब कसकर सीधे खड़े हों।",
+  "ar": "قف مواجهًا للمطاط المتدلي من العقلة وأمسكه باليدين بمستوى الصدر. ادفع الوركين للخلف بركبتين مرنتين وظهر مستقيم حتى تشعر بتمدد أوتار الركبة، ثم اضغط عضلات المؤخرة لتقف مستقيمًا."
+ },
  "Band Assisted Jump Lunge": {
   "ar": "ممسكًا الشريط من العقلة، ابدأ في طعنة ثم اقفز وبدّل الساقين في الهواء واهبط بلطف في طعنة على الجهة الأخرى. استمر بالتناوب.",
   "en": "Holding the band from the bar, start in a lunge, jump and switch legs in the air, land softly in a lunge on the other side. Keep alternating.",
@@ -158,6 +166,14 @@
   "fr": "En tenant l'élastique de la barre, sur une jambe, l'autre pied tenu derrière soi. Descendre lentement jusqu'à ce que le genou arrière approche du sol, puis remonter. Changer à mi-temps.",
   "hi": "बार से बैंड पकड़कर एक पैर पर, दूसरा पैर पीछे पकड़ा। पिछला घुटना ज़मीन के पास आने तक धीरे नीचे जाएँ, फिर खड़े हों। आधे समय पर बदलें।",
   "zh": "握住单杠上的弹力带，单腿站立，另一只脚在身后（可用手握住）。慢慢下蹲至后膝接近地面，再站起。中途换腿。"
+ },
+ "Band Assisted Single-Leg Romanian Deadlift": {
+  "en": "Hold the band hanging from the bar with one hand for balance and stand on the opposite leg. Hinge forward while the free leg extends behind you, hips level and back flat, then drive the hip forward to stand. Switch legs halfway.",
+  "fr": "Tenir d'une main l'élastique qui pend de la barre pour l'équilibre, en appui sur la jambe opposée. Basculer vers l'avant pendant que la jambe libre s'allonge derrière, bassin à niveau et dos plat, puis pousser la hanche vers l'avant pour se redresser. Changer de jambe à mi-temps.",
+  "es": "Sujeta con una mano la banda que cuelga de la barra para equilibrarte y apóyate en la pierna contraria. Inclínate hacia delante mientras la pierna libre se estira atrás, cadera nivelada y espalda recta, y empuja la cadera al frente para subir. Cambia de pierna a mitad de tiempo.",
+  "zh": "单手握住挂在单杠上的弹力带保持平衡，用另一侧腿单腿站立。向前俯身，同时空腿向后伸展，骨盆保持水平、背部平直，再向前顶髋站起。时间过半时换腿。",
+  "hi": "संतुलन के लिए बार से लटकता बैंड एक हाथ से पकड़ें और विपरीत पैर पर खड़े हों। आगे झुकें और खाली पैर पीछे फैलाएँ, कूल्हे समतल और पीठ सपाट, फिर कूल्हा आगे धकेलकर खड़े हों। आधे समय पर पैर बदलें।",
+  "ar": "أمسك المطاط المتدلي من العقلة بيد واحدة للتوازن وقف على الساق المقابلة. انحنِ للأمام بينما تمتد الساق الحرة خلفك، والوركان مستويان والظهر مستقيم، ثم ادفع الورك للأمام لتقف. بدّل الساق في منتصف الوقت."
  },
  "Band Assisted Skater Squat": {
   "ar": "ممسكًا الشريط من العقلة، قف على ساق واحدة والأخرى مثنية خلفك. ادفع الوركين للخلف وانزل حتى تلمس الركبة الخلفية الأرض برفق ثم انهض. بدّل في المنتصف.",
@@ -855,6 +871,14 @@
   "hi": "नीची बार के नीचे स्क्वाट करें, फिर कूदकर उसी गति से ठोड़ी बार के ऊपर खींचें। नीचे आकर नरमी से स्क्वाट में उतरें।",
   "zh": "在较低的杠下深蹲，跳起借助惯性拉到下巴过杠。放下并轻柔落回深蹲。"
  },
+ "Bar Tuck Front Lever Row": {
+  "en": "Hang from the bar and pull into a tuck front lever: knees to chest, back horizontal, arms straight. Bend the arms to bring the bar toward the chest while keeping the body flat, then straighten the arms slowly.",
+  "fr": "Suspendu à la barre, monter en front lever groupé : genoux à la poitrine, dos à l'horizontale, bras tendus. Plier les bras pour amener la barre vers la poitrine en gardant le corps à plat, puis retendre lentement.",
+  "es": "Colgado de la barra, sube a front lever agrupado: rodillas al pecho, espalda horizontal y brazos estirados. Flexiona los brazos para llevar la barra hacia el pecho manteniendo el cuerpo plano y estira despacio.",
+  "zh": "悬挂在单杠上，进入团身前水平：膝盖贴胸，背部水平，手臂伸直。屈臂把杠拉向胸部，身体保持水平，再缓慢伸直手臂。",
+  "hi": "बार से लटककर टक फ्रंट लीवर में आएँ: घुटने छाती से, पीठ ज़मीन के समानांतर, बाँहें सीधी। शरीर सपाट रखते हुए बाँहें मोड़कर बार को छाती की ओर लाएँ, फिर धीरे से बाँहें सीधी करें।",
+  "ar": "تعلّق بالعقلة واصعد إلى وضعية الرافعة الأمامية المضمومة: الركبتان إلى الصدر والظهر أفقي والذراعان ممدودتان. اثنِ الذراعين لتقريب العقلة من الصدر مع إبقاء الجسم مستويًا، ثم مدّهما ببطء."
+ },
  "Bar Wide-Grip Pull-ups": {
   "ar": "عقلة واليدان أعرض بكثير من الكتفين والراحتان للأمام. اسحب الصدر نحو العقلة ثم انزل ببطء.",
   "en": "Pull-ups with the hands well wider than the shoulders, palms away. Pull the chest toward the bar, then lower slowly.",
@@ -1223,6 +1247,14 @@
   "hi": "डम्बल पकड़कर खड़े हों, पैर कूल्हों जितने चौड़े। पंजों पर जितना ऊँचा हो सके उठें, रुकें, फिर एड़ियाँ धीरे से नीचे लाएँ।",
   "zh": "站立持哑铃，双脚与髋同宽。尽量踮起脚尖，停顿，再慢慢放下脚跟。"
  },
+ "Dumbbell Chest Fly": {
+  "en": "Lie on your back on the floor or a bench, dumbbells above the chest, palms facing, elbows slightly bent. Open the arms wide in an arc until you feel the chest stretch, then bring the dumbbells back together as if hugging a tree.",
+  "fr": "Allongé sur le dos, au sol ou sur un banc, haltères au-dessus de la poitrine, paumes face à face, coudes légèrement fléchis. Ouvrir les bras en arc de cercle jusqu'à sentir l'étirement des pectoraux, puis ramener les haltères comme pour enlacer un arbre.",
+  "es": "Tumbado boca arriba en el suelo o en un banco, mancuernas sobre el pecho, palmas enfrentadas y codos un poco flexionados. Abre los brazos en arco hasta notar el estiramiento del pecho y vuelve a juntarlas como si abrazaras un árbol.",
+  "zh": "仰卧在地上或凳子上，哑铃举在胸部上方，掌心相对，肘部微屈。双臂呈弧线向两侧打开，直到胸部有拉伸感，再像拥抱大树一样把哑铃合拢。",
+  "hi": "पीठ के बल ज़मीन या बेंच पर लेटें, डंबल छाती के ऊपर, हथेलियाँ आमने-सामने, कोहनियाँ हल्की मुड़ी। बाँहें चाप में चौड़ी खोलें जब तक छाती में खिंचाव न लगे, फिर पेड़ को गले लगाने की तरह डंबल वापस साथ लाएँ।",
+  "ar": "استلقِ على ظهرك على الأرض أو مقعد والدمبلان فوق الصدر والكفّان متقابلان والمرفقان مثنيان قليلًا. افتح الذراعين في قوس حتى تشعر بتمدد الصدر، ثم أعد الدمبلين معًا كأنك تعانق شجرة."
+ },
  "Dumbbell Clinch Carry": {
   "ar": "امشِ مع دمبل في كل يد والمرفقان مثنيان 90 درجة وقريبان من الجسم.",
   "en": "Walk with a dumbbell in each hand, elbows bent at 90 degrees and held close to the body.",
@@ -1439,6 +1471,14 @@
   "hi": "सीधी बाँहों से डम्बल सामने, पिछले पैर पर घूमते हुए एक ओर घूमें, लौटें, बारी-बारी।",
   "zh": "双臂伸直在前方持哑铃，转向一侧同时转动后脚，回正后交替。"
  },
+ "Dumbbell Seated Shoulder Press": {
+  "en": "Sit tall on a chair or bench with a dumbbell in each hand at shoulder height, palms forward. Press both dumbbells overhead until the arms are straight, then lower slowly to the shoulders.",
+  "fr": "Assis bien droit sur une chaise ou un banc, un haltère dans chaque main à hauteur d'épaules, paumes vers l'avant. Pousser les deux haltères au-dessus de la tête jusqu'à bras tendus, puis redescendre lentement aux épaules.",
+  "es": "Sentado erguido en una silla o banco, con una mancuerna en cada mano a la altura de los hombros y las palmas al frente. Empuja ambas mancuernas por encima de la cabeza hasta estirar los brazos y baja despacio a los hombros.",
+  "zh": "挺直坐在椅子或凳子上，双手各持一只哑铃于肩高，掌心向前。将哑铃推举过头至手臂伸直，再缓慢放回肩部。",
+  "hi": "कुर्सी या बेंच पर सीधे बैठें, हर हाथ में डंबल कंधे की ऊँचाई पर, हथेलियाँ आगे। दोनों डंबल सिर के ऊपर तक धकेलें जब तक बाँहें सीधी न हों, फिर धीरे से कंधों तक लाएँ।",
+  "ar": "اجلس مستقيمًا على كرسي أو مقعد ودمبل في كل يد بمستوى الكتفين والكفّان للأمام. ادفع الدمبلين فوق رأسك حتى تستقيم الذراعان، ثم أنزلهما ببطء إلى الكتفين."
+ },
  "Dumbbell Single-Arm Diagonal Fly Rotation": {
   "ar": "دمبل واحد بذراع مفرودة، حرّكه قطريًا من الورك نحو الكتف المقابل مع تدوير الجذع.",
   "en": "One dumbbell on a straight arm, move diagonally from the hip to the opposite shoulder while rotating the torso.",
@@ -1454,6 +1494,14 @@
   "fr": "Allongé sur le dos, genoux pliés, un haltère à hauteur de poitrine, coude à environ 45°. Pousser vers le haut, puis redescendre jusqu'au contact du bras avec le sol. Changer de bras à mi-temps.",
   "hi": "पीठ के बल, घुटने मुड़े, एक डम्बल छाती की ऊँचाई पर, कोहनी लगभग 45°। सीधा ऊपर धकेलें, फिर ऊपरी बाँह ज़मीन छूने तक नीचे। आधे समय पर बाँह बदलें।",
   "zh": "仰卧屈膝，一只哑铃在胸部高度，肘部约45°。向上推，再下放至上臂触地。中途换手。"
+ },
+ "Dumbbell Single-Arm Push Jerk": {
+  "en": "Stand with one dumbbell at the shoulder. Dip the knees slightly, drive up hard with the legs, and as the dumbbell rises drop back into a quarter squat to catch it with the arm locked overhead. Stand up, lower to the shoulder, and switch arms halfway.",
+  "fr": "Debout, un haltère à l'épaule. Fléchir légèrement les genoux, pousser fort avec les jambes et, pendant que l'haltère monte, redescendre en quart de squat pour le recevoir bras verrouillé au-dessus de la tête. Se redresser, ramener à l'épaule, changer de bras à mi-temps.",
+  "es": "De pie con una mancuerna en el hombro. Flexiona un poco las rodillas, empuja fuerte con las piernas y, mientras la mancuerna sube, baja a un cuarto de sentadilla para recibirla con el brazo bloqueado arriba. Levántate, baja al hombro y cambia de brazo a mitad de tiempo.",
+  "zh": "站立，单手持哑铃于肩部。微屈膝，双腿用力蹬伸，哑铃上升时迅速下蹲成四分之一蹲，以锁定的手臂在头顶接住。站直后放回肩部，时间过半时换手。",
+  "hi": "एक डंबल कंधे पर रखकर खड़े हों। घुटने हल्के मोड़ें, पैरों से ज़ोर से ऊपर धकेलें और डंबल उठते ही क्वार्टर स्क्वाट में नीचे जाकर उसे सिर के ऊपर सीधी लॉक बाँह से पकड़ें। खड़े हों, कंधे पर लाएँ और आधे समय पर बाँह बदलें।",
+  "ar": "قف ودمبل واحد عند الكتف. اثنِ الركبتين قليلًا وادفع بقوة بالساقين، وأثناء صعود الدمبل انزل إلى ربع قرفصاء لتستقبله بذراع مقفلة فوق الرأس. انهض وأعده إلى الكتف وبدّل الذراع في منتصف الوقت."
  },
  "Dumbbell Single-Leg Romanian Deadlift": {
   "ar": "واقفًا على ساق واحدة مع دمبل، انحنِ من الوركين بظهر مستوٍ مُنزلًا الثقل والساق الحرة للخلف على استقامة. انهض. بدّل الساق في المنتصف.",
@@ -1518,6 +1566,14 @@
   "fr": "Allongé, un haltère tenu bras tendus derrière la tête. Lever en même temps bras et jambes tendues pour qu'ils se rejoignent au-dessus des hanches en V, puis redescendre lentement. Nuque relâchée.",
   "hi": "सीधे लेटकर डम्बल सिर के ऊपर पकड़ें। बाँहें और सीधे पैर एक साथ उठाकर कूल्हों के ऊपर V में मिलाएँ, फिर धीरे से नीचे। गर्दन ढीली।",
   "zh": "平躺，双手持哑铃举过头顶。手臂和伸直的双腿同时抬起，在髋部上方成V形相遇，再慢慢放下。颈部放松。"
+ },
+ "Dumbbell Z Press": {
+  "en": "Sit on the floor with the legs straight out in front and a dumbbell in each hand at the shoulders. Keeping the chest tall and without leaning back, press the dumbbells overhead, then lower them under control.",
+  "fr": "Assis au sol, jambes tendues devant soi, un haltère dans chaque main aux épaules. Buste droit et sans se pencher en arrière, pousser les haltères au-dessus de la tête, puis redescendre en contrôle.",
+  "es": "Sentado en el suelo con las piernas estiradas al frente y una mancuerna en cada mano a los hombros. Con el pecho erguido y sin inclinarte atrás, empuja las mancuernas por encima de la cabeza y bájalas con control.",
+  "zh": "坐在地上，双腿向前伸直，双手各持哑铃于肩部。保持胸部挺直、不向后仰，将哑铃推举过头，再有控制地放下。",
+  "hi": "ज़मीन पर बैठें, पैर सामने सीधे, हर हाथ में डंबल कंधों पर। छाती सीधी रखें और पीछे झुके बिना डंबल सिर के ऊपर धकेलें, फिर नियंत्रण से नीचे लाएँ।",
+  "ar": "اجلس على الأرض والساقان ممدودتان أمامك ودمبل في كل يد عند الكتفين. مع صدر مرفوع ودون الميل للخلف، ادفع الدمبلين فوق رأسك ثم أنزلهما بتحكم."
  },
  "Dynamic Glute Bridge": {
   "ar": "على الظهر والركبتان مثنيتان والقدمان مسطحتان. ارفع الحوض وأنزله بإيقاع ثابت مع شد المؤخرة في الأعلى كل مرة.",
@@ -1735,6 +1791,14 @@
   "hi": "खड़े होकर घुटने नरम रखते हुए आगे झुकें, हाथों से आगे चलकर प्लैंक में आएँ, फिर पैर हाथों की ओर चलाएँ और धीरे खड़े हों।",
   "zh": "站立，膝盖微屈前屈，双手向前走成平板，再双脚走向双手，卷起身体回到站立。"
  },
+ "Incline Pike Push-Up": {
+  "en": "Hands on a sturdy chair or step, feet on the floor, hips high so the body forms an upside-down V. Bend the elbows to bring the top of the head toward the chair, then press back up.",
+  "fr": "Mains sur une chaise solide ou une marche, pieds au sol, bassin haut pour former un V à l'envers. Plier les coudes pour amener le sommet du crâne vers la chaise, puis repousser.",
+  "es": "Manos en una silla firme o un escalón, pies en el suelo y cadera alta, formando una V invertida. Flexiona los codos para llevar la coronilla hacia la silla y vuelve a empujar.",
+  "zh": "双手撑在稳固的椅子或台阶上，双脚着地，臀部抬高，身体呈倒V形。屈肘让头顶靠近椅面，再推起还原。",
+  "hi": "हाथ किसी मज़बूत कुर्सी या सीढ़ी पर, पैर ज़मीन पर, कूल्हे ऊँचे ताकि शरीर उल्टा V बने। कोहनियाँ मोड़कर सिर का ऊपरी हिस्सा कुर्सी की ओर लाएँ, फिर वापस ऊपर धकेलें।",
+  "ar": "اليدان على كرسي متين أو درجة والقدمان على الأرض والوركان مرتفعان ليشكّل الجسم حرف V مقلوبًا. اثنِ المرفقين لتقريب أعلى الرأس من الكرسي، ثم ادفع للأعلى."
+ },
  "Kettlebell Alternate-Step Deadlift": {
   "ar": "رفعة مميتة بالكيتلبل والقدمان متقدمة ومتأخرة (قدم للأمام)، مع تبديل القدمين.",
   "en": "Kettlebell deadlift with a staggered stance (one foot forward), alternating the feet.",
@@ -1774,6 +1838,14 @@
   "fr": "Tenir la kettlebell à l'envers par la poignée, boule vers le haut, à hauteur d'épaule, poignet droit, coude près du corps. Marcher lentement en la gardant en équilibre. Changer de main à mi-temps.",
   "hi": "केटलबेल को हैंडल से उल्टा, गोला ऊपर, कंधे की ऊँचाई पर पकड़ें, कलाई सीधी, कोहनी अंदर। संतुलन रखते हुए धीरे चलें। आधे समय पर हाथ बदलें।",
   "zh": "倒握壶铃把手（壶身朝上）置于肩高，手腕伸直、肘部内收。保持平衡慢走。中途换手。"
+ },
+ "Kettlebell Bottoms-Up Floor Press": {
+  "en": "Lie on your back, upper arm on the floor, holding a kettlebell upside down by the handle with the bell pointing to the ceiling. Squeeze the handle hard and press straight up without letting the bell tip, then lower until the elbow touches the floor. Switch arms halfway.",
+  "fr": "Allongé sur le dos, bras au sol, tenir une kettlebell à l'envers par la poignée, la boule vers le plafond. Serrer fort la poignée et pousser droit vers le haut sans la laisser basculer, puis redescendre jusqu'à ce que le coude touche le sol. Changer de bras à mi-temps.",
+  "es": "Tumbado boca arriba con el brazo en el suelo, sujeta una kettlebell boca abajo por el asa, con la bola hacia el techo. Aprieta fuerte el asa y empuja recto hacia arriba sin dejar que se incline, y baja hasta que el codo toque el suelo. Cambia de brazo a mitad de tiempo.",
+  "zh": "仰卧，上臂贴地，倒握壶铃把手，铃身朝向天花板。用力握紧把手，垂直向上推起且不让壶铃倾倒，再下放至肘部触地。时间过半时换手。",
+  "hi": "पीठ के बल लेटें, ऊपरी बाँह ज़मीन पर, केटलबेल को हैंडल से उल्टा पकड़ें ताकि बेल छत की ओर हो। हैंडल कसकर पकड़ें और बेल को झुकने दिए बिना सीधा ऊपर धकेलें, फिर कोहनी ज़मीन छूने तक नीचे लाएँ। आधे समय पर बाँह बदलें।",
+  "ar": "استلقِ على ظهرك والعضد على الأرض، وأمسك كيتلبل مقلوبة من مقبضها والكرة نحو السقف. اضغط على المقبض بقوة وادفع مباشرة للأعلى دون أن تميل، ثم أنزلها حتى يلمس المرفق الأرض. بدّل الذراع في منتصف الوقت."
  },
  "Kettlebell Bottoms-Up Press": {
   "ar": "أمسك الكيتلبل مقلوبًا من المقبض والكرة للأعلى والرسغ مستقيم والمرفق قريب من الجسم. ادفعه فوق الرأس متوازنًا ثم أنزله. بدّل الجهة في المنتصف.",
@@ -1822,6 +1894,14 @@
   "fr": "Soulever la kettlebell du sol jusqu'à la position debout, puis la tirer le long du corps jusqu'à la poitrine, coudes hauts, épaules basses. Redescendre et recommencer.",
   "hi": "केटलबेल को ज़मीन से डेडलिफ़्ट करके खड़े हों, फिर उसे शरीर के साथ छाती तक खींचें, कोहनियाँ ऊँची, कंधे नीचे। नीचे लाएँ और दोहराएँ।",
   "zh": "将壶铃从地面硬拉至站立，再沿身体上拉至胸部高度，肘部抬高、肩膀下沉。放下后重复。"
+ },
+ "Kettlebell Double Bent-Over Row": {
+  "en": "Hold a kettlebell in each hand, hinge forward with a flat back and soft knees, arms hanging. Row both kettlebells to the hips by driving the elbows back, squeeze the shoulder blades, then lower under control.",
+  "fr": "Une kettlebell dans chaque main, buste penché en avant dos plat, genoux souples, bras pendants. Tirer les deux kettlebells vers les hanches en ramenant les coudes en arrière, serrer les omoplates, puis redescendre en contrôle.",
+  "es": "Con una kettlebell en cada mano, inclínate hacia delante con la espalda recta y las rodillas flexionadas, brazos colgando. Rema ambas kettlebells hacia la cadera llevando los codos atrás, junta las escápulas y baja con control.",
+  "zh": "双手各持一只壶铃，背部平直、膝盖微屈地俯身，手臂下垂。肘部向后带动，将两只壶铃划向髋部，夹紧肩胛骨，再有控制地放下。",
+  "hi": "हर हाथ में केटलबेल, पीठ सपाट और घुटने ढीले रखकर आगे झुकें, बाँहें लटकी हुई। कोहनियाँ पीछे ले जाकर दोनों केटलबेल कूल्हों तक खींचें, कंधे की हड्डियाँ दबाएँ, फिर नियंत्रण से नीचे लाएँ।",
+  "ar": "كيتلبل في كل يد، انحنِ للأمام بظهر مستقيم وركبتين مرنتين والذراعان متدليتان. اسحب الكيتلبلين نحو الوركين بدفع المرفقين للخلف، واضغط لوحي الكتف، ثم أنزلهما بتحكم."
  },
  "Kettlebell Fast Backward Running": {
   "ar": "ممسكًا كيتلبل خفيفًا عند الصدر، اركض للخلف بخطوات قصيرة سريعة مع النظر خلفك. فقط في مكان خالٍ.",
@@ -2015,6 +2095,14 @@
   "hi": "प्लैंक में केटलबेल बगल में, हाथ-पैरों से बगल में चलें और केटलबेल को खींचते या आगे बढ़ाते रहें, कूल्हे स्थिर। फिर दूसरी ओर लौटें।",
   "zh": "平板撑，壶铃在身旁，手脚向侧面移动，同时拖动或传递壶铃，髋部稳定。再向另一侧返回。"
  },
+ "Kettlebell Push-Up": {
+  "en": "Get into a push-up position with one hand on the handle of an upright kettlebell and the other on the floor. Lower the chest between the hands with a tight core, push back up, and switch hands halfway.",
+  "fr": "En position de pompe, une main sur la poignée d'une kettlebell posée debout et l'autre au sol. Descendre la poitrine entre les mains, gainage serré, remonter, et changer de main à mi-temps.",
+  "es": "En posición de flexión, con una mano en el asa de una kettlebell en pie y la otra en el suelo. Baja el pecho entre las manos con el abdomen firme, vuelve a subir y cambia de mano a mitad de tiempo.",
+  "zh": "俯卧撑姿势，一只手握住直立壶铃的把手，另一只手撑地。收紧核心，胸部下降到两手之间，再推起，时间过半时换手。",
+  "hi": "पुश-अप स्थिति में आएँ, एक हाथ खड़ी केटलबेल के हैंडल पर और दूसरा ज़मीन पर। कोर कसकर छाती को हाथों के बीच नीचे लाएँ, ऊपर धकेलें और आधे समय पर हाथ बदलें।",
+  "ar": "اتخذ وضعية الضغط بيد على مقبض كيتلبل قائمة والأخرى على الأرض. أنزل صدرك بين اليدين مع شدّ البطن، ثم ادفع للأعلى، وبدّل اليد في منتصف الوقت."
+ },
  "Kettlebell Renegade Row": {
   "ar": "في وضعية اللوح واليدان على كيتلبلين والقدمان متباعدتان. اسحب واحدًا نحو الورك دون لفّ، ضعه ثم اسحب الآخر.",
   "en": "In a plank with hands on two kettlebells, feet wide. Row one kettlebell to the hip without twisting, put it down, then row the other.",
@@ -2086,6 +2174,14 @@
   "fr": "Un swing à une main : basculer, envoyer la kettlebell en arrière, puis projeter les hanches pour la monter à hauteur de poitrine. Changer de main à mi-temps.",
   "hi": "एक हाथ से केटलबेल स्विंग: झुकें, केटलबेल पीछे ले जाएँ, फिर कूल्हे आगे धकेलकर छाती तक झुलाएँ। आधे समय पर हाथ बदलें।",
   "zh": "单手壶铃摆荡：以髋为轴后甩壶铃，再快速顶髋荡到胸部高度。中途换手。"
+ },
+ "Kettlebell Snatch": {
+  "en": "Hike the kettlebell back between the legs, snap the hips forward and let it float up close to the body. Punch the hand through at the top so the bell lands softly on the forearm with the arm locked overhead, then drop it back into the next swing. Switch arms halfway.",
+  "fr": "Envoyer la kettlebell entre les jambes, projeter les hanches et la laisser monter près du corps. En haut, passer la main dessous pour qu'elle se pose en douceur sur l'avant-bras, bras verrouillé au-dessus de la tête, puis la laisser redescendre dans le swing suivant. Changer de bras à mi-temps.",
+  "es": "Lleva la kettlebell atrás entre las piernas, proyecta la cadera y déjala subir cerca del cuerpo. Arriba, mete la mano para que se apoye suave en el antebrazo con el brazo bloqueado sobre la cabeza, y déjala bajar al siguiente balanceo. Cambia de brazo a mitad de tiempo.",
+  "zh": "将壶铃向后甩到两腿之间，快速顶髋，让壶铃贴近身体向上飘起。顶端时手向上穿过，使壶铃轻落在前臂上、手臂在头顶锁定，再让它落回下一次摆动。时间过半时换手。",
+  "hi": "केटलबेल को पैरों के बीच पीछे ले जाएँ, कूल्हे तेज़ी से आगे करें और उसे शरीर के पास ऊपर उठने दें। ऊपर हाथ अंदर से निकालें ताकि बेल अग्रबाहु पर धीरे से टिके और बाँह सिर के ऊपर लॉक हो, फिर अगले स्विंग में नीचे आने दें। आधे समय पर बाँह बदलें।",
+  "ar": "أرجع الكيتلبل بين الساقين، وادفع الوركين للأمام بسرعة ودعها ترتفع قريبة من الجسم. في الأعلى أدخل يدك تحتها لتستقر بلطف على الساعد والذراع مقفلة فوق الرأس، ثم دعها تنزل إلى الأرجحة التالية. بدّل الذراع في منتصف الوقت."
  },
  "Kettlebell Squat Clean": {
   "ar": "من بين القدمين اسحب الكيتلبل قريبًا من الجسم واستقبله في وضعية الرف مع النزول في قرفصاء ثم انهض. مرفقان سريعان.",
@@ -2919,6 +3015,14 @@
   "hi": "एंकर की ओर पीछे झुकें। एक बाँह से खींचें जबकि दूसरी सीधी बगल में खुले, फिर लौटें और बदलें।",
   "zh": "面向锚点，身体后倾。一只手臂拉，另一只手臂伸直向侧面打开，返回后换边。"
  },
+ "Suspensions Arm Bar Stretch": {
+  "en": "Stand facing away holding one strap in each hand, arms straight out to the sides with tension on the straps. Bring one straight arm across the front of the body and step forward until the back of that shoulder stretches. Switch sides halfway.",
+  "fr": "Debout dos à l'ancrage, une sangle dans chaque main, bras tendus sur les côtés, sangles en tension. Amener un bras tendu devant le corps et avancer jusqu'à sentir l'étirement à l'arrière de cette épaule. Changer de côté à mi-temps.",
+  "es": "De pie de espaldas al anclaje, una correa en cada mano y los brazos estirados a los lados con tensión. Cruza un brazo estirado por delante del cuerpo y avanza hasta notar el estiramiento en la parte trasera de ese hombro. Cambia de lado a mitad de tiempo.",
+  "zh": "背对锚点站立，双手各握一根悬挂带，双臂向两侧伸直并保持张力。将一只伸直的手臂横过身体前方，向前迈步直到该侧肩后部有拉伸感。时间过半时换边。",
+  "hi": "एंकर की ओर पीठ करके खड़े हों, हर हाथ में एक स्ट्रैप, बाँहें बगल में सीधी और स्ट्रैप्स में तनाव। एक सीधी बाँह शरीर के आगे से पार ले जाएँ और आगे बढ़ें जब तक उस कंधे के पीछे खिंचाव न लगे। आधे समय पर तरफ़ बदलें।",
+  "ar": "قف وظهرك إلى نقطة التثبيت وحزام في كل يد والذراعان ممدودتان جانبًا مع شدّ الأحزمة. مرّر ذراعًا ممدودة أمام الجسم وتقدّم حتى تشعر بتمدد خلف ذلك الكتف. بدّل الجهة في منتصف الوقت."
+ },
  "Suspensions Assisted Pistol Squat": {
   "ar": "مواجهًا نقطة التثبيت ممسكًا المقبضين وواقفًا على ساق واحدة والأخرى ممدودة للأمام. انزل في قرفصاء على ساق واحدة مستعينًا بالذراعين والركبة مستقيمة ثم انهض. بدّل في المنتصف.",
   "en": "Facing the anchor, holding the handles, stand on one leg with the other out in front. Squat down on one leg using the arms for help, knee aligned, and stand. Switch legs halfway.",
@@ -2942,6 +3046,22 @@
   "fr": "Pieds dans les sangles, mains au sol en planche. Faire une pompe, puis ramener les deux genoux vers la poitrine, tendre de nouveau les jambes et recommencer.",
   "hi": "पैर स्ट्रैप के फ़ुट क्रेडल में रखें, हाथ ज़मीन पर प्लैंक में। एक पुश-अप करें, फिर दोनों घुटनों को छाती की ओर खींचें, पैर फिर सीधे करें और दोहराएँ।",
   "zh": "双脚放入悬挂带脚套，双手撑地成平板。做一个俯卧撑，然后把双膝收向胸口，再伸直双腿，重复。"
+ },
+ "Suspensions Back and Hamstring Stretch": {
+  "en": "Face the anchor holding the handles. Sit the hips back and let the arms straighten so you lean away from the straps, knees slightly bent. Squeeze the ears between the arms to stretch the back and the hamstrings.",
+  "fr": "Face à l'ancrage, poignées en main. Reculer les hanches et laisser les bras se tendre pour se pencher en arrière, genoux légèrement fléchis. Serrer les oreilles entre les bras pour étirer le dos et l'arrière des cuisses.",
+  "es": "De frente al anclaje con las asas en las manos. Lleva la cadera atrás y deja que los brazos se estiren para alejarte de las correas, con las rodillas un poco flexionadas. Lleva las orejas entre los brazos para estirar la espalda y los isquiotibiales.",
+  "zh": "面向锚点握住把手。臀部向后坐，让手臂伸直，身体向后远离悬挂带，膝盖微屈。双臂夹住耳朵，拉伸背部和大腿后侧。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें। कूल्हे पीछे ले जाएँ और बाँहें सीधी होने दें ताकि स्ट्रैप्स से दूर झुकें, घुटने हल्के मुड़े। पीठ और जाँघ के पीछे खिंचाव के लिए कानों को बाँहों के बीच दबाएँ।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين. ادفع الوركين للخلف ودع الذراعين تستقيمان لتميل بعيدًا عن الأحزمة والركبتان مثنيتان قليلًا. ضمّ الأذنين بين الذراعين لتمديد الظهر وأوتار الركبة."
+ },
+ "Suspensions Behind-the-Back Shoulder Stretch": {
+  "en": "Stand tall facing away with a strap hanging behind you. Grab it with one hand behind the head and the other behind the lower back, then walk the hands closer along the strap until the shoulders stretch. Keep the top elbow back and switch arms halfway.",
+  "fr": "Debout bien droit, dos à l'ancrage, une sangle pendant derrière soi. La saisir d'une main derrière la tête et de l'autre derrière le bas du dos, puis rapprocher les mains le long de la sangle jusqu'à sentir l'étirement des épaules. Garder le coude du haut en arrière et inverser les bras à mi-temps.",
+  "es": "De pie y erguido, de espaldas al anclaje, con una correa colgando detrás. Agárrala con una mano detrás de la cabeza y la otra detrás de la zona lumbar, y acerca las manos por la correa hasta notar el estiramiento en los hombros. Mantén el codo de arriba atrás y cambia de brazos a mitad de tiempo.",
+  "zh": "背对锚点挺直站立，一根悬挂带垂在身后。一只手在头后、另一只手在下背后握住带子，沿带子让双手逐渐靠近，直到肩部有拉伸感。上方肘部保持向后，时间过半时交换手臂。",
+  "hi": "एंकर की ओर पीठ करके सीधे खड़े हों, एक स्ट्रैप पीछे लटका हो। उसे एक हाथ से सिर के पीछे और दूसरे से कमर के पीछे पकड़ें, फिर हाथों को स्ट्रैप पर पास लाएँ जब तक कंधों में खिंचाव न लगे। ऊपर की कोहनी पीछे रखें और आधे समय पर बाँहें बदलें।",
+  "ar": "قف مستقيمًا وظهرك إلى نقطة التثبيت وحزام متدلٍّ خلفك. أمسكه بيد خلف الرأس والأخرى خلف أسفل الظهر، ثم قرّب اليدين على الحزام حتى تشعر بتمدد الكتفين. أبقِ المرفق العلوي للخلف وبدّل الذراعين في منتصف الوقت."
  },
  "Suspensions Bicycle Crunch": {
   "ar": "على الظهر والقدمان في الأحزمة (أو ممسكًا المقبضين خلف الرأس). اجلب ركبة نحو المرفق المقابل بينما تمتد الساق الأخرى ثم بدّل.",
@@ -3063,6 +3183,14 @@
   "hi": "एंकर की ओर पीठ, सीधी बाँहों से हैंडल पकड़ें। आगे झुकें और बाँहें सिर के ऊपर उठने दें, कूल्हे अंदर, पीठ सपाट, फिर शुरुआत में लौटें।",
   "zh": "背对锚点，直臂握把手。身体前倾，让手臂升到头顶上方，收紧骨盆，背部平直，再拉回起点。"
  },
+ "Suspensions Feet-Elevated Row": {
+  "en": "Lie under the straps holding the handles, heels on a chair so the body is almost horizontal. Keep the body straight from head to heels and pull the chest up to the hands, then lower slowly.",
+  "fr": "Allongé sous les sangles, poignées en main, talons posés sur une chaise pour que le corps soit presque horizontal. Corps gainé de la tête aux talons, tirer la poitrine jusqu'aux mains, puis redescendre lentement.",
+  "es": "Tumbado bajo las correas con las asas en las manos y los talones sobre una silla, con el cuerpo casi horizontal. Mantén el cuerpo recto de la cabeza a los talones, lleva el pecho hasta las manos y baja despacio.",
+  "zh": "躺在悬挂带下方握住把手，脚跟放在椅子上，使身体接近水平。从头到脚跟保持一条直线，把胸部拉向双手，再缓慢放下。",
+  "hi": "स्ट्रैप्स के नीचे लेटकर हैंडल पकड़ें, एड़ियाँ कुर्सी पर ताकि शरीर लगभग क्षैतिज हो। सिर से एड़ी तक शरीर सीधा रखें, छाती को हाथों तक खींचें, फिर धीरे से नीचे जाएँ।",
+  "ar": "استلقِ تحت الأحزمة ممسكًا بالمقبضين والكعبان على كرسي ليكون الجسم شبه أفقي. حافظ على استقامة الجسم من الرأس إلى الكعبين واسحب صدرك إلى يديك، ثم انزل ببطء."
+ },
  "Suspensions Forward and Backward Lunges": {
   "ar": "مواجهًا نقطة التثبيت ممسكًا المقبضين والأحزمة مشدودة. بالساق نفسها نفّذ طعنة أمامية ثم خلفية. بدّل الساق في المنتصف.",
   "en": "Facing the anchor, holding the handles with straps taut. With the same leg, step forward into a lunge, then back into a reverse lunge. Switch legs halfway.",
@@ -3078,6 +3206,14 @@
   "fr": "Sur le dos, talons dans les sangles sous le point d'ancrage. Monter le bassin en serrant les fessiers, côtes rentrées, puis redescendre.",
   "hi": "पीठ के बल, एड़ियाँ एंकर के नीचे फ़ुट क्रेडल में। नितंब कसते हुए कूल्हे ऊपर उठाएँ, पसलियाँ अंदर, फिर नीचे।",
   "zh": "仰卧，脚跟套在锚点下方的脚托中。抬起臀部，夹紧臀肌，收肋，再放下。"
+ },
+ "Suspensions Golf Stretch": {
+  "en": "Face the anchor holding the handles with a slight bend in the knees. Keep one arm in place and reach the other up and slightly behind you, rotating the torso and looking the same way. Keep the knees pointing forward and switch sides halfway.",
+  "fr": "Face à l'ancrage, poignées en main, genoux légèrement fléchis. Garder un bras en place et tendre l'autre vers le haut et un peu en arrière en tournant le buste, le regard suit. Garder les genoux vers l'avant et changer de côté à mi-temps.",
+  "es": "De frente al anclaje con las asas y las rodillas un poco flexionadas. Deja un brazo en su sitio y estira el otro hacia arriba y algo atrás, girando el tronco y mirando hacia ese lado. Mantén las rodillas al frente y cambia de lado a mitad de tiempo.",
+  "zh": "面向锚点握住把手，膝盖微屈。一只手臂保持不动，另一只手臂向上并略向后伸展，同时旋转躯干，目光随之。膝盖保持朝前，时间过半时换边。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें, घुटने हल्के मुड़े। एक बाँह वहीं रखें और दूसरी ऊपर व थोड़ा पीछे फैलाएँ, धड़ घुमाएँ और उसी ओर देखें। घुटने आगे की ओर रखें और आधे समय पर तरफ़ बदलें।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين والركبتان مثنيتان قليلًا. أبقِ ذراعًا مكانها ومدّ الأخرى لأعلى وقليلًا للخلف مع تدوير الجذع والنظر في الاتجاه نفسه. أبقِ الركبتين للأمام وبدّل الجهة في منتصف الوقت."
  },
  "Suspensions Hamstring Curl": {
   "ar": "على الظهر والكعبان في حاملات الأحزمة. ارفع الحوض ثم اسحب الكعبين نحو المؤخرة مع إبقاء الحوض مرتفعًا ثم افرد الساقين مجددًا.",
@@ -3110,6 +3246,14 @@
   "zh": "背对锚点单膝跪地，双臂伸直举过头顶握住把手。髋部前推、身体向上延展，直到后侧髋部前方有拉伸感。时间过半时换边。",
   "hi": "एंकर की ओर पीठ करके एक घुटने पर बैठें, सीधी बाहें सिर के ऊपर रखकर हैंडल पकड़ें। कूल्हे आगे करें और ऊपर की ओर खिंचें जब तक पीछे वाले कूल्हे के आगे खिंचाव न लगे। आधे समय पर तरफ़ बदलें।",
   "ar": "اجثُ على ركبة واحدة وظهرك إلى نقطة التثبيت، ممسكًا بالمقبضين بذراعين ممدودتين فوق رأسك. ادفع وركيك للأمام وتمدّد لأعلى حتى تشعر بالتمدد في مقدمة الورك الخلفي. بدّل الجهة في منتصف الوقت."
+ },
+ "Suspensions Hip Flexor and Chest Stretch": {
+  "en": "Stand facing away holding one strap in each hand and walk forward until the straps are tight. Reach one arm to the ceiling and the other toward the floor, then kneel on the knee of the raised-arm side. Brace the abs and adjust until the front of the thigh and the chest stretch. Switch sides halfway.",
+  "fr": "Debout dos à l'ancrage, une sangle dans chaque main, avancer jusqu'à mettre les sangles en tension. Tendre un bras vers le plafond et l'autre vers le sol, puis poser au sol le genou du côté du bras levé. Gainer les abdos et ajuster jusqu'à sentir l'étirement à l'avant de la cuisse et dans la poitrine. Changer de côté à mi-temps.",
+  "es": "De pie de espaldas al anclaje, una correa en cada mano, avanza hasta tensar las correas. Estira un brazo hacia el techo y el otro hacia el suelo, y apoya en el suelo la rodilla del lado del brazo levantado. Activa el abdomen y ajusta hasta notar la parte delantera del muslo y el pecho. Cambia de lado a mitad de tiempo.",
+  "zh": "背对锚点站立，双手各握一根悬挂带，向前走直到带子绷紧。一只手伸向天花板，另一只手伸向地面，然后让举手一侧的膝盖跪地。收紧腹部，调整位置直到大腿前侧和胸部有拉伸感。时间过半时换边。",
+  "hi": "एंकर की ओर पीठ करके हर हाथ में एक स्ट्रैप पकड़ें और स्ट्रैप्स तनने तक आगे बढ़ें। एक बाँह छत की ओर और दूसरी ज़मीन की ओर फैलाएँ, फिर उठी बाँह वाली तरफ़ का घुटना ज़मीन पर रखें। पेट कसें और तब तक समायोजित करें जब तक जाँघ के आगे और छाती में खिंचाव न लगे। आधे समय पर तरफ़ बदलें।",
+  "ar": "قف وظهرك إلى نقطة التثبيت وحزام في كل يد، وتقدّم حتى يشتد الحزامان. مدّ ذراعًا نحو السقف والأخرى نحو الأرض، ثم اجثُ على ركبة جهة الذراع المرفوعة. شدّ البطن واضبط وضعك حتى تشعر بتمدد مقدمة الفخذ والصدر. بدّل الجهة في منتصف الوقت."
  },
  "Suspensions Hip Hinge": {
   "ar": "أمسك المقبضين بذراعين ممدودتين أمامك. ادفع وركيك للخلف مع ظهر مستقيم وأنت تميل للأمام، ثم انتصب واقفًا بشدّ عضلات الأرداف.",
@@ -3231,6 +3375,22 @@
   "hi": "एंकर की ओर, स्ट्रैप लंबे, नीचे बैठें या पीछे झुकें। हैंडल निचली पसलियों तक खींचें, कोहनियाँ शरीर के पास, फिर धीरे लौटें।",
   "zh": "面向锚点，带子调长，低位坐下或后倾。将把手拉向下肋，肘部贴近身体，再慢慢返回。"
  },
+ "Suspensions Lower Torso Stretch": {
+  "en": "Face the anchor holding the handles and bend at the waist, pushing the hips back so you hang slightly on the straps. Turn to one side, keeping that leg straight and letting the other bend, until the torso, hip and hamstring stretch. Switch sides halfway.",
+  "fr": "Face à l'ancrage, poignées en main, se plier à la taille en reculant les hanches pour se suspendre un peu aux sangles. Tourner d'un côté, jambe de ce côté tendue et l'autre fléchie, jusqu'à sentir l'étirement du buste, de la hanche et de l'arrière de la cuisse. Changer de côté à mi-temps.",
+  "es": "De frente al anclaje con las asas, flexiónate por la cintura llevando la cadera atrás para colgarte un poco de las correas. Gira hacia un lado con esa pierna estirada y la otra flexionada, hasta notar el tronco, la cadera y el isquiotibial. Cambia de lado a mitad de tiempo.",
+  "zh": "面向锚点握住把手，弯腰向后推髋，身体略微挂在悬挂带上。转向一侧，该侧腿伸直、另一侧腿弯曲，直到躯干、髋部和大腿后侧有拉伸感。时间过半时换边。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें और कमर से झुकें, कूल्हे पीछे ताकि स्ट्रैप्स पर थोड़ा लटकें। एक तरफ़ मुड़ें, उस तरफ़ का पैर सीधा और दूसरा मुड़ा, जब तक धड़, कूल्हे और जाँघ के पीछे खिंचाव न लगे। आधे समय पर तरफ़ बदलें।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين وانحنِ من الخصر دافعًا الوركين للخلف لتتعلق قليلًا بالأحزمة. استدر إلى جهة مع إبقاء ساقها ممدودة وثني الأخرى، حتى تشعر بتمدد الجذع والورك وخلف الفخذ. بدّل الجهة في منتصف الوقت."
+ },
+ "Suspensions Lunge and Rotate Stretch": {
+  "en": "Face away from the anchor holding the handles, arms straight in front. Step forward and drop the back knee toward the floor, then rotate the arms and torso toward the front leg and hold for a second or two. Push back up and alternate sides.",
+  "fr": "Dos à l'ancrage, poignées en main, bras tendus devant soi. Faire un pas en avant et descendre le genou arrière vers le sol, puis tourner les bras et le buste vers la jambe avant et tenir une ou deux secondes. Remonter et alterner les côtés.",
+  "es": "De espaldas al anclaje con las asas y los brazos estirados al frente. Da un paso adelante y baja la rodilla de atrás hacia el suelo, luego gira los brazos y el tronco hacia la pierna delantera y mantén uno o dos segundos. Vuelve a subir y alterna los lados.",
+  "zh": "背对锚点握住把手，双臂向前伸直。向前迈一步，后膝向地面下沉，然后将手臂和躯干转向前腿，保持一两秒。推起还原，左右交替。",
+  "hi": "एंकर की ओर पीठ करके हैंडल पकड़ें, बाँहें सामने सीधी। आगे कदम रखें और पीछे का घुटना ज़मीन की ओर लाएँ, फिर बाँहें और धड़ आगे वाले पैर की ओर घुमाएँ और एक-दो सेकंड रुकें। ऊपर धकेलें और तरफ़ बदलें।",
+  "ar": "قف وظهرك إلى نقطة التثبيت ممسكًا بالمقبضين والذراعان ممدودتان أمامك. تقدّم خطوة وأنزل الركبة الخلفية نحو الأرض، ثم دوّر الذراعين والجذع نحو الساق الأمامية واثبت ثانية أو ثانيتين. ادفع للأعلى وبدّل الجهة."
+ },
  "Suspensions Lunge to T Fly": {
   "ar": "مواجهًا نقطة التثبيت ممسكًا المقبضين. نفّذ طعنة خلفية والذراعان أمامك ثم انهض فاتحًا الذراعين على شكل T. بدّل الساقين.",
   "en": "Facing the anchor, holding the handles. Step back into a lunge with arms in front, then stand while opening the arms into a T. Alternate legs.",
@@ -3294,6 +3454,14 @@
   "fr": "Pieds dans les sangles, mains au sol. Monter les hanches haut en V, puis plier les coudes pour descendre la tête entre les mains et repousser.",
   "hi": "पैर स्ट्रैप में, हाथ ज़मीन पर। कूल्हे ऊँचे उठाकर V बनाएँ, फिर कोहनियाँ मोड़कर सिर हाथों के बीच नीचे लाएँ और ऊपर धकेलें।",
   "zh": "双脚套在带子里，双手撑地。臀部高高抬起成倒V，再屈肘让头部降到双手之间，再推起。"
+ },
+ "Suspensions Power Row": {
+  "en": "Hold one handle with one arm, feet together, and lean back with the torso turned open, free arm reaching toward the floor. Pull explosively while rotating the chest back toward the anchor and reach the free arm to the strap. Switch arms halfway.",
+  "fr": "Une poignée dans une main, pieds joints, se pencher en arrière buste ouvert, bras libre tendu vers le sol. Tirer de façon explosive en tournant la poitrine vers l'ancrage et amener le bras libre vers la sangle. Changer de bras à mi-temps.",
+  "es": "Sujeta un asa con un brazo, pies juntos, e inclínate atrás con el torso girado y el brazo libre hacia el suelo. Tira de forma explosiva girando el pecho hacia el anclaje y lleva el brazo libre hacia la correa. Cambia de brazo a mitad de tiempo.",
+  "zh": "单手握住一个把手，双脚并拢，身体后倾并向外转开，另一只手伸向地面。爆发式拉起，同时将胸部转回面向锚点，空手伸向悬挂带。时间过半时换手。",
+  "hi": "एक हाथ से एक हैंडल पकड़ें, पैर साथ, धड़ खुला घुमाकर पीछे झुकें, खाली हाथ ज़मीन की ओर। विस्फोटक रूप से खींचें और छाती को एंकर की ओर घुमाएँ, खाली हाथ स्ट्रैप की ओर ले जाएँ। आधे समय पर बाँह बदलें।",
+  "ar": "أمسك مقبضًا واحدًا بيد واحدة والقدمان متلاصقتان، ومِل للخلف والجذع مفتوح والذراع الحرة نحو الأرض. اسحب بقوة انفجارية مع تدوير الصدر نحو نقطة التثبيت ومدّ الذراع الحرة نحو الحزام. بدّل الذراع في منتصف الوقت."
  },
  "Suspensions Prone Iron Cross": {
   "en": "Face away from the anchor with the handles against your chest and lean forward in a plank. Lower your body as you open the arms out wide into a cross, then bring the hands back to your chest.",
@@ -3463,6 +3631,14 @@
   "hi": "हैंडल पकड़कर स्क्वाट करें, हाथ ज़मीन पर रखें, पीछे कदम रखकर प्लैंक, फिर वापस आकर खड़े हों, सब धीरे और नियंत्रण से।",
   "zh": "握把手下蹲，双手撑地，双脚后退成平板，再收回站起，全程缓慢受控。"
  },
+ "Suspensions Spider Stretch": {
+  "en": "Start on hands and knees facing away from the anchor and place one foot in both foot cradles. Extend that leg back and step the free foot forward just outside the hand on the same side, holding a strong plank. Squeeze the glute of the back leg and switch sides halfway.",
+  "fr": "À quatre pattes, dos à l'ancrage, placer un pied dans les deux repose-pieds. Allonger cette jambe derrière soi et avancer le pied libre juste à l'extérieur de la main du même côté, en tenant un gainage solide. Serrer le fessier de la jambe arrière et changer de côté à mi-temps.",
+  "es": "A cuatro patas, de espaldas al anclaje, coloca un pie en ambas cunas. Estira esa pierna atrás y lleva el pie libre adelante, justo por fuera de la mano del mismo lado, manteniendo una plancha firme. Aprieta el glúteo de la pierna de atrás y cambia de lado a mitad de tiempo.",
+  "zh": "背对锚点四肢着地，将一只脚放入两个脚托中。向后伸直这条腿，另一只脚向前迈到同侧手的外侧，保持稳固的平板姿势。夹紧后腿臀部，时间过半时换边。",
+  "hi": "एंकर की ओर पीठ करके हाथों और घुटनों पर आएँ और एक पैर दोनों फ़ुट क्रेडल में रखें। उस पैर को पीछे फैलाएँ और खाली पैर को उसी तरफ़ के हाथ के ठीक बाहर आगे रखें, मज़बूत प्लैंक बनाए रखें। पीछे वाले पैर का नितंब कसें और आधे समय पर तरफ़ बदलें।",
+  "ar": "ابدأ على اليدين والركبتين وظهرك إلى نقطة التثبيت وضع قدمًا واحدة في مسندي القدمين. مدّ تلك الساق للخلف وقدّم القدم الحرة إلى خارج اليد في الجهة نفسها مع الحفاظ على بلانك متين. اضغط عضلة مؤخرة الساق الخلفية وبدّل الجهة في منتصف الوقت."
+ },
  "Suspensions Split Fly": {
   "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان أمامك. افتح الذراعين قطريًا واحدة للأعلى وأخرى للأسفل مع شد لوحي الكتف ثم عُد. بدّل القطر.",
   "en": "Facing the anchor, lean back with arms in front. Open the arms diagonally, one up and one down, squeezing the shoulder blades, then return. Alternate the diagonal.",
@@ -3543,6 +3719,14 @@
   "hi": "एंकर की ओर हैंडल पकड़कर। स्क्वाट करें, खड़े हों, फिर अगले स्क्वाट से पहले पंजों पर उठें।",
   "zh": "面向锚点握把手。下蹲、站起，在顶部踮起脚尖，再进行下一次。"
  },
+ "Suspensions Squat and Rotate Stretch": {
+  "en": "Face the anchor holding the handles and squat down. As you stand back up, rotate and reach one arm behind you and up toward the sky as far as you can, hold for a second or two, then return. Alternate sides on each rep.",
+  "fr": "Face à l'ancrage, poignées en main, descendre en squat. En remontant, tourner le buste et tendre un bras derrière soi, vers le ciel, le plus loin possible, tenir une ou deux secondes, puis revenir. Alterner les côtés à chaque répétition.",
+  "es": "De frente al anclaje con las asas, baja en sentadilla. Al subir, gira y estira un brazo hacia atrás y hacia el cielo todo lo que puedas, mantén uno o dos segundos y vuelve. Alterna los lados en cada repetición.",
+  "zh": "面向锚点握住把手下蹲。起身时旋转躯干，一只手臂尽量向后上方伸向天空，保持一两秒后还原。每次重复交替左右。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें और स्क्वाट में नीचे जाएँ। ऊपर आते हुए घूमें और एक बाँह जितना हो सके पीछे और ऊपर आसमान की ओर फैलाएँ, एक-दो सेकंड रुकें, फिर लौटें। हर दोहराव पर तरफ़ बदलें।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين وانزل في قرفصاء. عند الصعود استدر ومدّ ذراعًا خلفك ونحو السماء قدر استطاعتك، اثبت ثانية أو ثانيتين ثم عُد. بدّل الجهة في كل تكرار."
+ },
  "Suspensions Squat to Row": {
   "ar": "مواجهًا نقطة التثبيت ممسكًا المقبضين. انزل في قرفصاء والذراعان مفرودتان ثم انهض ساحبًا المقبضين نحو الأضلاع.",
   "en": "Facing the anchor, holding the handles. Squat down with arms extended, then stand up while rowing the handles to the ribs.",
@@ -3591,6 +3775,14 @@
   "hi": "एंकर की ओर पीठ, हाथ हैंडल में छाती की ऊँचाई पर, आगे झुकें। कोहनियाँ मोड़कर छाती हाथों के बीच लाएँ, फिर वापस धकेलें। ज़्यादा झुकाव कठिन।",
   "zh": "背对锚点，双手握把手在胸部高度，身体前倾。屈肘使胸部在双手间下降，再推回。越倾斜越难。"
  },
+ "Suspensions Standing Reach and Rotate Stretch": {
+  "en": "Face the anchor holding the handles. Rotate to one side while reaching both arms overhead, then slowly lower the outside arm until it is about perpendicular to the arm still reaching up. Feel the stretch in the upper back, chest and front of the shoulders, and switch sides halfway.",
+  "fr": "Face à l'ancrage, poignées en main. Tourner d'un côté en tendant les deux bras au-dessus de la tête, puis descendre lentement le bras extérieur jusqu'à ce qu'il soit à peu près perpendiculaire au bras resté en haut. Sentir l'étirement dans le haut du dos, la poitrine et l'avant des épaules, et changer de côté à mi-temps.",
+  "es": "De frente al anclaje con las asas. Gira hacia un lado estirando ambos brazos sobre la cabeza y baja despacio el brazo exterior hasta dejarlo casi perpendicular al que sigue arriba. Nota el estiramiento en la parte alta de la espalda, el pecho y la parte delantera de los hombros, y cambia de lado a mitad de tiempo.",
+  "zh": "面向锚点握住把手。转向一侧，双臂举过头顶，然后缓慢放下外侧手臂，直到它与仍向上伸展的手臂大致垂直。感受上背、胸部和肩前侧的拉伸，时间过半时换边。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें। एक तरफ़ घूमते हुए दोनों बाँहें सिर के ऊपर फैलाएँ, फिर बाहर वाली बाँह धीरे से नीचे लाएँ जब तक वह ऊपर उठी बाँह से लगभग लंबवत न हो। ऊपरी पीठ, छाती और कंधों के आगे खिंचाव महसूस करें और आधे समय पर तरफ़ बदलें।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين. استدر إلى جهة مع مدّ الذراعين فوق الرأس، ثم أنزل الذراع الخارجية ببطء حتى تصبح عمودية تقريبًا على الذراع التي ما زالت مرفوعة. اشعر بالتمدد في أعلى الظهر والصدر ومقدمة الكتفين، وبدّل الجهة في منتصف الوقت."
+ },
  "Suspensions Standing Superman": {
   "ar": "ظهرك لنقطة التثبيت والذراعان مفرودتان في المقبضين وواقفًا على ساق واحدة. مِل للأمام تاركًا الذراعين ترتفعان فوق الرأس والساق الحرة ترتفع خلفك ثم عُد. بدّل في المنتصف.",
   "en": "Facing away from the anchor, arms straight in the handles, stand on one leg. Lean forward letting the arms rise overhead while the free leg lifts behind, then come back up. Switch legs halfway.",
@@ -3623,6 +3815,14 @@
   "hi": "एंकर की ओर, बाँहें आगे सीधी रखकर पीछे झुकें। बाँहें बगल में T आकार में खोलें, कंधे की हड्डियाँ कसें, फिर धीरे लौटें।",
   "zh": "面向锚点，身体后倾，双臂前伸。双臂向两侧打开成T形，夹紧肩胛骨，再慢慢返回。"
  },
+ "Suspensions Thoracic Spine Stretch": {
+  "en": "Stand sideways to the anchor holding one handle and lean away with the body straight like a board. Rotate the torso until the shoulders face forward, then release the outside arm and reach it away in the direction of the rotation. Switch sides halfway.",
+  "fr": "De profil par rapport à l'ancrage, une poignée en main, se pencher en éloignant le corps, droit comme une planche. Tourner le buste jusqu'à ce que les épaules regardent devant, puis lâcher le bras extérieur et le tendre loin dans le sens de la rotation. Changer de côté à mi-temps.",
+  "es": "De lado al anclaje, sujetando un asa, inclínate hacia fuera con el cuerpo recto como una tabla. Gira el tronco hasta que los hombros miren al frente, suelta el brazo exterior y estíralo lejos en el sentido del giro. Cambia de lado a mitad de tiempo.",
+  "zh": "侧对锚点，握住一个把手，身体像木板一样笔直地向外倾斜。旋转躯干直到双肩朝前，然后松开外侧手臂，顺着旋转方向向远处伸展。时间过半时换边。",
+  "hi": "एंकर की ओर बगल करके एक हैंडल पकड़ें और शरीर तख़्ते जैसा सीधा रखकर दूर झुकें। धड़ घुमाएँ जब तक कंधे आगे की ओर न हों, फिर बाहर वाली बाँह छोड़कर घुमाव की दिशा में दूर फैलाएँ। आधे समय पर तरफ़ बदलें।",
+  "ar": "قف جانبيًا لنقطة التثبيت ممسكًا بمقبض واحد ومِل بعيدًا والجسم مستقيم كاللوح. دوّر الجذع حتى يواجه الكتفان الأمام، ثم اترك الذراع الخارجية ومدّها بعيدًا في اتجاه الدوران. بدّل الجهة في منتصف الوقت."
+ },
  "Suspensions Triceps Extensions": {
   "ar": "ظهرك لنقطة التثبيت واليدان في المقبضين عند مستوى الجبهة، مِل للأمام. اثنِ المرفقين فقط لتقريب اليدين من الرأس ثم افرد الذراعين.",
   "en": "Facing away from the anchor, hands in the handles at forehead height, lean forward. Bend only the elbows to bring the hands beside the head, then straighten the arms.",
@@ -3631,6 +3831,14 @@
   "hi": "एंकर की ओर पीठ, हाथ हैंडल में माथे की ऊँचाई पर, आगे झुकें। केवल कोहनियाँ मोड़कर हाथ सिर के पास लाएँ, फिर बाँहें सीधी करें।",
   "zh": "背对锚点，双手握把手在额头高度，身体前倾。只屈肘让双手靠近头部，再伸直手臂。"
  },
+ "Suspensions Upper Torso Stretch": {
+  "en": "Face the anchor holding the handles. Turn to one side and reach both arms up and over that shoulder, letting the head follow. Keep the arms long and lean into the straps so the rotation comes from the torso. Switch sides halfway.",
+  "fr": "Face à l'ancrage, poignées en main. Tourner d'un côté en tendant les deux bras vers le haut, par-dessus cette épaule, la tête suit le mouvement. Garder les bras longs et se laisser peser dans les sangles pour que la rotation vienne du buste. Changer de côté à mi-temps.",
+  "es": "De frente al anclaje con las asas en las manos. Gira hacia un lado y estira ambos brazos hacia arriba por encima de ese hombro, dejando que la cabeza acompañe. Mantén los brazos largos y apóyate en las correas para que el giro salga del tronco. Cambia de lado a mitad de tiempo.",
+  "zh": "面向锚点握住把手。转向一侧，双臂向上越过该侧肩膀伸展，头部随之转动。手臂保持伸长，身体倚靠悬挂带，让旋转来自躯干。时间过半时换边。",
+  "hi": "एंकर की ओर मुँह करके हैंडल पकड़ें। एक तरफ़ मुड़ें और दोनों बाँहें उस कंधे के ऊपर से ऊपर फैलाएँ, सिर साथ घूमे। बाँहें लंबी रखें और स्ट्रैप्स पर झुकें ताकि घुमाव धड़ से आए। आधे समय पर तरफ़ बदलें।",
+  "ar": "قف مواجهًا لنقطة التثبيت ممسكًا بالمقبضين. استدر إلى جهة ومدّ الذراعين لأعلى فوق ذلك الكتف ودع الرأس يتبع. أبقِ الذراعين ممدودتين واتكئ على الأحزمة ليأتي الدوران من الجذع. بدّل الجهة في منتصف الوقت."
+ },
  "Suspensions W Fly": {
   "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان مفرودتان أمامك. اسحب المرفقين نحو الأضلاع لتشكل الذراعان حرف W مع شد لوحي الكتف ثم عُد.",
   "en": "Facing the anchor, lean back with arms straight in front. Pull the elbows down toward the ribs so the arms form a W, squeezing the shoulder blades, then return.",
@@ -3638,6 +3846,14 @@
   "fr": "Face au point d'ancrage, penché en arrière bras tendus devant. Tirer les coudes vers les côtes pour former un W avec les bras en serrant les omoplates, puis revenir.",
   "hi": "एंकर की ओर, बाँहें आगे सीधी रखकर पीछे झुकें। कोहनियाँ पसलियों की ओर खींचें ताकि बाँहें W बनाएँ, कंधे की हड्डियाँ कसें, फिर लौटें।",
   "zh": "面向锚点，身体后倾，双臂向前伸直。肘部向肋骨下拉，手臂成W形，夹紧肩胛骨，再返回。"
+ },
+ "Suspensions Wide-Stance Hip Hinge Stretch": {
+  "en": "Face the anchor with the straps fully lengthened and a wide stance, arms straight in front holding the handles. Hinge at the hips and reach forward with a flat back until the back of the legs and inner thighs stretch. Breathe deeply.",
+  "fr": "Face à l'ancrage, sangles longues, pieds très écartés, bras tendus devant soi poignées en main. Basculer depuis les hanches et allonger les bras vers l'avant, dos plat, jusqu'à sentir l'étirement à l'arrière des jambes et à l'intérieur des cuisses. Respirer profondément.",
+  "es": "De frente al anclaje, correas largas y piernas muy separadas, brazos estirados al frente sujetando las asas. Inclínate desde la cadera y estírate hacia delante con la espalda recta hasta notar la parte trasera de las piernas y el interior de los muslos. Respira hondo.",
+  "zh": "面向锚点，悬挂带放到最长，双脚大幅分开，双臂向前伸直握住把手。以髋为轴前倾，背部平直地向前伸展，直到腿后侧和大腿内侧有拉伸感。深呼吸。",
+  "hi": "एंकर की ओर मुँह करें, स्ट्रैप्स पूरे लंबे, पैर काफ़ी चौड़े, बाँहें सामने सीधी हैंडल पकड़े। कूल्हों से झुकें और पीठ सपाट रखकर आगे बढ़ें जब तक पैरों के पीछे और जाँघों के अंदर खिंचाव न लगे। गहरी साँस लें।",
+  "ar": "قف مواجهًا لنقطة التثبيت والأحزمة بأقصى طول والقدمان متباعدتان كثيرًا، والذراعان ممدودتان أمامك تمسكان المقبضين. انحنِ من الوركين ومدّ ذراعيك للأمام بظهر مستقيم حتى تشعر بتمدد خلف الساقين وداخل الفخذين. تنفّس بعمق."
  },
  "Suspensions Windshield Wipers": {
   "ar": "على الظهر والقدمان في الأحزمة والساقان مرفوعتان. أنزل الساقين لجهة ثم للأخرى بمدى صغير متحكَّم به والكتفان على الأرض.",

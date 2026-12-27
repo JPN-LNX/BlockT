@@ -471,4 +471,34 @@ class MovementPatternTest {
         assertTrue(a.blocks.all { it.size == 4 })
         assertTrue(a.blockExercises.all { it.pattern == Pattern.NONE && it.round == 0 })
     }
+
+    // ── Ajouts du 27 décembre 2026 ──────────────────────────────────────
+
+    @Test
+    fun `27 decembre - CORE a la barre, trous de niveaux combles, etirements aux sangles en echauffement`() {
+        val barCore = board.filter { it.category == Category.BAR && it.pattern == Pattern.ROTATION }.map { it.name }.toSet()
+        assertEquals(setOf("Bar Hanging Hollow Hold", "Bar Hanging Tuck Hold", "Bar Hanging Knee Raise", "Bar Hanging Leg Raise"), barCore)
+        // Poussée verticale de niveau 1 et tirage horizontal de niveau 4, absents jusque-là.
+        assertTrue(board.any { it.pattern == Pattern.PUSH_V && it.level == 1 })
+        assertTrue(board.any { it.pattern == Pattern.PULL_H && it.level == 4 })
+        assertTrue(board.any { it.category == Category.BAR && it.pattern == Pattern.PULL_H })
+        assertEquals(3, board.count { it.category == Category.BAND && it.pattern == Pattern.HINGE })
+        // 13 étirements aux sangles : échauffement seulement (ni retour au calme, ni circuit, ni format Mobilité).
+        val stretches = board.filter { it.id in 855L..867L }
+        assertEquals(13, stretches.size)
+        stretches.forEach { e ->
+            assertTrue(e.name, e.name.startsWith("Suspensions ") && e.name.endsWith(" Stretch"))
+            assertEquals(e.name, Category.WARMUP, e.category)
+            assertFalse(e.name, e.mob)
+            assertEquals(e.name, Pattern.NONE, e.pattern)
+            assertTrue(e.name, e.availableWith(listOf(Equipment.STRAPS)))
+            assertFalse(e.name, e.availableWith(listOf(Equipment.BODYWEIGHT, Equipment.WEIGHTS)))
+        }
+        // Sans les sangles, l'échauffement n'en propose aucun.
+        for (seed in 0 until 20) {
+            val s = SessionSettings(split = mapOf(Equipment.BODYWEIGHT to 50, Equipment.WEIGHTS to 50))
+            val warm = SessionGenerator(Random(seed)).generate(board, s).warmup
+            assertTrue(warm.none { it.id in 855L..867L })
+        }
+    }
 }

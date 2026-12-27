@@ -10,11 +10,11 @@ enum class Joint { SHOULDER, WRIST, HIP, KNEE_ANKLE, SPINE }
  */
 object WarmupFocus {
     private val BY_NAME = mapOf(
-        Joint.SHOULDER to Regex("shoulder|scap|arm circle|pull-apart|external rotation|thread the needle|wall push|dislocate|swimmer|upward dog|inchworm|down ?dog|sun salutation|three-legged|cobra|plank swings", RegexOption.IGNORE_CASE),
+        Joint.SHOULDER to Regex("shoulder|scap|arm circle|pull-apart|external rotation|thread the needle|wall push|dislocate|swimmer|upward dog|inchworm|down ?dog|sun salutation|three-legged|cobra|plank swings|arm bar|chest stretch|reach and rotate", RegexOption.IGNORE_CASE),
         Joint.WRIST to Regex("wrist|wall push|plank|inchworm|down ?dog|sun salutation|scapular push", RegexOption.IGNORE_CASE),
-        Joint.HIP to Regex("hip|glute|leg swing|lunge|squat|90/90|cossack|frog|gates|greatest|warrior|crescent|clamshell|half split|butt kicks|shuffle|forward fold|scorpion", RegexOption.IGNORE_CASE),
+        Joint.HIP to Regex("hip|glute|leg swing|lunge|squat|90/90|cossack|frog|gates|greatest|warrior|crescent|clamshell|half split|butt kicks|shuffle|forward fold|scorpion|hamstring|hinge|spider stretch", RegexOption.IGNORE_CASE),
         Joint.KNEE_ANKLE to Regex("ankle|knee|squat|lunge|butt kicks|shuffle|cossack|heel", RegexOption.IGNORE_CASE),
-        Joint.SPINE to Regex("cat-cow|bird-?dog|dead bug|open book|cobra|child|twist|thread the needle|neck|scorpion|forward fold|greatest|sun salutation", RegexOption.IGNORE_CASE),
+        Joint.SPINE to Regex("cat-cow|bird-?dog|dead bug|open book|cobra|child|twist|thread the needle|neck|scorpion|forward fold|greatest|sun salutation|torso|thoracic|golf|rotate stretch", RegexOption.IGNORE_CASE),
     )
 
     /** Articulations préparées par un échauffement, d'après son nom. */

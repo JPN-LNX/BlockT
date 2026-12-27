@@ -7,22 +7,26 @@ package com.jpnlnx.ct.core
  * Le nettoyage n'est appliqué qu'une fois : une ancienne sauvegarde importée ensuite garde ses exercices.
  */
 object LibraryCleanup {
-    /** Partie 1 : pattern et pattern2 à « none » (exercices gardés, plus proposés en Movement Pattern). */
+    /**
+     * Partie 1 : pattern et pattern2 à « none » (exercices gardés, plus proposés en Movement Pattern).
+     * 27 décembre 2026 (choix de JPN) : Bar Hanging Hollow Hold, Tuck Hold, Knee Raise et Leg Raise retirés de la
+     * liste et remis en CORE, pour que la barre ait des exercices de gainage à elle sur la place CORE.
+     */
     val NO_PATTERN: List<String> = listOf(
         "Mountain Walk", "Bear Walk", "Lateral Bear Walk",
         "Spiderman Walk", "Dumbbell Hammer Curl", "Band Hammer Curl", "Dumbbell Reverse Curl",
         "Suspensions Triceps Extensions", "Band Overhead Tricep Extension", "Dumbbell V Raise", "Bear to Rear Kicks",
         "Side Lower Leg Circles", "Fire Hydrants", "Fire Hydrants To Side Leg Kick", "Table Diagonal Legs",
         "Triangle Leg Lift", "Kettlebell Side Legs", "Kettlebell Side Leg Circles", "Clamshell", "Dumbbell Calf Raise",
-        "Front Kicks", "Front to Side Kicks", "Crow Pose", "McKenzie Push-Ups", "Bar Hanging Tuck Hold",
-        "Bar Hanging Hollow Hold", "Bar Hanging Controlled Leg Swing", "Bar Hanging Running Legs", "DownDog to Plank",
+        "Front Kicks", "Front to Side Kicks", "Crow Pose", "McKenzie Push-Ups",
+        "Bar Hanging Controlled Leg Swing", "Bar Hanging Running Legs", "DownDog to Plank",
         "Rotate and Get Ups", "Reverse Rolls and Get Ups", "Forward Rolls", "Breakdancer", "Bear to Breakdancer",
         "Side Plank Kicks to Crab Kicks", "One Leg Downdog to Spiderman Plank", "Dynamic Plank to Wild Thing",
         "Down Dog Leg Raises", "Side Leg Raises", "Table Windshield Leg", "Hot Potatoe", "Forearm Plank to Dolphin",
         "V Rocker", "2 Legs Circles", "Windshield Wipers", "Y W Superman", "Low Boat to Leg Extensions",
         "Low Boat Pose Hold", "3 Steps Boat Pose", "Side Plank Roll-Ups", "L-Sit Hold", "Kettlebell Halo",
-        "Kettlebell Lying Circles", "Band External Rotation", "Band Lateral Walk", "Bar Hanging Knee Raise",
-        "Bar Hanging Leg Raise", "Bar Hanging Single Knee Raise", "Bar Hanging Hip Twist",
+        "Kettlebell Lying Circles", "Band External Rotation", "Band Lateral Walk",
+        "Bar Hanging Single Knee Raise", "Bar Hanging Hip Twist",
         "Bar Hanging Windshield Wipers", "Bar Band Assisted Hanging Knee Raise", "Bar Band Assisted Toes-to-Bar",
         "Suspensions Knee Tuck", "Suspensions Oblique Knee Tuck", "Suspensions Mountain Climber", "Suspensions Pike",
         "Suspensions Standing Oblique Crunch", "Suspensions Bicycle Crunch", "Suspensions Windshield Wipers",
