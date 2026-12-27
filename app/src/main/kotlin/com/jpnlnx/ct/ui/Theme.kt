@@ -25,6 +25,7 @@ import com.jpnlnx.ct.R
 import com.jpnlnx.ct.core.Category
 import com.jpnlnx.ct.core.CircuitMode
 import com.jpnlnx.ct.core.Equipment
+import com.jpnlnx.ct.core.Pattern
 import com.jpnlnx.ct.core.Phase
 import com.jpnlnx.ct.core.PhaseType
 import com.jpnlnx.ct.core.WorkoutFormat
@@ -233,6 +234,27 @@ fun circuitModeRes(m: CircuitMode) = when (m) {
     CircuitMode.ALTERNATE -> R.string.mode_alternate
     CircuitMode.LIGHT -> R.string.mode_light
 }
+
+/** Nom traduit d'un schéma de mouvement (« Poussée horizontale », « Core »), à la place du nom de code (PUSH_H). */
+fun patternRes(p: Pattern) = when (p) {
+    Pattern.SQUAT -> R.string.pattern_name_squat
+    Pattern.HINGE -> R.string.pattern_name_hinge
+    Pattern.LUNGE -> R.string.pattern_name_lunge
+    Pattern.PUSH_H -> R.string.pattern_name_push_h
+    Pattern.PUSH_V -> R.string.pattern_name_push_v
+    Pattern.PULL_H -> R.string.pattern_name_pull_h
+    Pattern.PULL_V -> R.string.pattern_name_pull_v
+    Pattern.CARRY -> R.string.pattern_name_carry
+    Pattern.ROTATION -> R.string.pattern_name_core
+    Pattern.NONE -> R.string.pattern_none
+}
+
+@Composable
+fun Pattern.text() = stringResource(patternRes(this))
+
+/** Nom détaillé, dans la fiche d'un exercice : Core avec ce qu'il regroupe. */
+@Composable
+fun Pattern.detailText() = if (this == Pattern.ROTATION) stringResource(R.string.pattern_name_core_detail) else text()
 
 @Composable
 fun Zone.text() = stringResource(zoneRes(this))

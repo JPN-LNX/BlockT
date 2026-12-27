@@ -110,6 +110,16 @@
     <string name="session_free">Free session</string>
     <string name="all_patterns">All patterns</string>
     <string name="pattern_none">None</string>
+    <string name="pattern_name_squat">Squat</string>
+    <string name="pattern_name_hinge">Hinge</string>
+    <string name="pattern_name_lunge">Lunge</string>
+    <string name="pattern_name_push_h">Horizontal push</string>
+    <string name="pattern_name_push_v">Vertical push</string>
+    <string name="pattern_name_pull_h">Horizontal pull</string>
+    <string name="pattern_name_pull_v">Vertical pull</string>
+    <string name="pattern_name_carry">Carry</string>
+    <string name="pattern_name_core">Core</string>
+    <string name="pattern_name_core_detail">Core (rotation, anti-rotation, anti-extension)</string>
     <string name="pattern">Movement pattern</string>
     <string name="pattern2">Secondary pattern</string>
     <string name="pattern_auto_help">Not chosen: assigned from the name when saved.</string>

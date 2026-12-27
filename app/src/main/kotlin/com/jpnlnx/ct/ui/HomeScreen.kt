@@ -1104,10 +1104,6 @@ private fun patternZone(p: Pattern): Zone = when (p) {
     Pattern.CARRY, Pattern.NONE -> Zone.FULL
 }
 
-/** Nom court d'un schéma pour la carte, en anglais : « Squat », « Pull V », « Core ». */
-private fun patternShortName(p: Pattern): String =
-    if (p == Pattern.ROTATION) "Core" else p.name.split('_').joinToString(" ") { it.lowercase().replaceFirstChar(Char::uppercase) }
-
 /** Icône dessinée de chaque matériel, au trait, dans la couleur donnée. */
 @Composable
 fun EquipmentIcon(eq: Equipment, color: Color, modifier: Modifier = Modifier.size(22.dp)) {
@@ -1225,7 +1221,7 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(10.dp).background(zoneColor(patternZone(p)), CircleShape))
                         Spacer(Modifier.width(6.dp))
-                        Text(patternShortName(p), style = MaterialTheme.typography.bodyMedium)
+                        Text(p.text(), style = MaterialTheme.typography.bodyMedium)
                     }
                 } else s.activeZones.forEach { z ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

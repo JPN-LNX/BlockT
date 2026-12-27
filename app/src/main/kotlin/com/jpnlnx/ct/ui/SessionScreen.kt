@@ -189,7 +189,7 @@ fun SessionScreen(vm: MainViewModel) {
                 phase.type == PhaseType.COOLDOWN -> stringResource(R.string.where_stretch, phase.position + 1, plan?.cooldown?.size ?: 0)
                 // Movement Pattern : « Tour 2/4 – HINGE (4/9) » (pendant une transition : l'exercice qui suit).
                 phase.pattern != Pattern.NONE && phase.block >= 0 ->
-                    stringResource(R.string.where_round_pattern, phase.block + 1, blocks, phase.pattern.displayName, phase.position + 1, MovementPattern.ROUND_SIZE)
+                    stringResource(R.string.where_round_pattern, phase.block + 1, blocks, phase.pattern.text(), phase.position + 1, MovementPattern.ROUND_SIZE)
                 phase.section == Section.FORCE && phase.set > 0 -> stringResource(R.string.where_force_round, phase.set, plan?.forceSets ?: 0)
                 phase.section == Section.FORCE -> stringResource(R.string.where_force)
                 phase.format == WorkoutFormat.TABATA && phase.round > 0 ->

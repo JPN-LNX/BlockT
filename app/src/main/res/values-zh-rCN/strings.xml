@@ -109,6 +109,16 @@
     <string name="session_free">自由训练</string>
     <string name="all_patterns">全部模式</string>
     <string name="pattern_none">无</string>
+    <string name="pattern_name_squat">深蹲</string>
+    <string name="pattern_name_hinge">髋铰链</string>
+    <string name="pattern_name_lunge">弓步</string>
+    <string name="pattern_name_push_h">水平推</string>
+    <string name="pattern_name_push_v">垂直推</string>
+    <string name="pattern_name_pull_h">水平拉</string>
+    <string name="pattern_name_pull_v">垂直拉</string>
+    <string name="pattern_name_carry">负重行走</string>
+    <string name="pattern_name_core">核心</string>
+    <string name="pattern_name_core_detail">核心（旋转、抗旋转、抗伸展）</string>
     <string name="pattern">动作模式</string>
     <string name="pattern2">次要模式</string>
     <string name="pattern_auto_help">未选择：保存时根据名称自动设定。</string>

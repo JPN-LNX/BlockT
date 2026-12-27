@@ -109,6 +109,16 @@
     <string name="session_free">फ़्री सेशन</string>
     <string name="all_patterns">सभी पैटर्न</string>
     <string name="pattern_none">कोई नहीं</string>
+    <string name="pattern_name_squat">स्क्वाट</string>
+    <string name="pattern_name_hinge">हिप हिंज</string>
+    <string name="pattern_name_lunge">लंज</string>
+    <string name="pattern_name_push_h">क्षैतिज पुश</string>
+    <string name="pattern_name_push_v">ऊर्ध्वाधर पुश</string>
+    <string name="pattern_name_pull_h">क्षैतिज पुल</string>
+    <string name="pattern_name_pull_v">ऊर्ध्वाधर पुल</string>
+    <string name="pattern_name_carry">कैरी</string>
+    <string name="pattern_name_core">कोर</string>
+    <string name="pattern_name_core_detail">कोर (घुमाव, घुमाव-रोधी, विस्तार-रोधी)</string>
     <string name="pattern">मूवमेंट पैटर्न</string>
     <string name="pattern2">द्वितीयक पैटर्न</string>
     <string name="pattern_auto_help">नहीं चुना: सहेजते समय नाम से तय होगा।</string>
