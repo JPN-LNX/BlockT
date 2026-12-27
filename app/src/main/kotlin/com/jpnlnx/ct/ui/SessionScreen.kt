@@ -15,6 +15,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -54,6 +55,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -225,7 +227,6 @@ fun SessionScreen(vm: MainViewModel) {
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
@@ -317,48 +318,57 @@ fun SessionScreen(vm: MainViewModel) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            // Chrono dans un anneau coloré par la phase, qui se vide avec le temps (For Time : se remplit par étape).
-            val ringSize = if (big) 300.dp else 240.dp
-            val outerStroke = if (big) 8.dp else 6.dp
             val sessionText = stringResource(R.string.ring_session, (sessionProgress * 100).toInt())
-            // Double anneau : l'anneau fin extérieur (bleu) pour la séance, l'anneau épais intérieur pour l'exercice.
             // Anneaux lissés entre deux pas du chrono (100 ms), pour un décompte fluide.
             val smoothSession = rememberSmoothProgress(sessionProgress)
             val smoothExercise = rememberSmoothProgress(if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress)
-            ProgressRing(
-                progress = smoothSession,
-                color = Accent,
-                trackColor = MaterialTheme.colorScheme.primaryContainer,
-                size = ringSize + (outerStroke + 14.dp) * 2,
-                stroke = outerStroke,
-                modifier = Modifier.semantics { contentDescription = sessionText },
+            // Double anneau : l'anneau fin extérieur (bleu) pour la séance, l'anneau épais intérieur pour l'exercice.
+            // Il prend la place qui reste une fois le nom, les boutons, la légende et l'exercice suivant posés : sur
+            // un petit écran ou en grand texte, il rétrécit au lieu de pousser l'exercice suivant hors de l'écran.
+            BoxWithConstraints(
+                Modifier
+                    .weight(1f, fill = false)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center,
             ) {
+                val outer = minOf(maxWidth, maxHeight, if (big) 344.dp else 280.dp).coerceAtLeast(120.dp)
+                val outerStroke = outer * 0.022f
+                val ringSize = outer - (outerStroke + outer * 0.05f) * 2
+                // Chiffres à l'échelle de l'anneau, quelle que soit la taille de texte du téléphone.
+                val density = LocalDensity.current
+                fun ringSp(ratio: Float) = with(density) { (ringSize * ratio).toSp() }
                 ProgressRing(
-                    progress = smoothExercise,
-                    color = if (s.resumeSec > 0) Accent else color,
-                    trackColor = SoftGrey,
-                    size = ringSize,
-                    stroke = if (big) 22.dp else 16.dp,
+                    progress = smoothSession,
+                    color = Accent,
+                    trackColor = MaterialTheme.colorScheme.primaryContainer,
+                    size = outer,
+                    stroke = outerStroke,
+                    modifier = Modifier.semantics { contentDescription = sessionText },
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
-                        if (s.resumeSec > 0) {
-                            Text(stringResource(R.string.resume_in), color = Accent, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text("${s.resumeSec}", fontSize = if (big) 140.sp else 96.sp, lineHeight = if (big) 140.sp else 96.sp, fontWeight = FontWeight.Light, color = Accent)
-                        } else {
-                            // For Time : le chrono monte, plafond affiché dessous.
-                            Text(
-                                if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
-                                fontSize = when {
-                                    amrap || forTime -> if (big) 80.sp else 56.sp
-                                    big -> 150.sp
-                                    else -> 104.sp
-                                },
-                                lineHeight = if (big) 150.sp else 104.sp,
-                                fontWeight = FontWeight.Light,
-                                color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
-                            )
-                            if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted)
+                    ProgressRing(
+                        progress = smoothExercise,
+                        color = if (s.resumeSec > 0) Accent else color,
+                        trackColor = SoftGrey,
+                        size = ringSize,
+                        stroke = ringSize * 0.07f,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
+                            if (s.resumeSec > 0) {
+                                Text(stringResource(R.string.resume_in), color = Accent, fontSize = ringSp(0.07f), fontWeight = FontWeight.SemiBold)
+                                Text("${s.resumeSec}", fontSize = ringSp(0.4f), lineHeight = ringSp(0.4f), fontWeight = FontWeight.Light, color = Accent)
+                            } else {
+                                // For Time : le chrono monte, plafond affiché dessous.
+                                val numberSp = ringSp(if (amrap || forTime) 0.23f else 0.45f)
+                                Text(
+                                    if (forTime) formatClock(s.elapsedSec) else if (amrap) formatClock(s.remainingSec) else "${s.remainingSec}",
+                                    fontSize = numberSp,
+                                    lineHeight = numberSp,
+                                    fontWeight = FontWeight.Light,
+                                    color = if (s.paused) TextMuted else MaterialTheme.colorScheme.onBackground,
+                                )
+                                if (forTime) Text(stringResource(R.string.for_time_cap, ForTime.CAP_MIN), color = TextMuted, fontSize = ringSp(0.06f))
+                            }
                         }
                     }
                 }
