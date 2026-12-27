@@ -109,6 +109,16 @@
     <string name="session_free">Sesión libre</string>
     <string name="all_patterns">Todos los patrones</string>
     <string name="pattern_none">Ninguno</string>
+    <string name="pattern_name_squat">Sentadilla</string>
+    <string name="pattern_name_hinge">Bisagra de cadera</string>
+    <string name="pattern_name_lunge">Zancada</string>
+    <string name="pattern_name_push_h">Empuje horizontal</string>
+    <string name="pattern_name_push_v">Empuje vertical</string>
+    <string name="pattern_name_pull_h">Tracción horizontal</string>
+    <string name="pattern_name_pull_v">Tracción vertical</string>
+    <string name="pattern_name_carry">Acarreo</string>
+    <string name="pattern_name_core">Core</string>
+    <string name="pattern_name_core_detail">Core (rotación, antirrotación, antiextensión)</string>
     <string name="pattern">Patrón de movimiento</string>
     <string name="pattern2">Patrón secundario</string>
     <string name="pattern_auto_help">Sin elegir: se asigna según el nombre al guardar.</string>

@@ -109,6 +109,16 @@
     <string name="session_free">حصة حرّة</string>
     <string name="all_patterns">كل الأنماط</string>
     <string name="pattern_none">لا شيء</string>
+    <string name="pattern_name_squat">القرفصاء</string>
+    <string name="pattern_name_hinge">مفصل الورك</string>
+    <string name="pattern_name_lunge">الطعن</string>
+    <string name="pattern_name_push_h">دفع أفقي</string>
+    <string name="pattern_name_push_v">دفع عمودي</string>
+    <string name="pattern_name_pull_h">سحب أفقي</string>
+    <string name="pattern_name_pull_v">سحب عمودي</string>
+    <string name="pattern_name_carry">الحمل</string>
+    <string name="pattern_name_core">الجذع</string>
+    <string name="pattern_name_core_detail">الجذع (دوران، مقاومة الدوران، مقاومة البسط)</string>
     <string name="pattern">نمط الحركة</string>
     <string name="pattern2">النمط الثانوي</string>
     <string name="pattern_auto_help">غير محدد: يُعيَّن من الاسم عند الحفظ.</string>

@@ -291,7 +291,7 @@ private fun PlannedRow(pe: PlannedExercise, vm: MainViewModel, place: SessionGen
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.padding(top = 2.dp),
             ) {
-                if (pe.pattern != Pattern.NONE) Tag("${pe.position}. ${pe.pattern.displayName}", color = Accent)
+                if (pe.pattern != Pattern.NONE) Tag("${pe.position}. ${pe.pattern.text()}", color = Accent)
                 Tag(pe.zone.text())
                 Tag(levelLabel(pe.exercise.level), color = if (pe.exercise.isHard) HardRed else EffortGreen)
                 if (pe.equipment != Equipment.BODYWEIGHT || pe.complement) Tag(pe.equipment.text(), color = Accent)

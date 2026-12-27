@@ -231,7 +231,7 @@ fun ExercisesScreen(vm: MainViewModel) {
                                 add(levelLabel(e.level))
                                 Pattern.fromCode(e.pattern)?.takeIf { it != Pattern.NONE }?.let { p ->
                                     val p2 = Pattern.fromCode(e.pattern2)?.takeIf { it != Pattern.NONE }
-                                    add(patternName(p) + (p2?.let { " + " + patternName(it) } ?: ""))
+                                    add(p.text() + (p2?.let { " + " + it.text() } ?: ""))
                                 }
                                 if (!eCategory.isRoutine && Block.fromCode(e.block) == Block.FORCE) add(stringResource(R.string.block_force_short))
                             }.joinToString(" · ")
@@ -665,7 +665,7 @@ private fun PatternChips(selected: Pattern, onSelect: (Pattern) -> Unit) {
             FilterChip(
                 selected = selected == p,
                 onClick = { onSelect(p) },
-                label = { Text(if (p == Pattern.NONE) stringResource(R.string.pattern_none) else "${p.badge} · ${p.detailName}") },
+                label = { Text(if (p == Pattern.NONE) stringResource(R.string.pattern_none) else "${p.badge} · ${p.detailText()}") },
             )
         }
     }
@@ -676,6 +676,3 @@ private fun blockRes(b: Block) = when (b) {
     Block.CIRCUIT -> R.string.block_circuit
 }
 
-/** Nom lisible d'un schéma de mouvement, en anglais comme les noms d'exercices : « Pull V », « Squat ». */
-private fun patternName(p: Pattern): String =
-    if (p == Pattern.ROTATION) "Core" else p.name.split('_').joinToString(" ") { it.lowercase().replaceFirstChar(Char::uppercase) }
