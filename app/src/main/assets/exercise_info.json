@@ -287,6 +287,14 @@
   "hi": "बार की ओर, सीधी बाँहों से बैंड कंधे की ऊँचाई पर। कोहनियाँ पीछे पसलियों की ओर खींचें, कंधे की हड्डियाँ कसें, फिर लौटें।",
   "zh": "面向单杠，直臂在肩高握弹力带。手肘向后拉向肋骨，夹紧肩胛骨，再返回。"
  },
+ "Band High-to-Low Fly": {
+  "ar": "قف تحت العارضة، وطرف من المطاط في كل يد، والذراعان مفتوحتان عاليًا. اسحب الذراعين شبه مفرودتين إلى الأسفل حتى تلتقيا أمام الوركين مع شدّ الصدر، ثم اصعد ببطء.",
+  "en": "Stand under the bar, one end of the band in each hand, arms open wide and high. Sweep the nearly straight arms down until the hands meet in front of the hips, squeezing the chest, then rise slowly.",
+  "es": "De pie bajo la barra, un extremo de la banda en cada mano y los brazos abiertos en alto. Baja los brazos casi estirados hasta juntar las manos delante de la cadera, apretando el pecho, y sube despacio.",
+  "fr": "Debout sous la barre, un brin de l'élastique dans chaque main, bras écartés en haut. Ramener les bras presque tendus vers le bas jusqu'à joindre les mains devant les hanches en serrant les pectoraux, puis remonter lentement.",
+  "hi": "बार के नीचे खड़े हों, हर हाथ में बैंड का एक सिरा, बाँहें ऊपर चौड़ी खुली। लगभग सीधी बाँहों को नीचे लाएँ जब तक हाथ कूल्हों के सामने न मिल जाएँ, छाती कसते हुए, फिर धीरे-धीरे ऊपर जाएँ।",
+  "zh": "站在单杠下，双手各握弹力带一端，双臂向上张开。手臂接近伸直向下合拢，直到双手在髋前相遇，同时夹紧胸部，再慢慢回到上方。"
+ },
  "Band High-to-Low Woodchop": {
   "ar": "قف جانبيًا للعقلة ممسكًا الشريط عاليًا بذراعين مفرودتين. اسحبه قطريًا للأسفل عبر الجسم حتى الورك المقابل مع الدوران من الوركين ثم عُد ببطء. بدّل في المنتصف.",
   "en": "Stand side-on to the bar, holding the band high with straight arms. Pull it diagonally down across the body to the opposite hip, rotating from the hips, then return slowly. Switch sides halfway.",
@@ -1911,6 +1919,14 @@
   "hi": "हल्की केटलबेल छाती पर पकड़कर छोटे, तेज़ कदमों से पीछे दौड़ें, पीछे देखते रहें। केवल खुली जगह में।",
   "zh": "胸前抱一个轻壶铃，小步快速倒着跑，注意身后。仅在空旷场地进行。"
  },
+ "Kettlebell Figure Eight": {
+  "ar": "القدمان أوسع من الحوض، الركبتان مثنيتان، الظهر مستقيم والجذع مائل للأمام. مرّر الكيتلبل من يد إلى أخرى بين الساقين راسمًا رقم 8 حول ركبة ثم حول الأخرى.",
+  "en": "Feet wider than hips, knees bent, back flat and torso leaning forward. Pass the kettlebell from hand to hand between the legs, tracing a figure eight around one knee and then the other.",
+  "es": "Pies más abiertos que la cadera, rodillas flexionadas, espalda recta y torso inclinado. Pasa la pesa rusa de una mano a otra entre las piernas, dibujando un ocho alrededor de una rodilla y luego de la otra.",
+  "fr": "Pieds plus écartés que les hanches, genoux fléchis, dos plat et buste penché. Passer le kettlebell d'une main à l'autre entre les jambes, en dessinant un 8 autour d'un genou puis de l'autre.",
+  "hi": "पैर कूल्हों से ज़्यादा चौड़े, घुटने मुड़े, पीठ सीधी और धड़ आगे झुका हुआ। केटलबेल को पैरों के बीच से एक हाथ से दूसरे हाथ में दें, एक घुटने के चारों ओर फिर दूसरे के चारों ओर 8 का आकार बनाते हुए।",
+  "zh": "双脚比髋宽，屈膝，背部平直，上身前倾。在两腿之间把壶铃从一只手交到另一只手，绕一侧膝盖再绕另一侧，画出8字。"
+ },
  "Kettlebell Floor Overhead Press": {
   "ar": "جالسًا على الأرض والكيتلبل عند الكتف. ادفعه مستقيمًا فوق الرأس والرسغ فوق المرفق والأضلاع للداخل ثم أنزله. بدّل الجهة في المنتصف.",
   "en": "Seated on the floor, kettlebell at the shoulder. Press it straight up overhead, wrist stacked over the elbow, ribs down, then lower. Switch sides halfway.",
@@ -1958,6 +1974,14 @@
   "fr": "Kettlebell tenue par les cornes contre la poitrine, coudes rentrés, marcher bien droit à pas réguliers.",
   "hi": "केटलबेल को हैंडल के दोनों ओर से छाती से लगाकर, कोहनियाँ अंदर, स्थिर कदमों से सीधे चलें।",
   "zh": "双手握壶铃把手两侧抱在胸前，肘部内收，挺直稳步行走。"
+ },
+ "Kettlebell Goblet Split Squat": {
+  "ar": "أمسك الكيتلبل بكلتا اليدين على الصدر، والقدمان في وضعية طعنة إحداهما أمام الأخرى. أنزل الركبة الخلفية نحو الأرض دون تحريك القدمين والجذع مستقيم، ثم اصعد. بدّل الساق في منتصف المجموعة.",
+  "en": "Kettlebell held with both hands against the chest, feet in a split stance, one in front of the other. Lower the back knee toward the floor without moving the feet, chest tall, then rise. Switch legs halfway.",
+  "es": "Pesa rusa sujeta con ambas manos contra el pecho, pies en posición de zancada, uno delante del otro. Baja la rodilla trasera hacia el suelo sin mover los pies, torso erguido, y sube. Cambia de pierna a mitad de serie.",
+  "fr": "Kettlebell tenu à deux mains contre la poitrine, pieds en fente, l'un devant l'autre. Descendre le genou arrière vers le sol sans bouger les pieds, buste droit, puis remonter. Changer de jambe à mi-série.",
+  "hi": "केटलबेल दोनों हाथों से छाती से सटाकर पकड़ें, पैर स्प्लिट पोज़िशन में, एक आगे एक पीछे। पैर हिलाए बिना पिछला घुटना ज़मीन की ओर नीचे लाएँ, धड़ सीधा, फिर ऊपर उठें। आधे सेट पर पैर बदलें।",
+  "zh": "双手将壶铃抱在胸前，双脚前后分立。双脚不动，后膝向地面下沉，上身挺直，再起身。中途换腿。"
  },
  "Kettlebell Goblet Squat": {
   "ar": "أمسك الكيتلبل من جانبي المقبض على الصدر. انزل في قرفصاء بين الركبتين والمرفقان داخلهما والصدر مرفوع والكعبان على الأرض ثم انهض.",
@@ -2038,6 +2062,14 @@
   "fr": "Sur le dos, pieds écartés, kettlebell posée sur les hanches. Monter le bassin haut, côtes rentrées, serrer les fessiers, puis redescendre.",
   "hi": "पीठ के बल, पैर चौड़े, केटलबेल कूल्हों पर। कूल्हे ऊँचे उठाएँ, पसलियाँ अंदर, नितंब कसें, फिर नीचे।",
   "zh": "仰卧，双脚分开，壶铃放在髋部。将臀部高高抬起，收肋，夹紧臀肌，再放下。"
+ },
+ "Kettlebell Lunge Pass": {
+  "ar": "قف والكيتلبل في يد واحدة. انزل في طعنة أمامية، وفي الأسفل مرّر الكيتلبل تحت الفخذ الأمامي إلى اليد الأخرى. عُد واقفًا وكرّر بالساق الأخرى.",
+  "en": "Standing, kettlebell in one hand. Step into a forward lunge and, at the bottom, pass the kettlebell under the front thigh to the other hand. Stand back up and repeat on the other leg.",
+  "es": "De pie, pesa rusa en una mano. Da una zancada al frente y, abajo, pasa la pesa por debajo del muslo delantero a la otra mano. Vuelve a ponerte de pie y repite con la otra pierna.",
+  "fr": "Kettlebell dans une main, debout. Faire une fente avant et, en bas, passer le kettlebell sous la cuisse avant pour le donner à l'autre main. Revenir debout et recommencer avec l'autre jambe.",
+  "hi": "खड़े होकर, एक हाथ में केटलबेल। आगे की ओर लंज करें और नीचे पहुँचकर केटलबेल को आगे वाली जाँघ के नीचे से दूसरे हाथ में दें। वापस खड़े हों और दूसरे पैर से दोहराएँ।",
+  "zh": "站立，一只手持壶铃。向前弓步，到底时将壶铃从前腿大腿下方递到另一只手。站起后换另一条腿重复。"
  },
  "Kettlebell Lying Circles": {
   "ar": "استلقِ على ظهرك والظهر ملتصق والكيتلبل فوق الصدر بذراعين مفرودتين. ارسم به دوائر بطيئة مع ثبات الحوض. غيّر الاتجاه في المنتصف.",
@@ -2167,6 +2199,22 @@
   "hi": "ग्लूट ब्रिज, केटलबेल कूल्हों पर, एक पैर तिरछा बाहर सीधा। ज़मीन वाली एड़ी से धकेलकर कूल्हे उठाएँ। आधे समय पर पैर बदलें।",
   "zh": "臀桥，壶铃放在髋部，一条腿斜向外伸直。用着地脚跟发力抬起臀部。中途换腿。"
  },
+ "Kettlebell Single-Arm Clean": {
+  "ar": "الكيتلبل بين القدمين. انحنِ من الوركين وأمسك المقبض بيد واحدة، ثم بدفعة من الوركين ارفعه قريبًا من الجسم إلى وضعية الراك على الكتف والساعد عمودي. أنزله وكرّر، وبدّل الجهة في منتصف المجموعة.",
+  "en": "Kettlebell between the feet. Hinge at the hips, grab the handle with one hand, then with a hip drive bring it up close to the body into the rack position against the shoulder, forearm vertical. Lower and repeat; switch sides halfway.",
+  "es": "Pesa rusa entre los pies. Bisagra de cadera, agarra el asa con una mano y, con un empuje de cadera, súbela pegada al cuerpo hasta la posición de rack, contra el hombro y con el antebrazo vertical. Baja y repite; cambia de lado a mitad de serie.",
+  "fr": "Kettlebell entre les pieds. Charnière de hanche, saisir la poignée d'une main, puis d'une poussée de hanches l'amener près du corps jusqu'en position rack, contre l'épaule, avant-bras vertical. Redescendre et recommencer ; changer de côté à mi-série.",
+  "hi": "केटलबेल दोनों पैरों के बीच। कूल्हों से झुकें, एक हाथ से हैंडल पकड़ें, फिर कूल्हों के धक्के से उसे शरीर के पास से ऊपर लाकर कंधे पर रैक पोज़िशन में रखें, कलाई के ऊपर का हिस्सा सीधा खड़ा। नीचे लाएँ और दोहराएँ; आधे सेट पर हाथ बदलें।",
+  "zh": "壶铃放在两脚之间。屈髋，单手握住把手，借髋部发力让壶铃贴近身体上提到肩前架位，前臂竖直。放下再重复，中途换手。"
+ },
+ "Kettlebell Single-Arm Overhead Press": {
+  "ar": "قف والكيتلبل في وضعية الراك على الكتف. شُدّ عضلات المؤخرة وأبقِ الأضلاع منخفضة، وادفع الكيتلبل فوق الرأس حتى تستقيم الذراع والعضلة قرب الأذن. أنزله إلى الراك، وبدّل الذراع في منتصف المجموعة.",
+  "en": "Standing, kettlebell in the rack position against the shoulder. Squeeze the glutes, keep the ribs down and press the kettlebell overhead to a straight arm, biceps by the ear. Lower to the rack; switch arms halfway.",
+  "es": "De pie, pesa rusa en posición de rack contra el hombro. Aprieta los glúteos, costillas abajo, y empuja la pesa por encima de la cabeza hasta estirar el brazo, bíceps junto a la oreja. Baja al rack; cambia de brazo a mitad de serie.",
+  "fr": "Debout, kettlebell en position rack contre l'épaule. Serrer les fessiers, côtes basses, et pousser le kettlebell au-dessus de la tête jusqu'à bras tendu, biceps près de l'oreille. Redescendre en rack ; changer de bras à mi-série.",
+  "hi": "खड़े होकर, केटलबेल कंधे पर रैक पोज़िशन में। ग्लूट्स कसें, पसलियाँ नीचे रखें और केटलबेल को सिर के ऊपर तब तक दबाएँ जब तक बाँह सीधी न हो जाए, बाइसेप कान के पास। रैक पर वापस लाएँ; आधे सेट पर बाँह बदलें।",
+  "zh": "站立，壶铃置于肩前架位。夹紧臀部，肋骨下沉，把壶铃推举过头至手臂伸直，上臂贴近耳朵。放回架位，中途换手。"
+ },
  "Kettlebell Single-Arm Swing": {
   "ar": "تأرجح بالكيتلبل بيد واحدة: انحنِ، أرجع الكيتلبل للخلف ثم ادفع الوركين لترفعه إلى مستوى الصدر. بدّل اليد في المنتصف.",
   "en": "A kettlebell swing with one hand: hinge, hike the bell back, then snap the hips to swing it to chest height. Switch hands halfway.",
@@ -2174,6 +2222,14 @@
   "fr": "Un swing à une main : basculer, envoyer la kettlebell en arrière, puis projeter les hanches pour la monter à hauteur de poitrine. Changer de main à mi-temps.",
   "hi": "एक हाथ से केटलबेल स्विंग: झुकें, केटलबेल पीछे ले जाएँ, फिर कूल्हे आगे धकेलकर छाती तक झुलाएँ। आधे समय पर हाथ बदलें।",
   "zh": "单手壶铃摆荡：以髋为轴后甩壶铃，再快速顶髋荡到胸部高度。中途换手。"
+ },
+ "Kettlebell Single-Arm Thruster": {
+  "ar": "الكيتلبل في وضعية الراك على جهة واحدة، والقدمان بعرض الكتفين. انزل في قرفصاء كاملة والصدر مرفوع، ثم اصعد بقوة واستغل الاندفاع لدفع الكيتلبل فوق الرأس. أعده إلى الراك وتابع، وبدّل الجهة في منتصف المجموعة.",
+  "en": "Kettlebell in the rack position on one side, feet shoulder-width apart. Drop into a full squat with the chest up, then drive up and use that momentum to press the kettlebell overhead. Bring it back to the rack and flow into the next rep; switch sides halfway.",
+  "es": "Pesa rusa en rack a un lado, pies a la anchura de los hombros. Baja a una sentadilla completa con el pecho arriba, sube con impulso y aprovéchalo para empujar la pesa por encima de la cabeza. Vuelve al rack y encadena; cambia de lado a mitad de serie.",
+  "fr": "Kettlebell en position rack d'un côté, pieds largeur d'épaules. Descendre en squat complet, buste droit, puis remonter d'un élan et utiliser cette poussée pour presser le kettlebell au-dessus de la tête. Redescendre en rack et enchaîner ; changer de côté à mi-série.",
+  "hi": "एक तरफ़ केटलबेल रैक पोज़िशन में, पैर कंधों की चौड़ाई पर। छाती ऊपर रखते हुए पूरा स्क्वाट करें, फिर ज़ोर से ऊपर उठें और उसी गति से केटलबेल को सिर के ऊपर दबाएँ। रैक पर वापस लाकर अगला दोहराव करें; आधे सेट पर तरफ़ बदलें।",
+  "zh": "单侧壶铃置于肩前架位，双脚与肩同宽。挺胸下蹲到底，再发力站起，借这股冲力把壶铃推举过头。放回架位接着下一次，中途换边。"
  },
  "Kettlebell Snatch": {
   "en": "Hike the kettlebell back between the legs, snap the hips forward and let it float up close to the body. Punch the hand through at the top so the bell lands softly on the forearm with the arm locked overhead, then drop it back into the next swing. Switch arms halfway.",
@@ -2639,6 +2695,14 @@
   "hi": "बाँहें आगे सीधी, विपरीत पैर पर घूमते हुए धड़ एक ओर घुमाएँ, लौटें, बारी-बारी।",
   "zh": "双臂前伸，躯干转向一侧同时转动对侧脚，回正后交替。"
  },
+ "Running Man": {
+  "ar": "قف. أرجع ساقًا إلى الخلف في طعنة عكسية والجذع مائل قليلًا للأمام، والذراع المقابلة أمامك كعدّاء. اصعد برفع الركبة الخلفية عاليًا أمامك مع تبديل الذراعين. حافظ على إيقاع سريع وبدّل الساق في منتصف المجموعة.",
+  "en": "Standing. Step one leg back into a reverse lunge, torso slightly forward, opposite arm in front like a sprinter. Rise by driving the back knee high in front, switching the arms. Keep a brisk rhythm, then switch legs halfway.",
+  "es": "De pie. Lleva una pierna atrás en zancada inversa, torso un poco inclinado y el brazo contrario delante como un velocista. Sube impulsando la rodilla trasera alta hacia delante y cambia los brazos. Mantén un ritmo vivo y cambia de pierna a mitad de serie.",
+  "fr": "Debout. Reculer une jambe en fente arrière, buste légèrement penché, le bras opposé devant comme un sprinter. Remonter en montant le genou arrière haut devant soi, les bras changent. Enchaîner à rythme vif, puis changer de jambe à mi-série.",
+  "hi": "खड़े होकर। एक पैर पीछे ले जाकर रिवर्स लंज करें, धड़ थोड़ा आगे झुका, विपरीत बाँह धावक की तरह आगे। पिछला घुटना ऊँचा आगे लाते हुए ऊपर उठें और बाँहें बदलें। तेज़ लय रखें, फिर आधे सेट पर पैर बदलें।",
+  "zh": "站立。一条腿后撤成反向弓步，上身略前倾，对侧手臂像短跑运动员一样在前。起身时将后腿膝盖高抬到身前，双臂交换。保持轻快节奏，中途换腿。"
+ },
  "Savasana Breathing": {
   "ar": "استلقِ ساكنًا على ظهرك والذراعان بجانبك والعينان مغمضتان. خذ أنفاسًا بطيئة عميقة نحو البطن ودع الجسم يرتخي تمامًا.",
   "en": "Lie still on your back, arms by your sides, eyes closed. Take slow, deep breaths into the belly and let the body relax completely.",
@@ -2830,6 +2894,14 @@
   "fr": "Sur une jambe, cuisse libre levée, fléchir la jambe d'appui en ouvrant le genou libre vers l'extérieur.",
   "hi": "एक पैर पर, खाली जाँघ उठी, खड़े पैर को मोड़ें और खाली घुटना बाहर की ओर खोलें।",
   "zh": "单腿站立，空闲大腿抬起，屈支撑腿下蹲，同时将空闲膝盖向外打开。"
+ },
+ "Single-Leg Wall Sit": {
+  "ar": "الظهر ملتصق بالجدار، انزل حتى يصبح الفخذان أفقيين والركبتان فوق الكاحلين. مدّ ساقًا أمامك وحافظ على الوضعية على الأخرى دون إبعاد الظهر. بدّل الساق في منتصف الوقت.",
+  "en": "Back flat against the wall, slide down until the thighs are level, knees over the ankles. Straighten one leg out in front and hold the position on the other, back against the wall. Switch legs halfway.",
+  "es": "Espalda pegada a la pared, baja hasta que los muslos queden horizontales, rodillas sobre los tobillos. Estira una pierna al frente y mantén la posición sobre la otra sin despegar la espalda. Cambia de pierna a mitad de tiempo.",
+  "fr": "Dos plaqué au mur, descendre jusqu'à avoir les cuisses à l'horizontale, genoux au-dessus des chevilles. Tendre une jambe devant soi et tenir la position sur l'autre, sans décoller le dos. Changer de jambe à mi-temps.",
+  "hi": "पीठ दीवार से सटाकर नीचे खिसकें जब तक जाँघें ज़मीन के समानांतर न हो जाएँ, घुटने टखनों के ऊपर। एक पैर आगे सीधा करें और पीठ दीवार से हटाए बिना दूसरे पैर पर स्थिति बनाए रखें। आधे समय पर पैर बदलें।",
+  "zh": "背部贴墙下滑，直到大腿与地面平行，膝盖位于脚踝正上方。将一条腿向前伸直，用另一条腿保持姿势，背部不离墙。中途换腿。"
  },
  "Skater": {
   "ar": "اقفز جانبيًا من ساق إلى أخرى كمتزلج، والساق الحرة متقاطعة خلفك.",
@@ -3710,6 +3782,14 @@
   "zh": "背对锚点四肢着地，将一只脚放入两个脚托中。向后伸直这条腿，另一只脚向前迈到同侧手的外侧，保持稳固的平板姿势。夹紧后腿臀部，时间过半时换边。",
   "hi": "एंकर की ओर पीठ करके हाथों और घुटनों पर आएँ और एक पैर दोनों फ़ुट क्रेडल में रखें। उस पैर को पीछे फैलाएँ और खाली पैर को उसी तरफ़ के हाथ के ठीक बाहर आगे रखें, मज़बूत प्लैंक बनाए रखें। पीछे वाले पैर का नितंब कसें और आधे समय पर तरफ़ बदलें।",
   "ar": "ابدأ على اليدين والركبتين وظهرك إلى نقطة التثبيت وضع قدمًا واحدة في مسندي القدمين. مدّ تلك الساق للخلف وقدّم القدم الحرة إلى خارج اليد في الجهة نفسها مع الحفاظ على بلانك متين. اضغط عضلة مؤخرة الساق الخلفية وبدّل الجهة في منتصف الوقت."
+ },
+ "Suspensions Spiderman Push-Up": {
+  "ar": "القدمان في الأحزمة، وضعية بلانك بذراعين مفرودتين. نفّذ تمرين ضغط، ثم أثناء الصعود اسحب ركبة إلى الخارج نحو مرفق الجهة نفسها وأعدها. بدّل الجهتين مع ثبات الحوض.",
+  "en": "Feet in the straps, straight-arm plank. Do a push-up, then on the way up bring one knee out to the side toward the elbow on the same side, and return it. Alternate sides, hips steady.",
+  "es": "Pies en las correas, plancha con brazos extendidos. Haz una flexión y, al subir, lleva una rodilla hacia fuera, hacia el codo del mismo lado, y vuelve. Alterna los lados con la cadera estable.",
+  "fr": "Pieds dans les sangles, planche bras tendus. Faire une pompe, puis en remontant amener un genou vers l'extérieur, vers le coude du même côté, et le ramener. Alterner les côtés, bassin stable.",
+  "hi": "पैर स्ट्रैप में, सीधी बाँहों वाला प्लैंक। एक पुश-अप करें, फिर ऊपर आते समय एक घुटना बाहर की ओर उसी तरफ़ की कोहनी की ओर लाएँ और वापस ले जाएँ। बारी-बारी से दोनों तरफ़ करें, कूल्हे स्थिर रखें।",
+  "zh": "双脚套在带子中，直臂平板撑。做一次俯卧撑，起身时将一侧膝盖向外拉向同侧手肘，再收回。两侧交替，髋部保持稳定。"
  },
  "Suspensions Split Fly": {
   "ar": "مواجهًا نقطة التثبيت، مِل للخلف والذراعان أمامك. افتح الذراعين قطريًا واحدة للأعلى وأخرى للأسفل مع شد لوحي الكتف ثم عُد. بدّل القطر.",

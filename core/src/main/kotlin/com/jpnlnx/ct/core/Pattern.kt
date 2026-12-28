@@ -207,6 +207,11 @@ object PatternRules {
         "suspensionslyingfly" to Patterns(Pattern.PULL_H, Pattern.NONE), // Suspensions Lying Fly
         "suspensionsclockpull" to Patterns(Pattern.PULL_H, Pattern.NONE), // Suspensions Clock Pull
         "suspensionschestpresstostandingrollout" to Patterns(Pattern.PUSH_H, Pattern.ROTATION), // Suspensions Chest Press to Standing Roll-Out
+        // 28 décembre 2026 : lot Pinterest tous matériels, noms que les règles ne classent pas.
+        "kettlebellfigureeight" to Patterns(Pattern.ROTATION, Pattern.NONE), // Kettlebell Figure Eight
+        "runningman" to Patterns(Pattern.LUNGE, Pattern.NONE), // Running Man
+        "singlelegwallsit" to Patterns(Pattern.SQUAT, Pattern.NONE), // Single-Leg Wall Sit
+        "bandhightolowfly" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Band High-to-Low Fly
     )
 
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)
