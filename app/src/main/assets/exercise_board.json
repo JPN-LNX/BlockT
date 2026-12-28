@@ -441,6 +441,7 @@
   {"id": 837, "name": "Band Iso Squat", "cat": "elastique", "col": 2, "diff": 1, "cues": ["Hold the band, sit low, chest up"], "block": "circuit", "pattern": "squat", "pattern2": "none"},
   {"id": 849, "name": "Band Assisted Hip Hinge", "cat": "elastique", "col": 2, "diff": 1, "cues": ["Hold the band, hips back, flat back"], "block": "circuit", "pattern": "hinge", "pattern2": "none"},
   {"id": 850, "name": "Band Assisted Single-Leg Romanian Deadlift", "cat": "elastique", "col": 2, "diff": 2, "cues": ["Hold the band, hips level, long line"], "unilateral": true, "block": "circuit", "pattern": "hinge", "pattern2": "none"},
+  {"id": 887, "name": "Band High-to-Low Fly", "cat": "elastique", "col": 1, "diff": 1, "cues": ["Arms wide and high, sweep down together"], "block": "circuit", "pattern": "push_h", "pattern2": "none"},
   {"id": 791, "name": "Suspensions L-Pull", "cat": "sangles", "col": 1, "diff": 3, "cues": ["Legs straight, pull hips up to hands"], "block": "circuit", "pattern": "pull_h", "pattern2": "none"},
   {"id": 814, "name": "Suspensions Kneeling Pull-Up", "cat": "sangles", "col": 1, "diff": 1, "cues": ["Kneel under anchor, pull chest up, elbows down"], "block": "circuit", "pattern": "pull_v", "pattern2": "none"},
   {"id": 815, "name": "Suspensions Assisted Pull-Up", "cat": "sangles", "col": 1, "diff": 2, "cues": ["Heels down, pull chest to hands, legs assist"], "block": "circuit", "pattern": "pull_v", "pattern2": "none"},
