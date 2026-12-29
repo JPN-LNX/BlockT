@@ -49,10 +49,10 @@ object WorkoutEngine {
         val stepStartMs: Long = 0,
         /** For Time : résultat par bloc, temps en secondes si fini, nombre d'étapes faites en négatif au plafond. */
         val forTimes: Map<Int, Int> = emptyMap(),
-        /** Reprise après une pause : millisecondes restantes du « 3, 2, 1 » avant que le chrono reparte (0 = aucun). */
+        /** Reprise après une pause : millisecondes restantes de « Resume, Get ready, Go » avant que le chrono reparte (0 = aucun). */
         val resumeMs: Long = 0,
     ) {
-        /** Chiffre du « 3, 2, 1 » de reprise affiché, 0 hors reprise. */
+        /** Secondes restantes de la reprise, affichées pendant « Resume, Get ready, Go », 0 hors reprise. */
         val resumeSec: Int get() = if (resumeMs > 0) ((resumeMs + 999) / 1000).toInt() else 0
 
         val phase: Phase? get() = phases.getOrNull(index)
@@ -104,7 +104,7 @@ object WorkoutEngine {
     /** Signal sonore ou vibration. */
     enum class Signal { COUNTDOWN, PHASE_START, EFFORT_START, EFFORT_END, FINISH, TEMPO_DOWN, TEMPO_UP }
 
-    /** Durée du « 3, 2, 1 » dit avant que le chrono reparte après une pause. */
+    /** Durée de « Resume, Get ready, Go » dit avant que le chrono reparte après une pause. */
     const val RESUME_MS = 3000L
     /** Pause plus longue : l'exercice en cours reprend à son début (effort, échauffement, étirement). */
     const val LONG_PAUSE_MS = 2 * 60_000L
@@ -137,6 +137,9 @@ object WorkoutEngine {
     private var spokenUpTo = -1
     /** Moment (horloge du chrono) de la dernière mise en pause. */
     private var pausedAt = 0L
+
+    /** La reprise en cours repart du début de l'exercice (longue pause) : son annonce remplace le « Go ». */
+    private var resumeRestart = false
     private var lastBeep = -1
     private var lastTempo = -1
 
@@ -255,19 +258,22 @@ object WorkoutEngine {
         }
     }
 
-    /** « 3, 2, 1 » de reprise : le chrono reste arrêté, chaque chiffre est dit et bipé, puis la séance repart. */
+    /**
+     * Reprise après une pause : « Resume » (dit à l'appui), « Get ready » à mi-parcours, puis « Go » quand le chrono
+     * repart. Pas de « 3, 2, 1 », qu'on confondrait avec le décompte de fin d'exercice.
+     */
     private fun resumeTick(s: State, dt: Long) {
         val left = s.resumeMs - dt
         if (left <= 0) {
             _state.value = s.copy(resumeMs = 0)
+            // Exercice repris depuis son début : son annonce (« …, go! ») suit, inutile de doubler le « Go ».
+            if (!resumeRestart) speak(Spoken(phrases.resumeGo))
             signal(Signal.PHASE_START)
             return
         }
-        val before = ((s.resumeMs + 999) / 1000).toInt()
-        val now = ((left + 999) / 1000).toInt()
         _state.value = s.copy(resumeMs = left)
-        if (now < before) {
-            speak(Spoken("$now"))
+        if (s.resumeMs > RESUME_MS / 2 && left <= RESUME_MS / 2) {
+            speak(Spoken(phrases.getReady))
             signal(Signal.COUNTDOWN)
         }
     }
@@ -376,8 +382,8 @@ object WorkoutEngine {
     }
 
     /**
-     * Pause ou reprise. La reprise passe par un « 3, 2, 1 » dit à voix haute avant que le chrono reparte ; un appui
-     * pendant ce décompte remet en pause.
+     * Pause ou reprise. La reprise passe par « Resume, Get ready, Go » (3 s) avant que le chrono reparte ; un appui
+     * pendant cette annonce remet en pause.
      */
     fun togglePause() {
         val s = _state.value
@@ -395,9 +401,10 @@ object WorkoutEngine {
                     lastBeep = -1
                     holdSwitchSaid = false
                 }
+                resumeRestart = restart
                 _state.value = s.copy(paused = false, resumeMs = RESUME_MS,
                     remainingMs = if (restart) p!!.durationSec * 1000L else s.remainingMs)
-                speak(Spoken("${(RESUME_MS / 1000).toInt()}"))
+                speak(Spoken(phrases.resume))
                 signal(Signal.COUNTDOWN)
             }
             else -> {

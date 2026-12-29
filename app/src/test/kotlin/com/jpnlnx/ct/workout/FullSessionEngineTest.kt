@@ -80,12 +80,14 @@ class FullSessionEngineTest {
                 val frozen = e.state.value.remainingMs
                 testScheduler.advanceTimeBy(pauseMs); testScheduler.runCurrent()
                 check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant la pause" }
-                // Reprise : « 3, 2, 1 » dit pendant que le chrono reste arrêté, puis la séance repart.
+                // Reprise : « Resume, Get ready » dit pendant que le chrono reste arrêté, puis « Go » et la séance repart.
                 val before = said.size
                 e.togglePause()
-                testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
-                check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant le 3, 2, 1 de reprise" }
-                check(said.drop(before).map { it.text } == listOf("3", "2", "1")) { "$name : reprise sans « 3, 2, 1 » : ${said.drop(before)}" }
+                testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS - 100); testScheduler.runCurrent()
+                check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant l'annonce de reprise" }
+                check(said.drop(before).map { it.text } == listOf("Resume.", "Get ready.")) { "$name : reprise sans « Resume, Get ready » : ${said.drop(before)}" }
+                testScheduler.advanceTimeBy(100); testScheduler.runCurrent()
+                check(said.drop(before).map { it.text } == listOf("Resume.", "Get ready.", "Go!")) { "$name : reprise sans « Go » : ${said.drop(before)}" }
                 repeat(3) { said.removeAt(said.lastIndex) }
             }
             val p = st.phase!!
@@ -222,7 +224,7 @@ class FullSessionEngineTest {
             if (said.isNotEmpty() || e.state.value.remainingMs != before.remainingMs) problems += "$key : le chrono ou la voix a repris tout seul"
             e.togglePause()
             testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
-            if (said != listOf("3", "2", "1")) problems += "$key : reprise sans « 3, 2, 1 » ($said)"
+            if (said.take(2) != listOf("Resume.", "Get ready.")) problems += "$key : reprise sans « Resume, Get ready » ($said)"
             said.clear()
             while (e.state.value.running) {
                 val s = e.state.value
@@ -247,7 +249,7 @@ class FullSessionEngineTest {
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
-    /** Pause de plus de 2 min en plein effort : après le « 3, 2, 1 », l'exercice repart de son début, avec son annonce. */
+    /** Pause de plus de 2 min en plein effort : après « Resume, Get ready », l'exercice repart de son début, avec son annonce. */
     @Test
     fun `longue pause - l'exercice reprend au debut`() = runTest {
         val plan = SessionGenerator(Random(7)).generate(board, settings(FormatKey.CIRCUIT, 20) { it.copy(warmup = false) })
@@ -283,6 +285,8 @@ class FullSessionEngineTest {
         assertEquals(index, e.state.value.index)
         assertTrue(e.state.value.remainingMs > full - 1_000)
         assertTrue(said.toString(), said.any { it.endsWith("go!") })
+        assertEquals(said.toString(), listOf("Resume.", "Get ready."), said.take(2))
+        assertTrue("« Go » doublé avec l'annonce de l'exercice : $said", "Go!" !in said)
         e.stop()
         e.reset()
     }
