@@ -61,6 +61,9 @@ data class Phrases(
     val lastExercise: String,
     /** Finisher : annoncé avant le Tabata de fin de circuit. */
     val finisher: String,
+    /** Reprise après une pause : « Resume », puis getReady, puis ce « Go » quand le chrono repart. */
+    val resume: String,
+    val resumeGo: String,
 ) {
     companion object {
         val EN = Phrases(
@@ -93,6 +96,8 @@ data class Phrases(
             lastRound = "Last round. ",
             lastExercise = "Last exercise. ",
             finisher = "Finisher. ",
+            resume = "Resume.",
+            resumeGo = "Go!",
         )
 
         val FR = Phrases(
@@ -125,6 +130,8 @@ data class Phrases(
             lastRound = "Dernier tour. ",
             lastExercise = "Dernier exercice. ",
             finisher = "Finisher. ",
+            resume = "Reprise.",
+            resumeGo = "C'est parti !",
         )
 
         val ES = Phrases(
@@ -157,6 +164,8 @@ data class Phrases(
             lastRound = "Última ronda. ",
             lastExercise = "Último ejercicio. ",
             finisher = "Finisher. ",
+            resume = "Reanudamos.",
+            resumeGo = "¡Vamos!",
         )
 
         val ZH = Phrases(
@@ -189,6 +198,8 @@ data class Phrases(
             lastRound = "最后一轮。",
             lastExercise = "最后一个动作。",
             finisher = "终极冲刺。",
+            resume = "继续。",
+            resumeGo = "开始！",
         )
 
         val HI = Phrases(
@@ -221,6 +232,8 @@ data class Phrases(
             lastRound = "आख़िरी राउंड। ",
             lastExercise = "आख़िरी एक्सरसाइज़। ",
             finisher = "फ़िनिशर। ",
+            resume = "फिर से शुरू।",
+            resumeGo = "शुरू!",
         )
 
         val AR = Phrases(
@@ -253,6 +266,8 @@ data class Phrases(
             lastRound = "الجولة الأخيرة. ",
             lastExercise = "التمرين الأخير. ",
             finisher = "التمرين الختامي. ",
+            resume = "استئناف.",
+            resumeGo = "انطلق!",
         )
 
         fun of(language: AppLanguage): Phrases = when (language) {

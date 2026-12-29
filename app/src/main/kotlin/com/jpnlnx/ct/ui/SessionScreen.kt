@@ -353,7 +353,7 @@ fun SessionScreen(vm: MainViewModel) {
                         stroke = ringSize * 0.07f,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            // Reprise après une pause : « 3, 2, 1 » à la place du chrono, qui reste arrêté.
+                            // Reprise après une pause (« Resume, Get ready, Go ») : secondes restantes à la place du chrono, qui reste arrêté.
                             if (s.resumeSec > 0) {
                                 Text(stringResource(R.string.resume_in), color = Accent, fontSize = ringSp(0.07f), fontWeight = FontWeight.SemiBold)
                                 Text("${s.resumeSec}", fontSize = ringSp(0.4f), lineHeight = ringSp(0.4f), fontWeight = FontWeight.Light, color = Accent)
