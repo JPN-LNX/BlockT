@@ -96,7 +96,7 @@ data class Phrases(
             lastRound = "Last round. ",
             lastExercise = "Last exercise. ",
             finisher = "Finisher. ",
-            resume = "Resume.",
+            resume = "Welcome back.",
             resumeGo = "Go!",
         )
 

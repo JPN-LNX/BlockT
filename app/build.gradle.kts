@@ -92,7 +92,12 @@ android {
         // Assets (bibliothèque d'exercices) et ressources lisibles par les tests Robolectric.
         unitTests.isIncludeAndroidResources = true
         // Sauvegardes abîmées (MistreatedBackupTest) : des milliers de restaurations d'une sauvegarde complète.
-        unitTests.all { it.maxHeapSize = "2g" }
+        // Robolectric télécharge ses jars Android depuis le miroir Google de Maven Central : repo1.maven.org répond
+        // souvent 429 (limite de débit) aux machines de GitHub Actions.
+        unitTests.all {
+            it.maxHeapSize = "2g"
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+        }
     }
 }
 
