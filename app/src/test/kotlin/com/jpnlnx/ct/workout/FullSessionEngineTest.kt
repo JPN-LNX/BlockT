@@ -85,9 +85,9 @@ class FullSessionEngineTest {
                 e.togglePause()
                 testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS - 100); testScheduler.runCurrent()
                 check(e.state.value.remainingMs == frozen) { "$name : le chrono a bougé pendant l'annonce de reprise" }
-                check(said.drop(before).map { it.text } == listOf("Resuming.", "Get ready.")) { "$name : reprise sans « Resume, Get ready » : ${said.drop(before)}" }
+                check(said.drop(before).map { it.text } == listOf("Welcome back.", "Get ready.")) { "$name : reprise sans « Resume, Get ready » : ${said.drop(before)}" }
                 testScheduler.advanceTimeBy(100); testScheduler.runCurrent()
-                check(said.drop(before).map { it.text } == listOf("Resuming.", "Get ready.", "Go!")) { "$name : reprise sans « Go » : ${said.drop(before)}" }
+                check(said.drop(before).map { it.text } == listOf("Welcome back.", "Get ready.", "Go!")) { "$name : reprise sans « Go » : ${said.drop(before)}" }
                 repeat(3) { said.removeAt(said.lastIndex) }
             }
             val p = st.phase!!
@@ -224,7 +224,7 @@ class FullSessionEngineTest {
             if (said.isNotEmpty() || e.state.value.remainingMs != before.remainingMs) problems += "$key : le chrono ou la voix a repris tout seul"
             e.togglePause()
             testScheduler.advanceTimeBy(WorkoutEngine.RESUME_MS); testScheduler.runCurrent()
-            if (said.take(2) != listOf("Resuming.", "Get ready.")) problems += "$key : reprise sans « Resume, Get ready » ($said)"
+            if (said.take(2) != listOf("Welcome back.", "Get ready.")) problems += "$key : reprise sans « Resume, Get ready » ($said)"
             said.clear()
             while (e.state.value.running) {
                 val s = e.state.value
@@ -285,7 +285,7 @@ class FullSessionEngineTest {
         assertEquals(index, e.state.value.index)
         assertTrue(e.state.value.remainingMs > full - 1_000)
         assertTrue(said.toString(), said.any { it.endsWith("go!") })
-        assertEquals(said.toString(), listOf("Resuming.", "Get ready."), said.take(2))
+        assertEquals(said.toString(), listOf("Welcome back.", "Get ready."), said.take(2))
         assertTrue("« Go » doublé avec l'annonce de l'exercice : $said", "Go!" !in said)
         e.stop()
         e.reset()
