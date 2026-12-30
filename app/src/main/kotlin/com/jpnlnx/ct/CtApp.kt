@@ -32,7 +32,7 @@ class CtApp : Application() {
     /** Erreur de stockage notée dans [storageError] ; toute autre erreur reste un plantage (rapport de plantage). */
     fun onBackgroundError(e: Throwable) {
         if (isStorageError(e)) {
-            Log.w("PrepareYourself", "Stockage inaccessible", e)
+            Log.w("PrepUrself", "Stockage inaccessible", e)
             storageError.value = true
         } else {
             Thread.getDefaultUncaughtExceptionHandler()?.uncaughtException(Thread.currentThread(), e)

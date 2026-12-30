@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PrepareYourself"
+rootProject.name = "PrepUrself"
 include(":core", ":app")

@@ -141,14 +141,14 @@ class Prefs(private val context: Context) {
         get() = sp.getInt("weeklyGoal", 3)
         set(value) = sp.edit().putInt("weeklyGoal", value.coerceIn(1, 7)).apply()
 
-    /** Sauvegarde automatique chaque semaine dans Téléchargements/PrepareYourself (propre au téléphone, hors sauvegarde JSON). */
+    /** Sauvegarde automatique chaque semaine dans Téléchargements/PrepUrself (propre au téléphone, hors sauvegarde JSON). */
     var weeklyBackup: Boolean
         get() = sp.getBoolean("weeklyBackup", true)
         set(value) = sp.edit().putBoolean("weeklyBackup", value).apply()
 
     /**
      * Dossier choisi pour la sauvegarde hebdomadaire (adresse d'arborescence du sélecteur d'Android, avec une
-     * permission gardée), null pour Téléchargements/PrepareYourself. Propre au téléphone, hors sauvegarde JSON.
+     * permission gardée), null pour Téléchargements/PrepUrself. Propre au téléphone, hors sauvegarde JSON.
      */
     var backupFolder: String?
         get() = sp.getString("backupFolder", null)

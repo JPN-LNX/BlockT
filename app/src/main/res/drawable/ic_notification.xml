@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prepare Yourself : haltère dans l'anneau, en blanc pour la barre de notification
+<!-- PrepUrself : haltère dans l'anneau, en blanc pour la barre de notification
      (même dessin que l'icône, réduit de 108 à 24). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

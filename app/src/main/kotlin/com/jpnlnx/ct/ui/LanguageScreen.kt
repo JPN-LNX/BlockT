@@ -35,7 +35,7 @@ fun LanguageScreen(vm: MainViewModel) {
                 .padding(24.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("Prepare Yourself", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Accent)
+            Text("PrepUrself", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Accent)
             Spacer(Modifier.height(8.dp))
             // Titre dans les 6 langues : l'interface n'a pas encore de langue choisie.
             Text("Language · Langue · Idioma · 语言 · भाषा · اللغة", style = MaterialTheme.typography.titleMedium, color = TextMuted)
