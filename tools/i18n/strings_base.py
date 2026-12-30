@@ -6,7 +6,7 @@ def t(key, en, fr, es, zh, hi, ar):
     assert key not in S, key
     S[key] = (en, fr, es, zh, hi, ar)
 
-t("app_name", "Prepare", "Prepare", "Prepare", "Prepare", "Prepare", "Prepare")
+t("app_name", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself")
 # Phases
 t("phase_get_ready", "Get ready", "Préparation", "Preparación", "准备", "तैयारी", "استعد")
 t("phase_warmup", "Warm-up", "Échauffement", "Calentamiento", "热身", "वार्म-अप", "الإحماء")

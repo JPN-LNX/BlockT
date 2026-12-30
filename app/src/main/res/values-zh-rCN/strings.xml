@@ -442,7 +442,7 @@
     <string name="msg_no_video_app">此手机上没有可进行网页搜索的应用</string>
     <string name="settings">设置</string>
     <string name="set_language">语言</string>
-    <string name="set_language_help">界面和语音。动作名称保持英文。也可以在 Android 设置 › 应用 › Prepare › 语言 中选择。</string>
+    <string name="set_language_help">界面和语音。动作名称保持英文。也可以在 Android 设置 › 应用 › PrepUrself › 语言 中选择。</string>
     <string name="set_theme">主题</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
