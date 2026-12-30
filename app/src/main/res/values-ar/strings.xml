@@ -442,7 +442,7 @@
     <string name="msg_no_video_app">لا يوجد تطبيق يمكنه البحث على الويب في هذا الهاتف</string>
     <string name="settings">الإعدادات</string>
     <string name="set_language">اللغة</string>
-    <string name="set_language_help">الواجهة والصوت. تبقى أسماء التمارين بالإنجليزية. يتيح أندرويد أيضًا اختيار اللغة من الإعدادات › التطبيقات › PY › اللغة.</string>
+    <string name="set_language_help">الواجهة والصوت. تبقى أسماء التمارين بالإنجليزية. يتيح أندرويد أيضًا اختيار اللغة من الإعدادات › التطبيقات › PY (Workout) › اللغة.</string>
     <string name="set_theme">المظهر</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
