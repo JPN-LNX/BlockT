@@ -72,8 +72,8 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
             AppLanguage.HI -> Locale("hi", "IN")
             AppLanguage.AR -> Locale("ar")
         }
-        /** Étiquette du journal de la voix (adb logcat -s VivaxVoice). */
-        const val VOICE_LOG = "VivaxVoice"
+        /** Étiquette du journal de la voix (adb logcat -s PYVoice). */
+        const val VOICE_LOG = "PYVoice"
         /** Une phrase en attente depuis plus longtemps est dépassée. */
         private const val STALE_MS = 1500L
         private const val CHANNEL = "workout"
@@ -152,7 +152,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
     private fun acquireWakeLock() {
         if (wakeLock?.isHeld == true) return
         wakeLock = getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Vivax:workout")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PrepareYourself:workout")
             .apply { acquire(4 * 60 * 60 * 1000L) }
     }
 
@@ -527,7 +527,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         )
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title.ifEmpty { "Vivax" })
+            .setContentTitle(title.ifEmpty { "Prepare Yourself" })
             .setContentText(text)
             .setContentIntent(open)
             .setOngoing(true)
