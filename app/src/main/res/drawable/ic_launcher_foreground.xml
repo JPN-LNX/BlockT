@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône « Haltère dans l'anneau » : haltère blanc entouré de l'anneau vert de la séance, sur fond bleu électrique (#2D6BFF). -->
+<!-- Icône « Haltère dans l'anneau » : haltère blanc entouré de l'anneau vert de la séance, sur fond bleu nuit (#0F1E4A). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -7,7 +7,7 @@
     android:viewportHeight="108">
     <!-- Piste de l'anneau (rayon 25 : reste dans la zone sûre de 66 dp) -->
     <path
-        android:strokeColor="#5C8BFF"
+        android:strokeColor="#26386F"
         android:strokeWidth="5"
         android:fillColor="#00000000"
         android:pathData="M54,29a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z" />
@@ -18,20 +18,23 @@
         android:strokeLineCap="round"
         android:fillColor="#00000000"
         android:pathData="M54,29A25,25 0,1 1,29.6 59.5" />
-    <!-- Haltère : barre, disques extérieurs, disques intérieurs -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M43,52h22a1,1 0,0 1,1 1v2a1,1 0,0 1,-1 1h-22a1,1 0,0 1,-1 -1v-2a1,1 0,0 1,1 -1z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M38,44h1.5a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-1.5a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M68.5,44h1.5a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-1.5a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M42.5,47.5h0.5a1.5,1.5 0,0 1,1.5 1.5v10a1.5,1.5 0,0 1,-1.5 1.5h-0.5a1.5,1.5 0,0 1,-1.5 -1.5v-10a1.5,1.5 0,0 1,1.5 -1.5z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M65,47.5h0.5a1.5,1.5 0,0 1,1.5 1.5v10a1.5,1.5 0,0 1,-1.5 1.5h-0.5a1.5,1.5 0,0 1,-1.5 -1.5v-10a1.5,1.5 0,0 1,1.5 -1.5z" />
+    <!-- Haltère réduit à 88 % -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.88" android:scaleY="0.88">
+        <!-- Haltère : barre, disques extérieurs, disques intérieurs -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M43,52h22a1,1 0,0 1,1 1v2a1,1 0,0 1,-1 1h-22a1,1 0,0 1,-1 -1v-2a1,1 0,0 1,1 -1z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M38,44h1.5a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-1.5a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M68.5,44h1.5a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-1.5a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M42.5,47.5h0.5a1.5,1.5 0,0 1,1.5 1.5v10a1.5,1.5 0,0 1,-1.5 1.5h-0.5a1.5,1.5 0,0 1,-1.5 -1.5v-10a1.5,1.5 0,0 1,1.5 -1.5z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M65,47.5h0.5a1.5,1.5 0,0 1,1.5 1.5v10a1.5,1.5 0,0 1,-1.5 1.5h-0.5a1.5,1.5 0,0 1,-1.5 -1.5v-10a1.5,1.5 0,0 1,1.5 -1.5z" />
+    </group>
 </vector>

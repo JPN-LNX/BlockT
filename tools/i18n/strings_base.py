@@ -6,7 +6,7 @@ def t(key, en, fr, es, zh, hi, ar):
     assert key not in S, key
     S[key] = (en, fr, es, zh, hi, ar)
 
-t("app_name", "PYFit", "PYFit", "PYFit", "PYFit", "PYFit", "PYFit")
+t("app_name", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself", "PrepUrself")
 # Phases
 t("phase_get_ready", "Get ready", "Préparation", "Preparación", "准备", "तैयारी", "استعد")
 t("phase_warmup", "Warm-up", "Échauffement", "Calentamiento", "热身", "वार्म-अप", "الإحماء")
@@ -52,4 +52,4 @@ t("resume", "Resume", "Reprendre", "Reanudar", "继续", "फिर शुरू
 t("pause", "Pause", "Pause", "Pausa", "暂停", "रोकें", "إيقاف مؤقت")
 t("skip", "Skip", "Passer", "Saltar", "跳过", "छोड़ें", "تخطٍّ")
 t("backup_write_failed", "Could not write the file", "Impossible d'écrire le fichier", "No se pudo escribir el archivo", "无法写入文件", "फ़ाइल नहीं लिखी जा सकी", "تعذّرت كتابة الملف")
-t("backup_not_blockt", "This file is not a Prepare Yourself backup", "Ce fichier n'est pas une sauvegarde Prepare Yourself", "Este archivo no es una copia de seguridad de Prepare Yourself", "此文件不是 Prepare Yourself 备份", "यह फ़ाइल Prepare Yourself बैकअप नहीं है", "هذا الملف ليس نسخة احتياطية من Prepare Yourself")
+t("backup_not_blockt", "This file is not a PrepUrself backup", "Ce fichier n'est pas une sauvegarde PrepUrself", "Este archivo no es una copia de seguridad de PrepUrself", "此文件不是 PrepUrself 备份", "यह फ़ाइल PrepUrself बैकअप नहीं है", "هذا الملف ليس نسخة احتياطية من PrepUrself")

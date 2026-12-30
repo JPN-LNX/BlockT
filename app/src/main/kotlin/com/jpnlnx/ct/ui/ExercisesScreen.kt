@@ -286,7 +286,7 @@ fun ExercisesScreen(vm: MainViewModel) {
         FloatingActionButton(
             onClick = { editing = ExerciseEntity(name = "", category = category.code, zone = if (zoneFilter == 0) 1 else zoneFilter, level = 2) },
             containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = androidx.compose.ui.graphics.Color.White,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),

@@ -223,7 +223,7 @@ private fun Calendar(
                                 .clip(CircleShape)
                                 .clickable { onDay(date) }
                             if (isMarked) m = m.background(marked[date]?.let { formatColor(it.format, it == FormatKey.MOVEMENT_PATTERN) } ?: CtBlue)
-                            if (date == selected) m = m.border(2.dp, if (isMarked) (if (dark) Color.White else Color(0xFF0B2A80)) else accent, CircleShape)
+                            if (date == selected) m = m.border(2.dp, if (isMarked) (if (dark) Color.White else CtNavy) else accent, CircleShape)
                             Box(m, contentAlignment = Alignment.Center) {
                                 Text(
                                     "$dayNum",
