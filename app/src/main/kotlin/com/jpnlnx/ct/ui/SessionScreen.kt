@@ -437,7 +437,7 @@ fun SessionScreen(vm: MainViewModel) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ControlButton("⏮", stringResource(R.string.go_back)) { WorkoutEngine.back() }
-            ControlButton(if (s.paused) "▶" else "⏸", stringResource(if (s.paused) R.string.resume else R.string.pause), big = true) {
+            ControlButton(if (s.paused) "▶\uFE0E" else "⏸\uFE0E", stringResource(if (s.paused) R.string.resume else R.string.pause), big = true) {
                 WorkoutService.send(context, WorkoutService.ACTION_PAUSE)
             }
             ControlButton("⏭", stringResource(R.string.skip)) { WorkoutService.send(context, WorkoutService.ACTION_SKIP) }
