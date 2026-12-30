@@ -35,7 +35,9 @@ fun LanguageScreen(vm: MainViewModel) {
                 .padding(24.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("BlockT", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Accent)
+            Text("Vivax", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Accent)
+            // Nom complet : « Vivax – Functional Training » (sous-titre en anglais, comme les noms d'exercices).
+            Text("Functional Training", style = MaterialTheme.typography.titleMedium, color = TextMuted)
             Spacer(Modifier.height(8.dp))
             // Titre dans les 6 langues : l'interface n'a pas encore de langue choisie.
             Text("Language · Langue · Idioma · 语言 · भाषा · اللغة", style = MaterialTheme.typography.titleMedium, color = TextMuted)

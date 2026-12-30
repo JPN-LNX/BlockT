@@ -107,7 +107,7 @@ fun DataScreen(vm: MainViewModel, onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                 )
-                // Emplacement de la copie hebdomadaire : Téléchargements/BlockT ou un dossier choisi.
+                // Emplacement de la copie hebdomadaire : Téléchargements/Vivax ou un dossier choisi.
                 Text(
                     stringResource(R.string.backup_folder, weeklyBackup.folder ?: stringResource(R.string.backup_folder_downloads)),
                     Modifier.padding(top = 8.dp),
@@ -153,11 +153,11 @@ fun DataScreen(vm: MainViewModel, onBack: () -> Unit) {
     }
 }
 
-/** « BlockT-auto-hebdo-20261220-073000.json » → « 20/12/2026 07:30 » (format court de la langue). */
+/** « Vivax-auto-hebdo-20261220-073000.json » → « 20/12/2026 07:30 » (format court de la langue). */
 @Composable
 private fun autoBackupLabel(name: String): String {
     val locale = LocalConfiguration.current.locales[0]
-    val stamp = name.removePrefix(com.jpnlnx.ct.data.WeeklyBackup.PREFIX).removeSuffix(".json")
+    val stamp = com.jpnlnx.ct.data.WeeklyBackup.stamp(name)
     return runCatching {
         java.time.LocalDateTime.parse(stamp, DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
             .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(locale))

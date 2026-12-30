@@ -14,7 +14,7 @@ enum class Evidence {
     DIRECT,
     /** Le livre traite un format proche ou un principe, l'appli s'en écarte. */
     RELATED,
-    /** Aucun livre ne traite ce format : format propre à BlockT. */
+    /** Aucun livre ne traite ce format : format propre à Vivax. */
     NONE,
 }
 

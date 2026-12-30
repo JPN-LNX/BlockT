@@ -108,4 +108,11 @@ class BackupTest {
         val v4 = CtJson.decodeFromString<Backup>(old.replace("\"version\":5", "\"version\":4")).importedExercises()
         assertEquals(3, v4.size)
     }
+
+    @Test
+    fun `apres le renommage en Vivax, les sauvegardes BlockT et CT restent importables`() {
+        assertEquals("Vivax", Backup(exportedAt = 1, exercises = emptyList(), sessions = emptyList(), favorites = emptyList()).app)
+        assertTrue(listOf("Vivax", "BlockT", "CT").all { it in BACKUP_APP_NAMES })
+        assertTrue("Other" !in BACKUP_APP_NAMES)
+    }
 }
