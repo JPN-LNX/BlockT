@@ -82,6 +82,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -1087,21 +1088,35 @@ fun Label(text: String) {
     )
 }
 
-/** Couleur de pastille de chaque zone. */
-@Composable
+/**
+ * Couleur de pastille de chaque zone, bien distinctes : haut bleu vif, bas vert, core framboise, full body ambre
+ * (mêmes familles que les schémas de mouvement).
+ */
 fun zoneColor(z: Zone): Color = when (z) {
-    Zone.UPPER -> Accent
-    Zone.LOWER -> EffortGreen
-    Zone.CORE -> TransitionOrange
-    Zone.FULL -> PauseSlate
+    Zone.UPPER -> Color(0xFF2D6BFF)
+    Zone.LOWER -> Color(0xFF12945F)
+    Zone.CORE -> Color(0xFFDB2777)
+    Zone.FULL -> Color(0xFFF59E0B)
 }
 
-/** Zone dont un schéma prend la couleur sur la carte : jambes en bas, poussées et tirages en haut, core, carry en full body. */
-private fun patternZone(p: Pattern): Zone = when (p) {
-    Pattern.SQUAT, Pattern.HINGE, Pattern.LUNGE -> Zone.LOWER
-    Pattern.PUSH_H, Pattern.PUSH_V, Pattern.PULL_H, Pattern.PULL_V -> Zone.UPPER
-    Pattern.ROTATION -> Zone.CORE
-    Pattern.CARRY, Pattern.NONE -> Zone.FULL
+/**
+ * Couleur de pastille de chaque schéma de mouvement, une par schéma : jambes en verts (squat vert, charnière
+ * bleu-vert, fente vert anis), poussées en bleus (horizontale bleu vif, verticale cyan), tirages (horizontal
+ * bleu nuit, éclairci en thème sombre, vertical violet), core framboise, porté ambre.
+ */
+@Composable
+@ReadOnlyComposable
+fun patternColor(p: Pattern): Color = when (p) {
+    Pattern.SQUAT -> Color(0xFF12945F)
+    Pattern.HINGE -> Color(0xFF0D9488)
+    Pattern.LUNGE -> Color(0xFF84CC16)
+    Pattern.PUSH_H -> Color(0xFF2D6BFF)
+    Pattern.PUSH_V -> Color(0xFF06B6D4)
+    Pattern.PULL_H -> if (LocalCtColors.current.dark) Color(0xFF9DB0FF) else Color(0xFF1E2F6B)
+    Pattern.PULL_V -> Color(0xFF7C3AED)
+    Pattern.ROTATION -> Color(0xFFDB2777)
+    Pattern.CARRY -> Color(0xFFF59E0B)
+    Pattern.NONE -> TextMuted
 }
 
 /** Icône dessinée de chaque matériel, au trait, dans la couleur donnée. */
@@ -1219,7 +1234,7 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
                 // Movement Pattern : les 9 schémas dans l'ordre du tour, pastille de la couleur de leur zone.
                 if (s.movementPattern) Pattern.ROUND.forEach { p ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).background(zoneColor(patternZone(p)), CircleShape))
+                        Box(Modifier.size(10.dp).background(patternColor(p), CircleShape))
                         Spacer(Modifier.width(6.dp))
                         Text(p.text(), style = MaterialTheme.typography.bodyMedium)
                     }
