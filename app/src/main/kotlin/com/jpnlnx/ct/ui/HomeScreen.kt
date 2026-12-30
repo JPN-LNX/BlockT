@@ -153,7 +153,7 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("PrepUrself", fontWeight = FontWeight.Bold, color = Accent) },
+            title = { Text("Vivax", fontWeight = FontWeight.Bold, color = Accent) },
             actions = {
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings)) }
             },

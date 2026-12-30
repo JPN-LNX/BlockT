@@ -110,8 +110,8 @@ class BackupTest {
     }
 
     @Test
-    fun `apres le renommage en PrepUrself, les sauvegardes Prepare Yourself, Vivax, BlockT et CT restent importables`() {
-        assertEquals("PrepUrself", Backup(exportedAt = 1, exercises = emptyList(), sessions = emptyList(), favorites = emptyList()).app)
+    fun `apres le retour a Vivax, les sauvegardes PrepUrself, Prepare Yourself, BlockT et CT restent importables`() {
+        assertEquals("Vivax", Backup(exportedAt = 1, exercises = emptyList(), sessions = emptyList(), favorites = emptyList()).app)
         assertTrue(listOf("PrepUrself", "PrepareYourself", "Vivax", "BlockT", "CT").all { it in BACKUP_APP_NAMES })
         assertTrue("Other" !in BACKUP_APP_NAMES)
     }

@@ -7,19 +7,19 @@ def t(key, en, fr, es, zh, hi, ar):
 t("set_group_about", "About", "À propos", "Acerca de", "关于", "परिचय", "حول")
 t("principles_title", "Principles", "Principes", "Principios", "原则", "सिद्धांत", "المبادئ")
 t("principles_help",
-  "Movements, not muscles: the 10 principles that guide PrepUrself.",
-  "Des mouvements, pas des muscles : les 10 principes qui guident PrepUrself.",
-  "Movimientos, no músculos: los 10 principios que guían PrepUrself.",
-  "练动作，而不是练单块肌肉：指导 PrepUrself 的 10 条原则。",
-  "मांसपेशियाँ नहीं, मूवमेंट: PrepUrself को दिशा देने वाले 10 सिद्धांत।", "حركات لا عضلات: المبادئ العشرة التي يقوم عليها PrepUrself.")
+  "Movements, not muscles: the 10 principles that guide Vivax.",
+  "Des mouvements, pas des muscles : les 10 principes qui guident Vivax.",
+  "Movimientos, no músculos: los 10 principios que guían Vivax.",
+  "练动作，而不是练单块肌肉：指导 Vivax 的 10 条原则。",
+  "मांसपेशियाँ नहीं, मूवमेंट: Vivax को दिशा देने वाले 10 सिद्धांत।", "حركات لا عضلات: المبادئ العشرة التي يقوم عليها Vivax.")
 t("principles_read", "Read", "Lire", "Leer", "查看", "पढ़ें", "قراءة")
 t("close", "Close", "Fermer", "Cerrar", "关闭", "बंद करें", "إغلاق")
 t("principles_intro",
-  "PrepUrself does not train muscles in isolation. It favors compound, multi-joint exercises built around the fundamental movement patterns.",
-  "PrepUrself ne propose pas un entraînement par muscle isolé. Il privilégie les exercices polyarticulaires, organisés autour des grands schémas de mouvement.",
-  "PrepUrself no entrena músculos aislados. Prioriza los ejercicios multiarticulares, organizados en torno a los patrones de movimiento fundamentales.",
-  "PrepUrself 不做单块肌肉的孤立训练，而是优先选择多关节复合动作，围绕基本动作模式来组织训练。",
-  "PrepUrself अलग-अलग मांसपेशियों को अलग से ट्रेन नहीं करता। यह कई जोड़ों वाली कंपाउंड एक्सरसाइज़ को प्राथमिकता देता है, जो बुनियादी मूवमेंट पैटर्न पर आधारित हैं।", "لا يدرّب PrepUrself العضلات بمعزل عن بعضها. بل يفضّل التمارين المركّبة متعددة المفاصل المبنية حول أنماط الحركة الأساسية.")
+  "Vivax does not train muscles in isolation. It favors compound, multi-joint exercises built around the fundamental movement patterns.",
+  "Vivax ne propose pas un entraînement par muscle isolé. Il privilégie les exercices polyarticulaires, organisés autour des grands schémas de mouvement.",
+  "Vivax no entrena músculos aislados. Prioriza los ejercicios multiarticulares, organizados en torno a los patrones de movimiento fundamentales.",
+  "Vivax 不做单块肌肉的孤立训练，而是优先选择多关节复合动作，围绕基本动作模式来组织训练。",
+  "Vivax अलग-अलग मांसपेशियों को अलग से ट्रेन नहीं करता। यह कई जोड़ों वाली कंपाउंड एक्सरसाइज़ को प्राथमिकता देता है, जो बुनियादी मूवमेंट पैटर्न पर आधारित हैं।", "لا يدرّب Vivax العضلات بمعزل عن بعضها. بل يفضّل التمارين المركّبة متعددة المفاصل المبنية حول أنماط الحركة الأساسية.")
 
 P = [
  ("Movements, not muscles", "Des mouvements, pas des muscles", "Movimientos, no músculos", "练动作，不练单块肌肉", "मांसपेशियाँ नहीं, मूवमेंट",
@@ -99,6 +99,6 @@ PA = [
 for i, (p, a) in enumerate(zip(P, PA), 1):
     t(f"principle_{i}_title", *p[:5], a[0])
     t(f"principle_{i}_body", *p[5:], a[1])
-t("donate_title", "Support PrepUrself", "Soutenir PrepUrself", "Apoyar PrepUrself", "支持 PrepUrself", "PrepUrself का समर्थन करें", "ادعم PrepUrself")
-t("donate_help", "PrepUrself is free, with no ads and no trackers. If you enjoy it, you can support its development with a donation.", "PrepUrself est gratuit, sans publicité ni traqueur. Si l'appli vous plaît, vous pouvez soutenir son développement par un don.", "PrepUrself es gratuito, sin anuncios ni rastreadores. Si te gusta, puedes apoyar su desarrollo con una donación.", "PrepUrself 免费，无广告，无跟踪。如果你喜欢，可以通过捐赠支持它的开发。", "PrepUrself मुफ़्त है, बिना विज्ञापन और बिना ट्रैकर के। अगर आपको पसंद है, तो दान देकर इसके विकास में मदद कर सकते हैं।", "PrepUrself مجاني، بلا إعلانات ولا متتبعات. إن أعجبك، يمكنك دعم تطويره بتبرّع.")
+t("donate_title", "Support Vivax", "Soutenir Vivax", "Apoyar Vivax", "支持 Vivax", "Vivax का समर्थन करें", "ادعم Vivax")
+t("donate_help", "Vivax is free, with no ads and no trackers. If you enjoy it, you can support its development with a donation.", "Vivax est gratuit, sans publicité ni traqueur. Si l'appli vous plaît, vous pouvez soutenir son développement par un don.", "Vivax es gratuito, sin anuncios ni rastreadores. Si te gusta, puedes apoyar su desarrollo con una donación.", "Vivax 免费，无广告，无跟踪。如果你喜欢，可以通过捐赠支持它的开发。", "Vivax मुफ़्त है, बिना विज्ञापन और बिना ट्रैकर के। अगर आपको पसंद है, तो दान देकर इसके विकास में मदद कर सकते हैं।", "Vivax مجاني، بلا إعلانات ولا متتبعات. إن أعجبك، يمكنك دعم تطويره بتبرّع.")
 t("donate_button", "Donate", "Faire un don", "Donar", "捐赠", "दान करें", "تبرّع")

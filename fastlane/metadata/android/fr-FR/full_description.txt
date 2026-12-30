@@ -1,7 +1,7 @@
-<p>PrepUrself compose pour vous une séance de circuit training complète à partir du matériel dont vous disposez, puis la guide à la voix, du premier échauffement au dernier exercice.</p>
+<p>Vivax compose pour vous une séance de circuit training complète à partir du matériel dont vous disposez, puis la guide à la voix, du premier échauffement au dernier exercice.</p>
 
 <p><b>Principes</b></p>
-<p>Des mouvements, pas des muscles : PrepUrself ne propose pas un entraînement par muscle isolé. Il privilégie les exercices polyarticulaires, organisés autour des grands schémas de mouvement.</p>
+<p>Des mouvements, pas des muscles : Vivax ne propose pas un entraînement par muscle isolé. Il privilégie les exercices polyarticulaires, organisés autour des grands schémas de mouvement.</p>
 <ol>
 <li><b>Des mouvements, pas des muscles</b> : squat, charnière de hanche, fente, poussée, tirage, porté et core d'abord. L'isolation reste marginale (quelques exercices utiles d'épaules, d'avant-bras ou de bassin) et n'entre jamais dans le format Movement Pattern.</li>
 <li><b>Un entraînement fonctionnel</b> : gagner une force utile au quotidien et au sport ; travail debout, sur une jambe ou un bras, dans les 3 plans de mouvement, gainage et anti-rotation plutôt qu'esthétique.</li>

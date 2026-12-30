@@ -83,7 +83,7 @@ fun TutorialScreen(onDone: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "PrepUrself",
+                    "Vivax",
                     Modifier
                         .weight(1f)
                         .padding(start = 12.dp),
