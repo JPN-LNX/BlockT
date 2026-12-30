@@ -64,6 +64,8 @@ data class Phrases(
     /** Reprise après une pause : « Resume », puis getReady, puis ce « Go » quand le chrono repart. */
     val resume: String,
     val resumeGo: String,
+    /** Encouragement aux trois quarts du dernier effort de chaque bloc (ou tour), entre « Halfway! » et le 3, 2, 1. */
+    val keepItUp: String,
 ) {
     companion object {
         val EN = Phrases(
@@ -98,6 +100,7 @@ data class Phrases(
             finisher = "Finisher. ",
             resume = "Welcome back.",
             resumeGo = "Go!",
+            keepItUp = "Keep it up!",
         )
 
         val FR = Phrases(
@@ -132,6 +135,7 @@ data class Phrases(
             finisher = "Finisher. ",
             resume = "Reprise.",
             resumeGo = "C'est parti !",
+            keepItUp = "Continuez comme ça !",
         )
 
         val ES = Phrases(
@@ -166,6 +170,7 @@ data class Phrases(
             finisher = "Finisher. ",
             resume = "Reanudamos.",
             resumeGo = "¡Vamos!",
+            keepItUp = "¡Sigue así!",
         )
 
         val ZH = Phrases(
@@ -200,6 +205,7 @@ data class Phrases(
             finisher = "终极冲刺。",
             resume = "继续。",
             resumeGo = "开始！",
+            keepItUp = "坚持住！",
         )
 
         val HI = Phrases(
@@ -234,6 +240,7 @@ data class Phrases(
             finisher = "फ़िनिशर। ",
             resume = "फिर से शुरू।",
             resumeGo = "शुरू!",
+            keepItUp = "ऐसे ही जारी रखें!",
         )
 
         val AR = Phrases(
@@ -268,6 +275,7 @@ data class Phrases(
             finisher = "التمرين الختامي. ",
             resume = "استئناف.",
             resumeGo = "انطلق!",
+            keepItUp = "واصل هكذا!",
         )
 
         fun of(language: AppLanguage): Phrases = when (language) {

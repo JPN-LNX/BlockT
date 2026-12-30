@@ -246,7 +246,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         // sont sautés ; une autre annonce (exercice, repos…) remplace les phrases en retard.
         if (unstarted.values.any { now - it > STALE_MS }) {
             val ph = WorkoutEngine.phrases
-            if (line.text.length <= 2 || line.text == ph.halfway || line.text == ph.switchIn3) {
+            if (line.text.length <= 2 || line.text == ph.halfway || line.text == ph.switchIn3 || line.text == ph.keepItUp) {
                 Log.i(VOICE_LOG, "skip ${line.text}")
                 return
             }
