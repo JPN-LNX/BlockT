@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PrepUrself"
+rootProject.name = "Vivax"
 include(":core", ":app")
