@@ -52,6 +52,9 @@ object Timeline {
     const val CUE_SPOKEN_SEC = 2
     /** « Switch in 3 » ne commence pas avant cette seconde, pour laisser finir le départ. */
     const val SWITCH_MIN_START = 3
+    /** « Keep it up! » : écart minimal après « Halfway! » et durée laissée pour le dire avant le 3, 2, 1. */
+    const val KEEP_IT_UP_GAP_SEC = 2
+    const val KEEP_IT_UP_SPOKEN_SEC = 2
 
     /**
      * Enchaînement complet : préparation, échauffement (exercices de 30 s sans pause), bloc force (tri-sets
@@ -414,12 +417,26 @@ object Timeline {
             }
             if (e == null || e.halfway) say(half, ph.halfway)
         }
+        // Encouragement aux trois quarts du dernier effort de chaque bloc (ou tour), quand la fatigue monte : après
+        // « Halfway! » et avant le 3, 2, 1, sans chevaucher le conseil technique (dit avant la mi-exercice).
+        if (lastEffortOfBlock(phases, index)) {
+            val at = d * 3 / 4
+            if (at >= d / 2 + KEEP_IT_UP_GAP_SEC && at + KEEP_IT_UP_SPOKEN_SEC <= d - 3) say(at, ph.keepItUp)
+        }
         // Compte à rebours 3, 2, 1 à la fin de chaque phase (sauf les étirements, enchaînés en douceur).
         if (phase.type != PhaseType.COOLDOWN) for (n in 3 downTo 1) if (d - n > 0) say(d - n, "$n")
         // Plusieurs annonces à la même seconde (départ, hauteur des sangles, moitié de la séance) : une seule phrase,
         // dite d'un trait, plutôt que des phrases en file d'attente qui partent avec plusieurs secondes de retard.
         for ((at, list) in lines) lines[at] = merged(list)
         return lines
+    }
+
+    /** Dernier effort d'un bloc (ou d'un tour) de la partie principale, hors finisher. */
+    internal fun lastEffortOfBlock(phases: List<Phase>, index: Int): Boolean {
+        val p = phases[index]
+        if (p.type != PhaseType.EFFORT || p.section != Section.CIRCUIT || p.finisher || p.block < 0) return false
+        val nextEffort = (index + 1 until phases.size).firstOrNull { phases[it].type == PhaseType.EFFORT && phases[it].section == Section.CIRCUIT }
+        return nextEffort == null || phases[nextEffort].block != p.block || phases[nextEffort].finisher
     }
 
     /** Annonces consécutives de même langue réunies en une phrase (« Rest. Next: Suspensions Row. Straps high. »). */
