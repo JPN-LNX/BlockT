@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Généré par tools/i18n/generate.py : ne pas modifier à la main. -->
 <resources>
-    <string name="app_name">BlockT</string>
+    <string name="app_name">Vivax</string>
     <string name="phase_get_ready">Get ready</string>
     <string name="phase_warmup">Warm-up</string>
     <string name="phase_effort">Effort</string>
@@ -42,7 +42,7 @@
     <string name="pause">Pause</string>
     <string name="skip">Skip</string>
     <string name="backup_write_failed">Could not write the file</string>
-    <string name="backup_not_blockt">This file is not a BlockT backup</string>
+    <string name="backup_not_blockt">This file is not a Vivax backup</string>
     <string name="format_hiit">HIIT</string>
     <string name="format_hiit_help">Blocks of 4 exercises done twice: effort then recovery (30 s / 30 s), break between blocks</string>
     <string name="format_mobility">Mobility</string>
@@ -164,7 +164,7 @@
     <string name="filters">Filters</string>
     <string name="filters_clear">Reset</string>
     <string name="block_force_short">Strength</string>
-    <string name="crash_title">BlockT stopped</string>
+    <string name="crash_title">Vivax stopped</string>
     <string name="crash_help">Sorry, the app crashed. Copy or share this report and send it so the bug can be fixed.</string>
     <string name="crash_copy">Copy</string>
     <string name="crash_share">Share</string>
@@ -182,7 +182,7 @@
     <string name="format_movement_pattern" translatable="false">Movement Pattern</string>
     <string name="tab_sources">Sources</string>
     <string name="sources_title">Sources</string>
-    <string name="sources_intro">Pros and cons of each format as BlockT runs it, and the books behind it. BlockT is a personal app: this is not medical advice.</string>
+    <string name="sources_intro">Pros and cons of each format as Vivax runs it, and the books behind it. Vivax is a personal app: this is not medical advice.</string>
     <string name="sources_force_block">Strength block (tri-set)</string>
     <string name="sources_copy">Copy</string>
     <string name="sources_copied">Reference copied</string>
@@ -191,16 +191,16 @@
     <string name="evidence_direct">Direct source</string>
     <string name="evidence_related">Related source, different protocol</string>
     <string name="evidence_none">No direct source</string>
-    <string name="source_note_circuit">The book that created circuit training at the University of Leeds: stations done one after another with little rest. BlockT keeps the idea with blocks of 4 exercises.</string>
-    <string name="source_note_tabata">By the author of the protocol. The original is 8 all-out 20 s sprints on a bike; BlockT keeps the 20 s / 10 s rhythm with varied exercises, at a lower intensity.</string>
-    <string name="source_note_emom">Cross-training format described in these practical books, where a set number of reps is done every minute. BlockT uses 40 s of effort and 20 s of recovery instead of reps.</string>
+    <string name="source_note_circuit">The book that created circuit training at the University of Leeds: stations done one after another with little rest. Vivax keeps the idea with blocks of 4 exercises.</string>
+    <string name="source_note_tabata">By the author of the protocol. The original is 8 all-out 20 s sprints on a bike; Vivax keeps the 20 s / 10 s rhythm with varied exercises, at a lower intensity.</string>
+    <string name="source_note_emom">Cross-training format described in these practical books, where a set number of reps is done every minute. Vivax uses 40 s of effort and 20 s of recovery instead of reps.</string>
     <string name="source_note_amrap">Cross-training format described in these practical books: as many rounds as possible in a set time.</string>
-    <string name="source_note_pyramid">No book covers this format: it is specific to BlockT, built on the interval principles of this HIIT reference (length of efforts, recovery).</string>
+    <string name="source_note_pyramid">No book covers this format: it is specific to Vivax, built on the interval principles of this HIIT reference (length of efforts, recovery).</string>
     <string name="source_note_hiit">The reference book on interval training (mostly running and cycling), and a practical French book with bodyweight and equipment workouts.</string>
-    <string name="source_note_movement_pattern">These books organise training around the main movements (squat, hinge, push, pull, carry…). The rounds of 9 patterns in a fixed order are specific to BlockT.</string>
-    <string name="source_note_mobility">A reference book on joint mobility and stretching. It does not set a session format: the order used by BlockT (mobility, then stretches) is its own.</string>
-    <string name="source_note_for_time">Cross-training format described in these practical books: a set amount of work done as fast as possible. The standard targets (12 / 8 reps) and the 10 min cap are BlockT\'s own.</string>
-    <string name="source_note_force_block">The NSCA reference textbook describes chaining several exercises with little or no rest between them. BlockT times the sets (40 s / 40 s) instead of counting loaded reps.</string>
+    <string name="source_note_movement_pattern">These books organise training around the main movements (squat, hinge, push, pull, carry…). The rounds of 9 patterns in a fixed order are specific to Vivax.</string>
+    <string name="source_note_mobility">A reference book on joint mobility and stretching. It does not set a session format: the order used by Vivax (mobility, then stretches) is its own.</string>
+    <string name="source_note_for_time">Cross-training format described in these practical books: a set amount of work done as fast as possible. The standard targets (12 / 8 reps) and the 10 min cap are Vivax\'s own.</string>
+    <string name="source_note_force_block">The NSCA reference textbook describes chaining several exercises with little or no rest between them. Vivax times the sets (40 s / 40 s) instead of counting loaded reps.</string>
     <string name="sources_pros">Pros</string>
     <string name="sources_cons">Cons</string>
     <string name="sources_books">References</string>
@@ -213,7 +213,7 @@
     <string name="pros_amrap">You set your own pace. The round counter gives a score you can compare between sessions. Motivating.</string>
     <string name="cons_amrap">Easy to start too fast. Form can slip while chasing rounds. Scores depend on the exercises drawn, so they are not always comparable.</string>
     <string name="pros_pyramid">Changing effort lengths keep you focused. Short efforts at the start and end ease you in and out. Up to 40 different exercises per session.</string>
-    <string name="cons_pyramid">A format specific to BlockT, with no established protocol. The 50 s efforts in the middle are demanding. Many changes of exercise.</string>
+    <string name="cons_pyramid">A format specific to Vivax, with no established protocol. The 50 s efforts in the middle are demanding. Many changes of exercise.</string>
     <string name="pros_hiit">Effort and recovery are equal (30 s / 30 s), so you can push hard on each exercise. Each exercise is done twice, which helps you learn it.</string>
     <string name="cons_hiit">Fewer different exercises (16). Half of the time is recovery, so less work for the same duration.</string>
     <string name="pros_movement_pattern">Covers every fundamental movement in balance: push and pull, squat and hinge, lunge, core, carry. Uses all your equipment. No break, so a dense session.</string>
@@ -227,10 +227,10 @@
     <string name="section_exercises">Exercises</string>
     <string name="set_group_about">About</string>
     <string name="principles_title">Principles</string>
-    <string name="principles_help">Movements, not muscles: the 10 principles that guide BlockT.</string>
+    <string name="principles_help">Movements, not muscles: the 10 principles that guide Vivax.</string>
     <string name="principles_read">Read</string>
     <string name="close">Close</string>
-    <string name="principles_intro">BlockT does not train muscles in isolation. It favors compound, multi-joint exercises built around the fundamental movement patterns.</string>
+    <string name="principles_intro">Vivax does not train muscles in isolation. It favors compound, multi-joint exercises built around the fundamental movement patterns.</string>
     <string name="principle_1_title">Movements, not muscles</string>
     <string name="principle_1_body">Squat, hip hinge, lunge, push, pull, carry and core come first. Isolation stays marginal (a few useful shoulder, forearm or hip exercises) and never enters the Movement Pattern format.</string>
     <string name="principle_2_title">Functional training</string>
@@ -440,11 +440,11 @@
     <string name="msg_export_failed">Backup failed: %1$s</string>
     <string name="msg_restored">Backup restored: %1$d exercises, %2$d workouts</string>
     <string name="msg_restore_failed">Restore failed: %1$s</string>
-    <string name="msg_storage_error">BlockT cannot read or save its data: the phone storage is probably full. Free up some space, then restart the app.</string>
+    <string name="msg_storage_error">Vivax cannot read or save its data: the phone storage is probably full. Free up some space, then restart the app.</string>
     <string name="msg_no_video_app">No app can run a web search on this phone</string>
     <string name="settings">Settings</string>
     <string name="set_language">Language</string>
-    <string name="set_language_help">Interface and voice. Exercise names stay in English. Android also lets you choose the language in Settings › Apps › BlockT › Language.</string>
+    <string name="set_language_help">Interface and voice. Exercise names stay in English. Android also lets you choose the language in Settings › Apps › Vivax › Language.</string>
     <string name="set_theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
@@ -487,7 +487,7 @@
     <string name="backup_export">Export a backup</string>
     <string name="backup_import">Restore a backup</string>
     <string name="weekly_backup">Automatic weekly backup</string>
-    <string name="weekly_backup_help">A full copy in Downloads/BlockT every 7 days, the last 4 kept. Copy one off the phone from time to time.</string>
+    <string name="weekly_backup_help">A full copy in Downloads/Vivax every 7 days, the last 4 kept. Copy one off the phone from time to time.</string>
     <string name="weekly_backup_last">Last automatic backup: %1$s</string>
     <string name="weekly_backup_none">No automatic backup yet: the first one comes after your first session.</string>
     <string name="backup_signature_help">Before installing a version signed differently (F-Droid), export a backup: the old app must be uninstalled first.</string>
@@ -500,8 +500,8 @@
     <string name="tuto_section">Getting started</string>
     <string name="tuto_replay">See the tutorial again</string>
     <string name="tuto_replay_help">The short presentation shown at first launch.</string>
-    <string name="tuto_0_title">Welcome to BlockT</string>
-    <string name="tuto_0_body">Movements, not muscles: BlockT favors compound exercises built around the main movement patterns, rather than isolated muscles.\n\n• Functional: strength that is useful in daily life and sport.\n• Balanced: the whole body in every session, as much pulling as pushing.\n• Varied: more than 350 exercises that rotate from one session to the next.\n• Progressive: each session ramps up, then eases off. No level to pick.\n• Durable: warm-up, cool-down and back-friendly choices.\n• Timed and guided by voice: keep your eyes off the screen.\n• Little equipment: tick what you have, the app does the rest.\n• Respectful: offline, no account, no ads, no data collected, free software (GPL-3.0).\n\nAll 10 principles: Settings &gt; About.</string>
+    <string name="tuto_0_title">Welcome to Vivax</string>
+    <string name="tuto_0_body">Movements, not muscles: Vivax favors compound exercises built around the main movement patterns, rather than isolated muscles.\n\n• Functional: strength that is useful in daily life and sport.\n• Balanced: the whole body in every session, as much pulling as pushing.\n• Varied: more than 350 exercises that rotate from one session to the next.\n• Progressive: each session ramps up, then eases off. No level to pick.\n• Durable: warm-up, cool-down and back-friendly choices.\n• Timed and guided by voice: keep your eyes off the screen.\n• Little equipment: tick what you have, the app does the rest.\n• Respectful: offline, no account, no ads, no data collected, free software (GPL-3.0).\n\nAll 10 principles: Settings &gt; About.</string>
     <string name="tuto_1_title">Ready from the start</string>
     <string name="tuto_1_body">Everything is already set: 60 min, bodyweight only, with a strength block. You can start a first session right away, or take one minute to see how it works.</string>
     <string name="tuto_2_title">Set up your session</string>
@@ -521,8 +521,8 @@ Start launches the timer.</string>
     <string name="tuto_5_body">Day preferences: save settings for each day of the week; the day\'s button loads them again.\n\nTracking: history, weeks in a row and statistics.\n\nExercises: the library, with filters and search. Your favorites are offered first.</string>
     <string name="tuto_6_title">Your turn</string>
     <string name="tuto_6_body">In Settings (gear icon on the home screen): voice, theme, sounds, multi-week program with deload, backup.\n\nYou can see this tutorial again at any time from Settings.</string>
-    <string name="donate_title">Support BlockT</string>
-    <string name="donate_help">BlockT is free, with no ads and no trackers. If you enjoy it, you can support its development with a donation.</string>
+    <string name="donate_title">Support Vivax</string>
+    <string name="donate_help">Vivax is free, with no ads and no trackers. If you enjoy it, you can support its development with a donation.</string>
     <string name="donate_button">Donate</string>
     <string name="info_button">Info</string>
     <string name="info_title">Info (how to do it)</string>
@@ -557,14 +557,14 @@ Start launches the timer.</string>
     <string name="csv_export_help">One row per workout (date, format, duration, RPE, exercises), to open in a spreadsheet. Not a backup: it cannot be restored.</string>
     <string name="msg_csv_exported">History exported: %1$d workouts</string>
     <string name="backup_folder">Folder: %1$s</string>
-    <string name="backup_folder_downloads">Downloads/BlockT</string>
+    <string name="backup_folder_downloads">Downloads/Vivax</string>
     <string name="backup_folder_choose">Choose a folder</string>
     <string name="backup_folder_reset">Back to Downloads</string>
-    <string name="backup_folder_help">For example a Syncthing folder or an SD card, to keep a copy off the phone. If the folder can no longer be reached, the copy goes to Downloads/BlockT.</string>
+    <string name="backup_folder_help">For example a Syncthing folder or an SD card, to keep a copy off the phone. If the folder can no longer be reached, the copy goes to Downloads/Vivax.</string>
     <string name="auto_backups_title">Weekly copies</string>
     <string name="format_endurance">Easy endurance</string>
     <string name="format_endurance_help">Long efforts (90 s) of easy exercises (levels 1-2), linked without breaks: active recovery</string>
-    <string name="source_note_endurance">The NSCA reference describes aerobic endurance training: long efforts at moderate intensity. BlockT applies this principle to a circuit of easy exercises rather than to running or cycling.</string>
+    <string name="source_note_endurance">The NSCA reference describes aerobic endurance training: long efforts at moderate intensity. Vivax applies this principle to a circuit of easy exercises rather than to running or cycling.</string>
     <string name="pros_endurance">Moves the whole body for a long time without exhaustion. Good for recovery days, beginners and returning after a break. Works the joints and breathing gently.</string>
     <string name="cons_endurance">Little strength gain, since the exercises stay easy. Long efforts can feel monotonous. Not a substitute for real cardio work (running, cycling, swimming).</string>
     <string name="endurance_rhythm">Effort %1$d s · transition %2$d s · no break</string>

@@ -1,7 +1,7 @@
-<p>BlockT builds a complete circuit training workout from the equipment you have, then coaches you through it by voice, from warm-up to the last exercise.</p>
+<p>Vivax builds a complete circuit training workout from the equipment you have, then coaches you through it by voice, from warm-up to the last exercise.</p>
 
 <p><b>Principles</b></p>
-<p>Movements, not muscles: BlockT does not train muscles in isolation. It favours compound, multi-joint exercises built around the fundamental movement patterns.</p>
+<p>Movements, not muscles: Vivax does not train muscles in isolation. It favours compound, multi-joint exercises built around the fundamental movement patterns.</p>
 <ol>
 <li><b>Movements, not muscles</b>: squat, hip hinge, lunge, push, pull, carry and core come first. Isolation stays marginal (a few useful shoulder, forearm or hip exercises) and never enters the Movement Pattern format.</li>
 <li><b>Functional training</b>: build strength that is useful in daily life and sport; standing, single-leg and single-arm work, all three planes of motion, core stability and anti-rotation rather than looks.</li>

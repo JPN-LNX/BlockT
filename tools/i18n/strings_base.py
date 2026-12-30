@@ -6,7 +6,7 @@ def t(key, en, fr, es, zh, hi, ar):
     assert key not in S, key
     S[key] = (en, fr, es, zh, hi, ar)
 
-t("app_name", "BlockT", "BlockT", "BlockT", "BlockT", "BlockT", "BlockT")
+t("app_name", "Vivax", "Vivax", "Vivax", "Vivax", "Vivax", "Vivax")
 # Phases
 t("phase_get_ready", "Get ready", "Préparation", "Preparación", "准备", "तैयारी", "استعد")
 t("phase_warmup", "Warm-up", "Échauffement", "Calentamiento", "热身", "वार्म-अप", "الإحماء")
@@ -52,4 +52,4 @@ t("resume", "Resume", "Reprendre", "Reanudar", "继续", "फिर शुरू
 t("pause", "Pause", "Pause", "Pausa", "暂停", "रोकें", "إيقاف مؤقت")
 t("skip", "Skip", "Passer", "Saltar", "跳过", "छोड़ें", "تخطٍّ")
 t("backup_write_failed", "Could not write the file", "Impossible d'écrire le fichier", "No se pudo escribir el archivo", "无法写入文件", "फ़ाइल नहीं लिखी जा सकी", "تعذّرت كتابة الملف")
-t("backup_not_blockt", "This file is not a BlockT backup", "Ce fichier n'est pas une sauvegarde BlockT", "Este archivo no es una copia de seguridad de BlockT", "此文件不是 BlockT 备份", "यह फ़ाइल BlockT बैकअप नहीं है", "هذا الملف ليس نسخة احتياطية من BlockT")
+t("backup_not_blockt", "This file is not a Vivax backup", "Ce fichier n'est pas une sauvegarde Vivax", "Este archivo no es una copia de seguridad de Vivax", "此文件不是 Vivax 备份", "यह फ़ाइल Vivax बैकअप नहीं है", "هذا الملف ليس نسخة احتياطية من Vivax")

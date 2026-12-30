@@ -29,13 +29,27 @@ class WeeklyBackupRulesTest {
 
     @Test
     fun `garde les 4 plus recentes, ne touche qu'aux sauvegardes hebdomadaires`() {
-        val weekly = (1..6).map { "BlockT-auto-hebdo-2026120${it}-080000.json" }
-        val others = listOf("BlockT-20261201-0800.json", "BlockT-auto-avant-nettoyage-20261220-120000.json", "BlockT-auto-hebdo-notes.txt")
+        val weekly = (1..6).map { "Vivax-auto-hebdo-2026120${it}-080000.json" }
+        val others = listOf("Vivax-20261201-0800.json", "Vivax-auto-avant-nettoyage-20261220-120000.json", "Vivax-auto-hebdo-notes.txt")
         assertEquals(
-            listOf("BlockT-auto-hebdo-20261202-080000.json", "BlockT-auto-hebdo-20261201-080000.json"),
+            listOf("Vivax-auto-hebdo-20261202-080000.json", "Vivax-auto-hebdo-20261201-080000.json"),
             WeeklyBackup.toDelete((weekly + others).shuffled()),
         )
         assertEquals(emptyList<String>(), WeeklyBackup.toDelete(weekly.take(4)))
+    }
+
+    @Test
+    fun `les copies d'avant le renommage (BlockT) comptent, triees par date`() {
+        val old = (1..3).map { "BlockT-auto-hebdo-2026120${it}-080000.json" }
+        val new = (4..6).map { "Vivax-auto-hebdo-2026120${it}-080000.json" }
+        val others = listOf("BlockT-20261201-0800.json", "BlockT-auto-avant-nettoyage-20261220-120000.json")
+        assertEquals(
+            listOf("BlockT-auto-hebdo-20261202-080000.json", "BlockT-auto-hebdo-20261201-080000.json"),
+            WeeklyBackup.toDelete((old + new + others).shuffled()),
+        )
+        assertTrue(WeeklyBackup.isWeekly("BlockT-auto-hebdo-20261201-080000.json"))
+        assertEquals("20261201-080000", WeeklyBackup.stamp("BlockT-auto-hebdo-20261201-080000.json"))
+        assertEquals("20261201-080000", WeeklyBackup.stamp("Vivax-auto-hebdo-20261201-080000.json"))
     }
 }
 

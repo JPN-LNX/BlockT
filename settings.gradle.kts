@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BlockT"
+rootProject.name = "Vivax"
 include(":core", ":app")

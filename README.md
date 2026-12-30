@@ -1,4 +1,4 @@
-# BlockT – circuit training
+# Vivax – Functional Training
 
 Application Android qui génère des séances de circuit training selon le matériel coché
 et guide la séance à la voix. Interface en 6 langues (anglais, français, espagnol, chinois, hindi, arabe),
