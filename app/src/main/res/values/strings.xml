@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Généré par tools/i18n/generate.py : ne pas modifier à la main. -->
 <resources>
-    <string name="app_name">PYFit</string>
+    <string name="app_name">Prepare</string>
     <string name="phase_get_ready">Get ready</string>
     <string name="phase_warmup">Warm-up</string>
     <string name="phase_effort">Effort</string>
@@ -444,7 +444,7 @@
     <string name="msg_no_video_app">No app can run a web search on this phone</string>
     <string name="settings">Settings</string>
     <string name="set_language">Language</string>
-    <string name="set_language_help">Interface and voice. Exercise names stay in English. Android also lets you choose the language in Settings › Apps › PYFit › Language.</string>
+    <string name="set_language_help">Interface and voice. Exercise names stay in English. Android also lets you choose the language in Settings › Apps › Prepare › Language.</string>
     <string name="set_theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

@@ -89,7 +89,7 @@ fun Modifier.phaseMotif(type: PhaseType?): Modifier =
 
 /** Couleur de chaque format dans le calendrier du Suivi (texte blanc dessus), Movement Pattern à part. */
 fun formatColor(format: WorkoutFormat, movementPattern: Boolean): Color = if (movementPattern) Color(0xFF0B7285) else when (format) {
-    WorkoutFormat.CIRCUIT -> Color(0xFF2D6BFF)
+    WorkoutFormat.CIRCUIT -> CtBlue
     WorkoutFormat.TABATA -> Color(0xFFC2255C)
     WorkoutFormat.EMOM -> Color(0xFF7048E8)
     WorkoutFormat.AMRAP -> Color(0xFFD9480F)

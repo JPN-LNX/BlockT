@@ -32,7 +32,11 @@ import com.jpnlnx.ct.core.WorkoutFormat
 import com.jpnlnx.ct.core.Zone
 import com.jpnlnx.ct.data.ThemeMode
 
-val CtBlue = Color(0xFF2D6BFF)
+/** Charte « Bleu nuit » (comme l'icône) : bleu nuit pour l'accent en thème clair, vert menthe en thème sombre. */
+val CtNavy = Color(0xFF0F1E4A)
+val CtMint = Color(0xFF7CFFB0)
+/** Bleu nuit éclairci, lisible sur fond clair comme sombre (calendrier). */
+val CtBlue = Color(0xFF26386F)
 
 /** Couleurs propres à l'appli, en version claire et sombre. */
 data class CtColors(
@@ -48,13 +52,13 @@ data class CtColors(
 )
 
 private val LightCt = CtColors(
-    effort = Color(0xFF2F9E57), transition = Color(0xFFF08C1C), pause = Color(0xFF5B6577), cooldown = Color(0xFF2D6BFF),
+    effort = Color(0xFF12945F), transition = Color(0xFF2D6BFF), pause = Color(0xFF26386F), cooldown = Color(0xFF1C7C8C),
     soft = Color(0xFFF2F4F8), muted = Color(0xFF6B7280), hard = Color(0xFFB42318), danger = Color(0xFFB42318), dark = false,
 )
 
 /** Thème sombre : couleurs de phase un peu assombries pour garder le texte blanc lisible sans éblouir. */
 private val DarkCt = CtColors(
-    effort = Color(0xFF23824A), transition = Color(0xFFC9700F), pause = Color(0xFF465063), cooldown = Color(0xFF2458D6),
+    effort = Color(0xFF0E7A50), transition = Color(0xFF2458D6), pause = Color(0xFF1E2C57), cooldown = Color(0xFF166470),
     soft = Color(0xFF1D2330), muted = Color(0xFF9AA3B2), hard = Color(0xFFF97066), danger = Color(0xFFF97066), dark = true,
 )
 
@@ -69,14 +73,14 @@ val HardRed: Color @Composable @ReadOnlyComposable get() = LocalCtColors.current
 val DangerRed: Color @Composable @ReadOnlyComposable get() = LocalCtColors.current.danger
 
 private val lightColors = lightColorScheme(
-    primary = CtBlue,
+    primary = CtNavy,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE3EBFF),
-    onPrimaryContainer = Color(0xFF0B2A80),
-    secondary = CtBlue,
+    primaryContainer = Color(0xFFDDFBE9),
+    onPrimaryContainer = CtNavy,
+    secondary = CtNavy,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE3EBFF),
-    onSecondaryContainer = Color(0xFF0B2A80),
+    secondaryContainer = Color(0xFFDDFBE9),
+    onSecondaryContainer = CtNavy,
     background = Color.White,
     onBackground = Color(0xFF1A1C22),
     surface = Color.White,
@@ -92,14 +96,14 @@ private val lightColors = lightColorScheme(
 )
 
 private val darkColors = darkColorScheme(
-    primary = Color(0xFF5B8CFF),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF1C2A4D),
-    onPrimaryContainer = Color(0xFFD6E2FF),
-    secondary = Color(0xFF5B8CFF),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFF1C2A4D),
-    onSecondaryContainer = Color(0xFFD6E2FF),
+    primary = CtMint,
+    onPrimary = CtNavy,
+    primaryContainer = Color(0xFF1A2A5C),
+    onPrimaryContainer = Color(0xFFD6FFE6),
+    secondary = CtMint,
+    onSecondary = CtNavy,
+    secondaryContainer = Color(0xFF1A2A5C),
+    onSecondaryContainer = Color(0xFFD6FFE6),
     background = Color(0xFF0F131B),
     onBackground = Color(0xFFE8EBF2),
     surface = Color(0xFF0F131B),
@@ -114,7 +118,7 @@ private val darkColors = darkColorScheme(
     outlineVariant = Color(0xFF2B3242),
 )
 
-/** Thème clair ou sombre (ou celui du téléphone), bleu électrique, police système (Roboto). */
+/** Thème clair ou sombre (ou celui du téléphone), bleu nuit et vert menthe, police système (Roboto). */
 @Composable
 fun CtTheme(mode: ThemeMode = ThemeMode.AUTO, content: @Composable () -> Unit) {
     val dark = when (mode) {
@@ -127,7 +131,7 @@ fun CtTheme(mode: ThemeMode = ThemeMode.AUTO, content: @Composable () -> Unit) {
     }
 }
 
-/** Bleu électrique lisible sur le fond (un peu éclairci en thème sombre). */
+/** Accent lisible sur le fond : bleu nuit en thème clair, vert menthe en thème sombre. */
 val Accent: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.primary
 
 @Composable
