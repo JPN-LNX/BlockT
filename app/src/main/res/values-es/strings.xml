@@ -442,7 +442,7 @@
     <string name="msg_no_video_app">Ninguna app puede hacer una búsqueda web en este teléfono</string>
     <string name="settings">Ajustes</string>
     <string name="set_language">Idioma</string>
-    <string name="set_language_help">Interfaz y voz. Los nombres de los ejercicios siguen en inglés. Android también permite elegir el idioma en Ajustes › Aplicaciones › PY (Workout) › Idioma.</string>
+    <string name="set_language_help">Interfaz y voz. Los nombres de los ejercicios siguen en inglés. Android también permite elegir el idioma en Ajustes › Aplicaciones › PYFit › Idioma.</string>
     <string name="set_theme">Tema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
