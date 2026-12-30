@@ -262,7 +262,7 @@ class SessionRun {
     /** Retard entre la demande et le début réel de chaque phrase, phrases jamais dites, voix qui chevauche. */
     private fun voiceReport(t0: Long) {
         val lines = shell("logcat -d -v epoch -s ${WorkoutService.VOICE_LOG}:I").lines()
-        val re = Regex("""^\s*(\d+)\.(\d+)\s.*?VivaxVoice:\s+(queue|start|done|drop)\s+(ct-\d+)\s?(.*)$""")
+        val re = Regex("""^\s*(\d+)\.(\d+)\s.*?PYVoice:\s+(queue|start|done|drop)\s+(ct-\d+)\s?(.*)$""")
         val queued = mutableMapOf<String, Pair<Long, String>>()
         val started = mutableMapOf<String, Long>()
         val done = mutableMapOf<String, Long>()
@@ -283,7 +283,7 @@ class SessionRun {
         val delays = queued.mapNotNull { (id, q) -> started[id]?.let { id to it - q.first } }
         // Phrases jamais dites : hors celles écartées au démarrage parce que dépassées (voir flushPending).
         val never = queued.filter { (id, q) -> id !in started && id !in dropped && q.first - t0 > 30_000 }.keys
-        val skipped = lines.count { it.contains("VivaxVoice: skip") }
+        val skipped = lines.count { it.contains("PYVoice: skip") }
         log("   remplacées car en retard : ${dropped.size}, chiffres ou rappels sautés : $skipped")
         val worst = delays.sortedByDescending { it.second }.take(5)
         val spoken = done.mapNotNull { (id, d) -> started[id]?.let { d - it } }

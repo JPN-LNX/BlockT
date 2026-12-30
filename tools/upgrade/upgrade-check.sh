@@ -57,7 +57,7 @@ check_one() {  # $1 : tag de l'ancien APK, $2 : dossier des résultats
   local old=$1 dir=$2 crashed backups
   echo "== $old → $TARGET"
   adb uninstall $PKG > /dev/null 2>&1
-  adb shell rm -rf /sdcard/Download/Vivax
+  adb shell rm -rf /sdcard/Download/PrepareYourself
   if ! adb install "apks/$old.apk" > /dev/null; then echo "  installation de $old impossible"; echo "$old : ÉCHEC (installation)" >> "$SUMMARY"; FAILED=1; return; fi
   launch 25 || echo "  $old plante au premier lancement (sans données)"
   pull_data "$dir/old"
@@ -75,7 +75,7 @@ check_one() {  # $1 : tag de l'ancien APK, $2 : dossier des résultats
   adb exec-out screencap -p > "$dir/apres.png"
   adb shell am force-stop $PKG
   pull_data "$dir/after"; $TOOL dump "$dir/after" "$dir/after.json"
-  backups=$(adb shell ls /sdcard/Download/Vivax 2>/dev/null | tr -d '\r' | tr '\n' ' ')
+  backups=$(adb shell ls /sdcard/Download/PrepareYourself 2>/dev/null | tr -d '\r' | tr '\n' ' ')
   [ -n "$backups" ] && echo "  sauvegarde automatique faite avant le nettoyage : $backups"
   if $TOOL compare "$dir/before.json" "$dir/after.json" app/src/main/assets/exercise_board.json core/src/main/kotlin/com/jpnlnx/ct/core/LibraryCleanup.kt && [ $crashed = 0 ]; then
     echo "$old : OK" >> "$SUMMARY"

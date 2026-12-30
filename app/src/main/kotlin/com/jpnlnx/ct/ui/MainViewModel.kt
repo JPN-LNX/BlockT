@@ -676,7 +676,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val enabled: Boolean,
         val last: Long?,
         val place: String?,
-        /** Dossier choisi (nom lisible), null pour Téléchargements/Vivax. */
+        /** Dossier choisi (nom lisible), null pour Téléchargements/PrepareYourself. */
         val folder: String? = null,
     )
 
@@ -690,7 +690,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val autoBackups: StateFlow<List<AutoBackupFile>> = _autoBackups.asStateFlow()
 
     /**
-     * Dossier de la sauvegarde hebdomadaire choisi avec le sélecteur d'Android (null : Téléchargements/Vivax). La
+     * Dossier de la sauvegarde hebdomadaire choisi avec le sélecteur d'Android (null : Téléchargements/PrepareYourself). La
      * permission d'écrire y est gardée ; une copie y est faite tout de suite.
      */
     fun setBackupFolder(tree: Uri?) {

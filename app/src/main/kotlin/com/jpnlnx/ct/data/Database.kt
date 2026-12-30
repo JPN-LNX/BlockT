@@ -332,7 +332,7 @@ abstract class AppDatabase : RoomDatabase() {
                 }
                 Migrations.patternUpdates(rows).forEach { (sql, args) -> db.execSQL(sql, args) }
                 val report = Migrations.patternReport(rows)
-                Log.i("Vivax", report)
+                Log.i("PrepareYourself", report)
                 lastPatternReport = report
             }
         }
