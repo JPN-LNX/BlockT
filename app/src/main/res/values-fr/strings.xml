@@ -442,7 +442,7 @@
     <string name="msg_no_video_app">Aucune appli ne peut lancer une recherche web sur ce téléphone</string>
     <string name="settings">Paramètres</string>
     <string name="set_language">Langue</string>
-    <string name="set_language_help">Interface et voix. Les noms d\'exercices restent en anglais. Android permet aussi de choisir la langue dans Paramètres › Applis › PY › Langue.</string>
+    <string name="set_language_help">Interface et voix. Les noms d\'exercices restent en anglais. Android permet aussi de choisir la langue dans Paramètres › Applis › PY (Workout) › Langue.</string>
     <string name="set_theme">Thème</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>

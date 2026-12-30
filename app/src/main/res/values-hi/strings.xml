@@ -442,7 +442,7 @@
     <string name="msg_no_video_app">इस फ़ोन पर कोई ऐप वेब खोज नहीं कर सकता</string>
     <string name="settings">सेटिंग्स</string>
     <string name="set_language">भाषा</string>
-    <string name="set_language_help">इंटरफ़ेस और आवाज़। एक्सरसाइज़ के नाम अंग्रेज़ी में रहते हैं। Android की सेटिंग्स › ऐप्स › PY › भाषा में भी भाषा चुन सकते हैं।</string>
+    <string name="set_language_help">इंटरफ़ेस और आवाज़। एक्सरसाइज़ के नाम अंग्रेज़ी में रहते हैं। Android की सेटिंग्स › ऐप्स › PY (Workout) › भाषा में भी भाषा चुन सकते हैं।</string>
     <string name="set_theme">थीम</string>
     <string name="theme_light">लाइट</string>
     <string name="theme_dark">डार्क</string>
