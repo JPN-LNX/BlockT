@@ -88,7 +88,7 @@
   {"id": 337, "name": "Bar Hold", "cat": "bar", "col": 1, "diff": 1, "cues": ["Active shoulders, straight arms, breathe"], "block": "circuit", "pattern": "hang", "pattern2": "none"},
   {"id": 496, "name": "Bar Alternating Single-Arm Hang", "cat": "bar", "col": 1, "diff": 2, "cues": ["Active shoulder, switch arms smoothly"], "block": "circuit", "pattern": "hang", "pattern2": "none"},
   {"id": 584, "name": "Bar Offset Hang", "cat": "bar", "col": 1, "diff": 2, "cues": ["One hand high, one low, active shoulders"], "unilateral": true, "block": "circuit", "pattern": "hang", "pattern2": "none"},
-  {"id": 494, "name": "Bar Scapular Pull-ups", "cat": "bar", "col": 1, "diff": 2, "cues": ["Straight arms, shoulder blades only"], "block": "circuit", "pattern": "pull_v", "pattern2": "none"},
+  {"id": 494, "name": "Bar Scapular Pull-ups", "cat": "bar", "col": 1, "diff": 2, "cues": ["Straight arms, shoulder blades only"], "block": "circuit", "pattern": "hang", "pattern2": "none"},
   {"id": 555, "name": "Bar Band Assisted Chin-up", "cat": "bar", "col": 1, "diff": 3, "cues": ["Palms up, shoulders down, chin over bar"], "block": "force", "pattern": "pull_v", "pattern2": "none"},
   {"id": 239, "name": "Bar Band Assisted Close-Grip Pull-up", "cat": "bar", "col": 1, "diff": 3, "cues": ["Shoulders down, elbows to ribs, slow down"], "block": "force", "pattern": "pull_v", "pattern2": "none"},
   {"id": 237, "name": "Bar Band Assisted Middle-Grip Pull-up", "cat": "bar", "col": 1, "diff": 3, "cues": ["Shoulders down, elbows to ribs, slow down"], "block": "force", "pattern": "pull_v", "pattern2": "none"},
@@ -527,5 +527,8 @@
   {"id": 864, "name": "Suspensions Spider Stretch", "cat": "echauffement", "col": 2, "diff": 2, "cues": ["Foot in the straps, front foot by the hand, hold the plank"], "unilateral": true, "block": "circuit", "pattern": "none", "pattern2": "none", "height": "low"},
   {"id": 865, "name": "Suspensions Standing Reach and Rotate Stretch", "cat": "echauffement", "col": 1, "diff": 2, "cues": ["Rotate, reach up, lower one arm slowly"], "unilateral": true, "block": "circuit", "pattern": "none", "pattern2": "none", "height": "mid"},
   {"id": 866, "name": "Suspensions Squat and Rotate Stretch", "cat": "echauffement", "col": 4, "diff": 1, "cues": ["Squat, rise, rotate and reach back"], "block": "circuit", "pattern": "none", "pattern2": "none", "height": "mid"},
-  {"id": 867, "name": "Suspensions Lunge and Rotate Stretch", "cat": "echauffement", "col": 4, "diff": 2, "cues": ["Step, drop the knee, rotate toward the front leg"], "block": "circuit", "pattern": "none", "pattern2": "none", "height": "mid"}
+  {"id": 867, "name": "Suspensions Lunge and Rotate Stretch", "cat": "echauffement", "col": 4, "diff": 2, "cues": ["Step, drop the knee, rotate toward the front leg"], "block": "circuit", "pattern": "none", "pattern2": "none", "height": "mid"},
+  {"id": 888, "name": "Bar Towel Hang", "cat": "bar", "col": 1, "diff": 3, "cues": ["Squeeze the towel, active shoulders, hold"], "block": "circuit", "pattern": "hang", "pattern2": "none"},
+  {"id": 889, "name": "Bar Hanging Oblique Knee Raise", "cat": "bar", "col": 3, "diff": 3, "cues": ["Knees to one side, no swinging, alternate"], "block": "circuit", "pattern": "hang", "pattern2": "none"},
+  {"id": 890, "name": "Bar Hanging L-Sit Hold", "cat": "bar", "col": 3, "diff": 4, "cues": ["Straight legs level, active shoulders, hold"], "block": "circuit", "pattern": "hang", "pattern2": "none"}
 ]

@@ -51,7 +51,7 @@ Pour publier une nouvelle version :
   Force dans la bibliothèque, tri-set tirage / poussée / jambes), puis le **circuit** avec le temps qui reste.
   Chaque exercice est marqué Force ou Circuit (champ `block`).
 - Format **Movement Pattern** (case de l'écran Format) : tours de 10 exercices SQUAT, PULL_V, PUSH_H, HINGE, PULL_H,
-  ROTATION, LUNGE, HANG (suspension à la barre, bras tendus), PUSH_V, CARRY, pyramide de niveaux par tour, matériels à
+  ROTATION, LUNGE, HANG (suspendu à la barre, bras tendus ; nommé « Hang » pour ne pas le confondre avec les sangles « Suspensions »), PUSH_V, CARRY, pyramide de niveaux par tour, matériels à
   parts égales. Sans la barre, la place HANG disparaît (tours de 9) ; jamais de suspension juste avant ou après une traction. Chaque exercice porte un
   schéma de mouvement (`pattern`, `pattern2`) attribué d'après son nom (`core/.../Pattern.kt`) et modifiable à la main.
 - `app/` : application Jetpack Compose, base Room, chrono en service au premier plan avec synthèse

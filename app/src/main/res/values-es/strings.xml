@@ -116,7 +116,7 @@
     <string name="pattern_name_push_v">Empuje vertical</string>
     <string name="pattern_name_pull_h">Tracción horizontal</string>
     <string name="pattern_name_pull_v">Tracción vertical</string>
-    <string name="pattern_name_hang">Suspensión</string>
+    <string name="pattern_name_hang">Hang</string>
     <string name="pattern_name_carry">Acarreo</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotación, antirrotación, antiextensión)</string>
@@ -127,7 +127,7 @@
     <string name="pattern_report_help">Los patrones se asignaron según el nombre de los ejercicios. Revisa los ejercicios sin patrón en la Biblioteca (filtro por patrón) y corrígelos si hace falta.</string>
     <string name="cleanup_report_title">Biblioteca depurada</string>
     <string name="cleanup_report_help">Se restablecieron los patrones mal clasificados y se eliminaron algunos ejercicios poco útiles. Antes se guardó una copia de seguridad completa. Las sesiones pasadas no cambian.</string>
-    <string name="movement_pattern_help">Rondas de 10 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, suspensión, empuje vertical, carga (9 sin la barra: sin suspensión). Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Rondas de 10 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, hang (colgado de la barra), empuje vertical, carga (9 sin la barra: sin hang). Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern: las rondas se encadenan con una transición, sin pausa.</string>
     <string name="movement_pattern_rhythm">Rondas de %3$d · esfuerzo %1$d s · transición %2$d s</string>
     <string name="summary_rounds">%1$d rondas de %2$d patrones · %3$d ejercicios</string>

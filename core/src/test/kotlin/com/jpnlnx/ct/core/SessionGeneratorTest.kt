@@ -21,11 +21,11 @@ class SessionGeneratorTest {
 
     @Test
     fun `la base integree contient les 367 exercices du 7 decembre et 28 etirements`() {
-        assertEquals(529, board.size)
-        assertEquals(529, board.map { it.id }.toSet().size)
+        assertEquals(532, board.size)
+        assertEquals(532, board.map { it.id }.toSet().size)
         assertEquals(114, board.count { it.category == Category.BODYWEIGHT })
-        assertEquals(42, board.count { it.category == Category.BAR })
-        assertEquals(42, board.count { it.isBar })
+        assertEquals(45, board.count { it.category == Category.BAR })
+        assertEquals(45, board.count { it.isBar })
         assertEquals(115, board.count { it.category == Category.WEIGHTS })
         assertEquals(105, board.count { it.category == Category.STRAPS })
         assertEquals(59, board.count { it.category == Category.BAND })

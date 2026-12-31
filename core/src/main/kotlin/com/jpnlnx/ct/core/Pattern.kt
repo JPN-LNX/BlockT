@@ -16,8 +16,11 @@ enum class Pattern(val code: String, val badge: String, val label: String) {
     @SerialName("push_v") PUSH_V("push_v", "PV", "Poussée verticale"),
     @SerialName("pull_h") PULL_H("pull_h", "RH", "Tirage horizontal"),
     @SerialName("pull_v") PULL_V("pull_v", "RV", "Tirage vertical"),
-    /** Suspension à la barre, bras tendus (31 décembre 2026) : tenir, gainer ou bouger les jambes, sans traction. */
-    @SerialName("hang") HANG("hang", "SU", "Suspension"),
+    /**
+     * Suspendu à la barre, bras tendus (31 décembre 2026) : tenir, gainer ou bouger les jambes, sans traction. Nommé
+     * « Hang » dans toutes les langues à alphabet latin, pour ne pas le confondre avec les sangles (« Suspensions … »).
+     */
+    @SerialName("hang") HANG("hang", "HG", "Hang"),
     @SerialName("carry") CARRY("carry", "CA", "Carry"),
     @SerialName("rotation") ROTATION("rotation", "CO", "Core"),
     @SerialName("none") NONE("none", "", "Aucun");
@@ -113,6 +116,7 @@ object PatternRules {
         "barbandassistedtoestobar" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Bar
         "barbandassistedtoestoceiling" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Ceiling
         "barhold" to Patterns(Pattern.HANG, Pattern.NONE), // Bar Hold
+        "barscapularpullups" to Patterns(Pattern.HANG, Pattern.NONE), // Bar Scapular Pull-ups (bras tendus : suspension active)
         "bearwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear Walk
         "beartobreakdancer" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bear to Breakdancer
         "beartorearkicks" to Patterns(Pattern.HINGE, Pattern.NONE), // Bear to Rear Kicks

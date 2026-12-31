@@ -719,6 +719,14 @@
   "hi": "सक्रिय कंधों से लटककर दोनों घुटने छाती की ओर उठाएँ, कूल्हे थोड़े मोड़ें, फिर बिना झूले धीरे से नीचे लाएँ।",
   "zh": "肩膀主动悬挂，双膝抬向胸部并微微卷髋，再慢慢放下不摆动。"
  },
+ "Bar Hanging L-Sit Hold": {
+  "ar": "تعلّق والذراعان ممدودتان والكتفان نشيطتان. ارفع الساقين مفرودتين حتى تصبحا أفقيتين، واثبت دون تأرجح. اثنِ الركبتين إن لزم.",
+  "en": "Hang on straight arms with active shoulders. Lift straight legs until they are level with the hips and hold without swinging. Bend the knees if needed.",
+  "es": "Colgado con los brazos estirados y los hombros activos, sube las piernas estiradas hasta la horizontal y aguanta sin balancearte. Dobla las rodillas si hace falta.",
+  "fr": "Suspendu bras tendus, épaules actives, monter les jambes tendues à l'horizontale et tenir sans balancer. Plier les genoux si besoin.",
+  "hi": "सीधी बाँहों और सक्रिय कंधों के साथ लटकें। सीधे पैर कूल्हों की ऊँचाई तक उठाएँ और बिना झूले रुके रहें। ज़रूरत हो तो घुटने मोड़ें।",
+  "zh": "直臂悬挂，肩部收紧。双腿伸直抬至与髋同高，保持不摆动。必要时可屈膝。"
+ },
  "Bar Hanging Leg Raise": {
   "ar": "تعلّق مع كتفين نشطين وارفع الساقين المفرودتين حتى مستوى الوركين أو أعلى ثم أنزلهما ببطء دون تأرجح.",
   "en": "Hang with active shoulders and raise the straight legs to hip height or higher, then lower slowly without swinging.",
@@ -726,6 +734,14 @@
   "fr": "Suspendu, épaules actives, monter les jambes tendues à hauteur de hanches ou plus, puis redescendre lentement sans balancer.",
   "hi": "सक्रिय कंधों से लटककर सीधे पैर कूल्हों की ऊँचाई या उससे ऊपर उठाएँ, फिर बिना झूले धीरे से नीचे लाएँ।",
   "zh": "肩膀主动悬挂，双腿伸直抬至髋部高度或更高，再慢慢放下不摆动。"
+ },
+ "Bar Hanging Oblique Knee Raise": {
+  "ar": "تعلّق والذراعان ممدودتان. ارفع الركبتين نحو جهة واحدة من الصدر مع لفّ الحوض قليلًا، ثم أنزلهما بتحكم وبدّل الجهة. بلا تأرجح.",
+  "en": "Hang on straight arms. Raise both knees toward one side of the chest, turning the hips slightly, then lower with control and switch sides. No swinging.",
+  "es": "Colgado con los brazos estirados, sube las dos rodillas hacia un lado del pecho girando un poco la cadera; baja con control y cambia de lado. Sin balanceo.",
+  "fr": "Suspendu bras tendus, monter les deux genoux vers un côté de la poitrine en tournant un peu le bassin, redescendre avec contrôle et changer de côté. Sans balancer.",
+  "hi": "सीधी बाँहों से लटकें। कूल्हे को थोड़ा घुमाते हुए दोनों घुटने छाती की एक ओर उठाएँ, नियंत्रण से नीचे लाएँ और ओर बदलें। झूलें नहीं।",
+  "zh": "直臂悬挂。双膝抬向胸部一侧，骨盆略微转动，再受控放下，换另一侧。不要摆动。"
  },
  "Bar Hanging Running Legs": {
   "ar": "تعلّق مع كتفين نشطين وارفع الركبتين بالتناوب كأنك تركض في الهواء دون تأرجح الجسم.",
@@ -878,6 +894,14 @@
   "fr": "Sous une barre basse, s'accroupir, puis sauter et profiter de l'élan pour passer le menton au-dessus de la barre. Redescendre et revenir en douceur en squat.",
   "hi": "नीची बार के नीचे स्क्वाट करें, फिर कूदकर उसी गति से ठोड़ी बार के ऊपर खींचें। नीचे आकर नरमी से स्क्वाट में उतरें।",
   "zh": "在较低的杠下深蹲，跳起借助惯性拉到下巴过杠。放下并轻柔落回深蹲。"
+ },
+ "Bar Towel Hang": {
+  "ar": "لفّ منشفة على العقلة وأمسك طرفيها، ثم تعلّق والذراعان ممدودتان والكتفان نشيطتان. اضغط على المنشفة بقوة واثبت.",
+  "en": "Drape a towel over the bar and grip both ends, then hang on straight arms with active shoulders. Squeeze the towel hard and hold.",
+  "es": "Pasa una toalla por la barra y agarra los dos extremos; cuélgate con los brazos estirados y los hombros activos. Aprieta fuerte la toalla y aguanta.",
+  "fr": "Passer une serviette sur la barre et en saisir les deux bouts, puis se suspendre bras tendus, épaules actives. Serrer fort la serviette et tenir.",
+  "hi": "बार पर तौलिया डालकर दोनों सिरे पकड़ें, फिर सीधी बाँहों और सक्रिय कंधों के साथ लटकें। तौलिये को ज़ोर से दबाकर रुके रहें।",
+  "zh": "把毛巾搭在横杠上，双手各握一端，直臂悬挂，肩部收紧。用力握紧毛巾并保持。"
  },
  "Bar Tuck Front Lever Row": {
   "en": "Hang from the bar and pull into a tuck front lever: knees to chest, back horizontal, arms straight. Bend the arms to bring the bar toward the chest while keeping the body flat, then straighten the arms slowly.",
