@@ -1102,7 +1102,7 @@ fun zoneColor(z: Zone): Color = when (z) {
 /**
  * Couleur de pastille de chaque schéma de mouvement, une par schéma : jambes en verts (squat vert, charnière
  * bleu-vert, fente vert anis), poussées en bleus (horizontale bleu vif, verticale cyan), tirages (horizontal
- * bleu nuit, éclairci en thème sombre, vertical violet), core framboise, porté ambre.
+ * bleu nuit, éclairci en thème sombre, vertical violet), suspension rouge, core framboise, porté ambre.
  */
 @Composable
 @ReadOnlyComposable
@@ -1114,6 +1114,7 @@ fun patternColor(p: Pattern): Color = when (p) {
     Pattern.PUSH_V -> Color(0xFF06B6D4)
     Pattern.PULL_H -> if (LocalCtColors.current.dark) Color(0xFF9DB0FF) else Color(0xFF1E2F6B)
     Pattern.PULL_V -> Color(0xFF7C3AED)
+    Pattern.HANG -> Color(0xFFDC2626)
     Pattern.ROTATION -> Color(0xFFDB2777)
     Pattern.CARRY -> Color(0xFFF59E0B)
     Pattern.NONE -> TextMuted
@@ -1169,8 +1170,8 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
     val count = SessionGenerator.exerciseCount(s)
     // Movement Pattern : tours complets, puis le tour partiel à part (« 5 tours de 9 + 5 exercices »).
     val blocksText = if (s.movementPattern) MovementPattern.layout(s).let { l ->
-        if (l.partial > 0 && l.fullRounds > 0) stringResource(R.string.summary_rounds_partial, l.fullRounds, l.partial, l.exercises)
-        else stringResource(R.string.summary_rounds, l.rounds, l.exercises)
+        if (l.partial > 0 && l.fullRounds > 0) stringResource(R.string.summary_rounds_partial, l.fullRounds, l.size, l.partial, l.exercises)
+        else stringResource(R.string.summary_rounds, l.rounds, l.size, l.exercises)
     } else when (s.format) {
         WorkoutFormat.CIRCUIT -> (if (s.forceEnabled) stringResource(R.string.circuit_prefix) else "") +
             stringResource(R.string.summary_blocks, SessionGenerator.blockCount(s))
@@ -1231,8 +1232,8 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
             }
             Spacer(Modifier.height(14.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Movement Pattern : les 9 schémas dans l'ordre du tour, pastille de la couleur de leur zone.
-                if (s.movementPattern) Pattern.ROUND.forEach { p ->
+                // Movement Pattern : les schémas dans l'ordre du tour (10, ou 9 sans la barre), pastille de leur couleur.
+                if (s.movementPattern) MovementPattern.round(s).forEach { p ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(10.dp).background(patternColor(p), CircleShape))
                         Spacer(Modifier.width(6.dp))

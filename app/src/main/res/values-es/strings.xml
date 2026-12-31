@@ -116,6 +116,7 @@
     <string name="pattern_name_push_v">Empuje vertical</string>
     <string name="pattern_name_pull_h">Tracción horizontal</string>
     <string name="pattern_name_pull_v">Tracción vertical</string>
+    <string name="pattern_name_hang">Suspensión</string>
     <string name="pattern_name_carry">Acarreo</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotación, antirrotación, antiextensión)</string>
@@ -126,11 +127,11 @@
     <string name="pattern_report_help">Los patrones se asignaron según el nombre de los ejercicios. Revisa los ejercicios sin patrón en la Biblioteca (filtro por patrón) y corrígelos si hace falta.</string>
     <string name="cleanup_report_title">Biblioteca depurada</string>
     <string name="cleanup_report_help">Se restablecieron los patrones mal clasificados y se eliminaron algunos ejercicios poco útiles. Antes se guardó una copia de seguridad completa. Las sesiones pasadas no cambian.</string>
-    <string name="movement_pattern_help">Rondas de 9 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, empuje vertical, carga. Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Rondas de 10 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, suspensión, empuje vertical, carga (9 sin la barra: sin suspensión). Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern: las rondas se encadenan con una transición, sin pausa.</string>
-    <string name="movement_pattern_rhythm">Rondas de 9 · esfuerzo %1$d s · transición %2$d s</string>
-    <string name="summary_rounds">%1$d rondas de 9 patrones · %2$d ejercicios</string>
-    <string name="summary_rounds_partial">%1$d rondas de 9 + %2$d · %3$d ejercicios</string>
+    <string name="movement_pattern_rhythm">Rondas de %3$d · esfuerzo %1$d s · transición %2$d s</string>
+    <string name="summary_rounds">%1$d rondas de %2$d patrones · %3$d ejercicios</string>
+    <string name="summary_rounds_partial">%1$d rondas de %2$d + %3$d · %4$d ejercicios</string>
     <string name="summary_rounds_plan">%1$d rondas · %2$d ejercicios · ≈ %3$s</string>
     <string name="round_n">Ronda %1$d / %2$d</string>
     <string name="level_s">Nivel %1$s</string>
@@ -195,7 +196,7 @@
     <string name="source_note_amrap">Formato de cross-training descrito en estos libros prácticos: el máximo de rondas posible en un tiempo dado.</string>
     <string name="source_note_pyramid">Ningún libro trata este formato: es propio de Swayo, basado en los principios de intervalos de esta referencia del HIIT (duración de esfuerzos, recuperación).</string>
     <string name="source_note_hiit">La obra de referencia sobre el entrenamiento por intervalos (sobre todo carrera y ciclismo), y un libro práctico en francés con sesiones de peso corporal y con material.</string>
-    <string name="source_note_movement_pattern">Estos libros organizan el entrenamiento en torno a los grandes movimientos (sentadilla, bisagra, empuje, tracción, acarreo…). Las rondas de 9 patrones en orden fijo son propias de Swayo.</string>
+    <string name="source_note_movement_pattern">Estos libros organizan el entrenamiento en torno a los grandes movimientos (sentadilla, bisagra, empuje, tracción, acarreo…). Las rondas de 10 patrones en orden fijo son propias de Swayo.</string>
     <string name="source_note_mobility">Una obra de referencia sobre movilidad articular y estiramientos. No impone un formato de sesión: el orden de Swayo (movilidad, luego estiramientos) es propio.</string>
     <string name="source_note_for_time">Formato de cross-training descrito en estos libros prácticos: un trabajo fijo hecho lo más rápido posible. Los objetivos estándar (12 / 8 repeticiones) y el límite de 10 min son propios de Swayo.</string>
     <string name="source_note_force_block">El manual de referencia de la NSCA describe encadenar varios ejercicios con poco o ningún descanso entre ellos. Swayo trabaja por tiempo (40 s / 40 s) en lugar de contar repeticiones con carga.</string>
@@ -234,7 +235,7 @@
     <string name="principle_2_title">Entrenamiento funcional</string>
     <string name="principle_2_body">Ganar una fuerza útil en el día a día y en el deporte: trabajo de pie, a una pierna o un brazo, en los 3 planos de movimiento, estabilidad del core y antirrotación antes que estética.</string>
     <string name="principle_3_title">Todo el cuerpo, equilibrado</string>
-    <string name="principle_3_body">Cada sesión cubre tren superior, tren inferior, core y cuerpo completo, o los 9 patrones de movimiento, con tanta tracción como empuje.</string>
+    <string name="principle_3_body">Cada sesión cubre tren superior, tren inferior, core y cuerpo completo, o los 10 patrones de movimiento, con tanta tracción como empuje.</string>
     <string name="principle_4_title">Variar sin improvisar</string>
     <string name="principle_4_body">Los ejercicios de la sesión anterior del mismo formato se apartan, salvo los favoritos: cada sesión es nueva, pero siempre construida con las mismas reglas.</string>
     <string name="principle_5_title">Progresar por etapas</string>

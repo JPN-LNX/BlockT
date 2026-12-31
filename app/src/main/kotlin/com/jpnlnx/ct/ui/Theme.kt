@@ -248,6 +248,7 @@ fun patternRes(p: Pattern) = when (p) {
     Pattern.PUSH_V -> R.string.pattern_name_push_v
     Pattern.PULL_H -> R.string.pattern_name_pull_h
     Pattern.PULL_V -> R.string.pattern_name_pull_v
+    Pattern.HANG -> R.string.pattern_name_hang
     Pattern.CARRY -> R.string.pattern_name_carry
     Pattern.ROTATION -> R.string.pattern_name_core
     Pattern.NONE -> R.string.pattern_none

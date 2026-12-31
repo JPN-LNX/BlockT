@@ -33,13 +33,19 @@ class MovementPatternTest {
         assertEquals(Pattern.PULL_V, of("Bar Pull-ups").pattern)
         assertEquals(Pattern.PULL_V, of("Bar Chin-ups").pattern)
         assertEquals(Pattern.PULL_V, of("Band Straight-Arm Pulldown").pattern)
-        assertEquals(Pattern.PULL_V, of("Bar Offset Hang").pattern)
         assertEquals(Pattern.PULL_V, of("Bar Lock-off Hold").pattern)
-        // « hanging knee/leg raise » : rotation, pas tirage vertical.
-        // (Ces trois noms sont ensuite remis sans schéma par le nettoyage de la bibliothèque, voir LibraryCleanupTest.)
-        assertEquals(Pattern.ROTATION, PatternRules.single("Bar Hanging Knee Raise"))
-        assertEquals(Pattern.ROTATION, PatternRules.single("Bar Hanging Leg Raise"))
-        assertEquals(Pattern.ROTATION, PatternRules.single("Bar Hanging Single Knee Raise"))
+        // Suspensions bras tendus (31 décembre 2026) : HANG, relevés de jambes suspendus compris ; pas les tractions.
+        assertEquals(Pattern.HANG, of("Bar Offset Hang").pattern)
+        assertEquals(Pattern.HANG, of("Bar Hold").pattern)
+        assertEquals(Pattern.HANG, of("Bar Jump to Hang").pattern)
+        assertEquals(Pattern.HANG, PatternRules.single("Bar Hanging Knee Raise"))
+        assertEquals(Pattern.HANG, PatternRules.single("Bar Hanging Leg Raise"))
+        assertEquals(Pattern.HANG, of("Bar Hanging Windshield Wipers").pattern)
+        assertEquals(Pattern.HANG, of("Bar Hanging Hollow Hold").pattern)
+        assertEquals(Pattern.PULL_V, of("Bar Pull-Ups to Knee Raise").pattern)
+        assertEquals(Pattern.HINGE, of("Kettlebell Hang Clean").pattern)
+        // Le Toes-to-Ceiling reste en CORE.
+        assertEquals(Patterns(Pattern.ROTATION), of("Bar Band Assisted Toes-to-Ceiling"))
         assertEquals(Pattern.PULL_H, of("Dumbbell Renegade Row").pattern) // row avant renegade
         assertEquals(Pattern.PULL_H, of("Dumbbell Rear Delt Fly").pattern)
         assertEquals(Pattern.PULL_H, of("Kettlebell High Pull").pattern)
@@ -92,7 +98,7 @@ class MovementPatternTest {
     }
 
     @Test
-    fun `la base integree porte les schemas des regles et couvre les 9 schemas`() {
+    fun `la base integree porte les schemas des regles et couvre les 10 schemas`() {
         board.filter { !it.category.isRoutine }.forEach { e ->
             assertEquals(e.name, PatternRules.of(e.name, e.category), Patterns(e.pattern, e.pattern2))
         }
@@ -100,6 +106,8 @@ class MovementPatternTest {
         assertTrue(board.filter { it.pattern == Pattern.CARRY }.all { it.category == Category.WEIGHTS || it.category == Category.BODYWEIGHT })
         val report = PatternRules.report(board)
         assertTrue(report.contains("CARRY : 14"))
+        assertTrue(report.contains("HANG : 14"))
+        assertTrue(board.filter { it.pattern == Pattern.HANG }.all { it.category == Category.BAR })
         // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas,
         // plus 3 ajouts du 25 décembre 2026 que JPN a voulus sans schéma.
         val noneAdded = listOf("Slow Mountain Climber", "Squat One Leg Kick", "Lateral Single-Leg Hop")
@@ -267,31 +275,61 @@ class MovementPatternTest {
         }
     }
 
-    // ── Structure en tours de 9 ──────────────────────────────────────────
+    // ── Structure en tours de 10 (9 sans la barre) ──────────────────────
 
     private fun mp(minutes: Int, warmup: Boolean = true, cooldown: CooldownMode = CooldownMode.OFF) =
         SessionSettings(totalMinutes = minutes, warmup = warmup, cooldown = cooldown).withMovementPattern(true)
 
     @Test
-    fun `nombre de tours - duree moins echauffement, divisee par 9 x (effort + transition)`() {
-        // 60 min − 5 min d'échauffement = 3300 s ; un tour = 9 × 65 = 585 s → 5 tours (2925 s), reste 375 s → 5 exercices.
-        assertEquals(MovementPattern.Layout(5, 5), MovementPattern.layout(mp(60)))
-        // 45 min : 2400 s → 4 tours (2340 s), reste 60 s → aucun exercice complet.
-        assertEquals(MovementPattern.Layout(4, 0), MovementPattern.layout(mp(45)))
-        // Retour au calme (4 min) : déduit avant le calcul. 3060 s → 5 tours, reste 135 s → 2 exercices.
-        assertEquals(MovementPattern.Layout(5, 2), MovementPattern.layout(mp(60, cooldown = CooldownMode.OFFER)))
-        // Sans échauffement : 30 min = 1800 s → 3 tours, reste 45 s → aucun.
-        assertEquals(MovementPattern.Layout(3, 0), MovementPattern.layout(mp(30, warmup = false)))
+    fun `nombre de tours - duree moins echauffement, divisee par 10 x (effort + transition)`() {
+        // 60 min − 5 min d'échauffement = 3300 s ; un tour = 10 × 65 = 650 s → 5 tours (3250 s), reste 50 s → aucun.
+        assertEquals(MovementPattern.Layout(5, 0, 10), MovementPattern.layout(mp(60)))
+        // 45 min : 2400 s → 3 tours (1950 s), reste 450 s → 6 exercices.
+        assertEquals(MovementPattern.Layout(3, 6, 10), MovementPattern.layout(mp(45)))
+        // Retour au calme (4 min) : déduit avant le calcul. 3060 s → 4 tours, reste 460 s → 7 exercices.
+        assertEquals(MovementPattern.Layout(4, 7, 10), MovementPattern.layout(mp(60, cooldown = CooldownMode.OFFER)))
+        // Sans échauffement : 30 min = 1800 s → 2 tours, reste 500 s → 7.
+        assertEquals(MovementPattern.Layout(2, 7, 10), MovementPattern.layout(mp(30, warmup = false)))
         // Séance trop courte : au moins un exercice.
-        assertEquals(MovementPattern.Layout(0, 1), MovementPattern.layout(mp(5)))
+        assertEquals(MovementPattern.Layout(0, 1, 10), MovementPattern.layout(mp(5)))
+        // Sans la barre : tours de 9 (585 s), 3300 s → 5 tours, reste 375 s → 5 exercices.
+        assertEquals(MovementPattern.Layout(5, 5, 9), MovementPattern.layout(noBar(mp(60))))
+    }
+
+    /** Réglages sans la barre (hors verrous du format, pour vérifier le tour de 9). */
+    private fun noBar(s: SessionSettings) = s.copy(split = Split.equal(Equipment.entries - Equipment.PULLUP_BAR))
+
+    @Test
+    fun `sans la barre - pas de place HANG, tours de 9 sans trou`() {
+        assertEquals(Pattern.ROUND - Pattern.HANG, Pattern.round(listOf(Equipment.BODYWEIGHT, Equipment.WEIGHTS)))
+        assertEquals(Pattern.ROUND, Pattern.round(Equipment.entries))
+        val s = noBar(mp(60))
+        val rounds = MovementPatternGenerator(Random(1)).rounds(board, s, Rotation(), 0)
+        assertEquals(listOf(9, 9, 9, 9, 9, 5), rounds.map { it.size })
+        rounds.flatten().forEach { pe ->
+            assertTrue(pe.pattern != Pattern.HANG)
+            assertTrue(pe.exercise.name, pe.exercise.category != Category.BAR)
+        }
     }
 
     @Test
-    fun `seance - tours de 9 dans l'ordre fixe, schema de chaque place respecte`() {
+    fun `poigne - pas de suspension juste avant ou apres une traction`() {
+        repeat(30) { seed ->
+            val plan = SessionGenerator(Random(seed)).generate(board, mp(60))
+            val all = plan.blocks.flatten()
+            all.zipWithNext().forEach { (a, b) ->
+                val pair = setOf(a.exercise.pattern, b.exercise.pattern)
+                assertFalse("${a.exercise.name} / ${b.exercise.name}", pair == setOf(Pattern.HANG, Pattern.PULL_V))
+            }
+        }
+    }
+
+    @Test
+    fun `seance - tours de 10 dans l'ordre fixe, schema de chaque place respecte`() {
         repeat(20) { seed ->
             val plan = SessionGenerator(Random(seed)).generate(board, mp(60))
-            assertEquals(6, plan.blocks.size)
-            assertEquals(listOf(9, 9, 9, 9, 9, 5), plan.blocks.map { it.size })
+            assertEquals(5, plan.blocks.size)
+            assertEquals(listOf(10, 10, 10, 10, 10), plan.blocks.map { it.size })
             assertTrue(plan.force.isEmpty())
             assertEquals(10, plan.warmup.size)
             plan.blocks.forEachIndexed { r, round ->
@@ -313,7 +351,7 @@ class MovementPatternTest {
     }
 
     @Test
-    fun `timeline - effort et transition enchaines, duree d'un tour = 9 x (effort + transition)`() {
+    fun `timeline - effort et transition enchaines, duree d'un tour = 10 x (effort + transition)`() {
         val plan = SessionGenerator(Random(3)).generate(board, mp(45))
         val phases = Timeline.build(plan)
         assertEquals(0, phases.count { it.type == PhaseType.PAUSE })
@@ -322,9 +360,9 @@ class MovementPatternTest {
         assertTrue(efforts.all { it.durationSec == 50 && it.pattern != Pattern.NONE })
         assertEquals(Pattern.HINGE, efforts[3].pattern)
         assertEquals(1, efforts[12].block)
-        assertEquals(3, efforts[12].position)
-        // Tours : 4 × 585 s, moins la dernière transition.
-        assertEquals(4 * 585 - 15, Timeline.totalSeconds(phases.filter { it.pattern != Pattern.NONE }))
+        assertEquals(2, efforts[12].position)
+        // Tours : 3 × 650 s et 6 exercices de 65 s, moins la dernière transition.
+        assertEquals(3 * 650 + 6 * 65 - 15, Timeline.totalSeconds(phases.filter { it.pattern != Pattern.NONE }))
         // Annonce du tour au premier exercice de chaque tour.
         val first = phases.indexOfFirst { it.type == PhaseType.EFFORT && it.block == 1 && it.position == 0 }
         assertTrue(Timeline.script(phases, first)[0]!!.startsWith("Round 2."))
@@ -477,7 +515,8 @@ class MovementPatternTest {
     @Test
     fun `27 decembre - CORE a la barre, trous de niveaux combles, etirements aux sangles en echauffement`() {
         val barCore = board.filter { it.category == Category.BAR && it.pattern == Pattern.ROTATION }.map { it.name }.toSet()
-        assertEquals(setOf("Bar Hanging Hollow Hold", "Bar Hanging Tuck Hold", "Bar Hanging Knee Raise", "Bar Hanging Leg Raise"), barCore)
+        // 31 décembre 2026 : les quatre suspensions passent en HANG ; seul le Toes-to-Ceiling reste en CORE à la barre.
+        assertEquals(setOf("Bar Band Assisted Toes-to-Ceiling"), barCore)
         // Poussée verticale de niveau 1 et tirage horizontal de niveau 4, absents jusque-là.
         assertTrue(board.any { it.pattern == Pattern.PUSH_V && it.level == 1 })
         assertTrue(board.any { it.pattern == Pattern.PULL_H && it.level == 4 })

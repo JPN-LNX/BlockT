@@ -16,6 +16,8 @@ enum class Pattern(val code: String, val badge: String, val label: String) {
     @SerialName("push_v") PUSH_V("push_v", "PV", "Poussée verticale"),
     @SerialName("pull_h") PULL_H("pull_h", "RH", "Tirage horizontal"),
     @SerialName("pull_v") PULL_V("pull_v", "RV", "Tirage vertical"),
+    /** Suspension à la barre, bras tendus (31 décembre 2026) : tenir, gainer ou bouger les jambes, sans traction. */
+    @SerialName("hang") HANG("hang", "SU", "Suspension"),
     @SerialName("carry") CARRY("carry", "CA", "Carry"),
     @SerialName("rotation") ROTATION("rotation", "CO", "Core"),
     @SerialName("none") NONE("none", "", "Aucun");
@@ -37,8 +39,15 @@ enum class Pattern(val code: String, val badge: String, val label: String) {
             return entries.firstOrNull { it.code == c || it.name.lowercase() == c }
         }
 
-        /** Ordre fixe d'un tour du format Movement Pattern. */
-        val ROUND = listOf(SQUAT, PULL_V, PUSH_H, HINGE, PULL_H, ROTATION, LUNGE, PUSH_V, CARRY)
+        /**
+         * Ordre fixe d'un tour du format Movement Pattern. HANG (31 décembre 2026) est loin de PULL_V, pour ménager la
+         * poigne, et séparé de CARRY par PUSH_V.
+         */
+        val ROUND = listOf(SQUAT, PULL_V, PUSH_H, HINGE, PULL_H, ROTATION, LUNGE, HANG, PUSH_V, CARRY)
+
+        /** Tour pour ces matériels : sans la barre, la place HANG est retirée (tour de 9, sans trou). */
+        fun round(selected: List<Equipment>): List<Pattern> =
+            if (Equipment.PULLUP_BAR in selected) ROUND else ROUND - HANG
     }
 }
 
@@ -62,14 +71,6 @@ object PatternRules {
         return "$body(?:s|es|ing)?\\b"
     }
 
-    /**
-     * « Hanging knee raise », « hanging single knee raise », « hanging leg raise » (et « hanging windshield wipers »,
-     * « hanging hip twist ») : gainage, pas tirage vertical.
-     */
-    private val HANGING_CORE = Regex(
-        "\\bhanging\\b.*\\b(?:knee|leg)s?[\\s-]+raise|\\bhanging[\\s-]+(?:windshield|hip[\\s-]+twist|oblique)",
-        RegexOption.IGNORE_CASE,
-    )
     /** « Side plank with hip dips » : gainage, pas une poussée (« dips »). */
     private val HIP_DIPS = Regex("\\bhip[\\s-]+dips?\\b", RegexOption.IGNORE_CASE)
     /** « Hang clean », « hang snatch », « hang high pull » : départ suspendu d'un mouvement olympique, pas une suspension. */
@@ -110,7 +111,8 @@ object PatternRules {
         "bandoverheadtricepextension" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Band Overhead Tricep Extension
         "bandpendulum" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Pendulum
         "barbandassistedtoestobar" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Bar
-        "barhold" to Patterns(Pattern.PULL_V, Pattern.NONE), // Bar Hold
+        "barbandassistedtoestoceiling" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Ceiling
+        "barhold" to Patterns(Pattern.HANG, Pattern.NONE), // Bar Hold
         "bearwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear Walk
         "beartobreakdancer" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bear to Breakdancer
         "beartorearkicks" to Patterns(Pattern.HINGE, Pattern.NONE), // Bear to Rear Kicks
@@ -195,10 +197,8 @@ object PatternRules {
         "suspensionssinglelegsquattorow" to Patterns(Pattern.LUNGE, Pattern.PULL_H), // Suspensions Single-Leg Squat to Row
         "suspensionsproneironcross" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Suspensions Prone Iron Cross
         "suspensionssinglelegexcursion" to Patterns(Pattern.LUNGE, Pattern.NONE), // Suspensions Single-Leg Excursion
-        // 27 décembre 2026 : suspensions de barre remises en CORE (gainage contre l'extension), et poussées verticales
-        // ajoutées que les règles ne classent pas.
-        "barhanginghollowhold" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Hanging Hollow Hold
-        "barhangingtuckhold" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Hanging Tuck Hold
+        // 27 décembre 2026 : poussées verticales ajoutées que les règles ne classent pas. (Les suspensions de barre,
+        // mises en CORE ce jour-là, sont en HANG depuis le 31 décembre 2026 : la règle « hanging » s'en charge.)
         "dumbbellzpress" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Dumbbell Z Press
         "dumbbellsinglearmpushjerk" to Patterns(Pattern.PUSH_V, Pattern.NONE), // Dumbbell Single-Arm Push Jerk
         // 28 décembre 2026 : sangles du lot Pinterest que les règles ne classent pas (ou sans le gainage du roll-out).
@@ -220,8 +220,9 @@ object PatternRules {
     fun single(name: String): Pattern {
         val n = name.trim()
         if (CARRY.regex.containsMatchIn(n)) return Pattern.CARRY
-        if (HANGING_CORE.containsMatchIn(n)) return Pattern.ROTATION
-        if (PULL_V.regex.containsMatchIn(n) || (HANG.containsMatchIn(n) && !HANG_START.containsMatchIn(n))) return Pattern.PULL_V
+        if (PULL_V.regex.containsMatchIn(n)) return Pattern.PULL_V
+        // « Hang », « hanging » sans traction (31 décembre 2026) : suspension, relevés de jambes suspendus compris.
+        if (HANG.containsMatchIn(n) && !HANG_START.containsMatchIn(n)) return Pattern.HANG
         for (r in listOf(PULL_H, PUSH_V, PUSH_H, HINGE, LUNGE, SQUAT, ROTATION)) {
             if (r === PUSH_H && HIP_DIPS.containsMatchIn(n) && !PUSH_H.regex.containsMatchIn(HIP_DIPS.replace(n, ""))) continue
             if (r.regex.containsMatchIn(n)) return r.pattern

@@ -3,26 +3,30 @@ package com.jpnlnx.ct.core
 import kotlin.random.Random
 
 /**
- * Format « Movement Pattern » : après l'échauffement, des tours de 9 exercices dans l'ordre fixe SQUAT, PULL_V,
- * PUSH_H, HINGE, PULL_H, ROTATION, LUNGE, PUSH_V, CARRY, effort et transition enchaînés (pas de pause entre tours).
+ * Format « Movement Pattern » : après l'échauffement, des tours de 10 exercices dans l'ordre fixe SQUAT, PULL_V,
+ * PUSH_H, HINGE, PULL_H, ROTATION, LUNGE, HANG, PUSH_V, CARRY, effort et transition enchaînés (pas de pause entre tours).
+ * Sans la barre, la place HANG disparaît : tours de 9.
  */
 object MovementPattern {
-    val ROUND get() = Pattern.ROUND
-    val ROUND_SIZE get() = Pattern.ROUND.size
+    /** Schémas d'un tour pour ces réglages (HANG seulement si la barre est cochée). */
+    fun round(s: SessionSettings): List<Pattern> = Pattern.round(s.selected)
+
+    /** Nombre d'exercices d'un tour complet : 10, ou 9 sans la barre. */
+    fun roundSize(s: SessionSettings): Int = round(s).size
 
     /** Une place : effort et transition. */
     fun slotSeconds(s: SessionSettings): Int = s.effortSec + s.transitionSec
 
-    /** Durée d'un tour = 9 × (effort + transition). */
-    fun roundSeconds(s: SessionSettings): Int = ROUND_SIZE * slotSeconds(s)
+    /** Durée d'un tour = places du tour × (effort + transition). */
+    fun roundSeconds(s: SessionSettings): Int = roundSize(s) * slotSeconds(s)
 
-    /** Tours complets et nombre d'exercices du tour partiel (0 : pas de tour partiel). */
-    data class Layout(val fullRounds: Int, val partial: Int) {
+    /** Tours complets, nombre d'exercices du tour partiel (0 : pas de tour partiel) et taille d'un tour complet. */
+    data class Layout(val fullRounds: Int, val partial: Int, val size: Int = Pattern.ROUND.size) {
         val rounds: Int get() = fullRounds + if (partial > 0) 1 else 0
-        val exercises: Int get() = fullRounds * ROUND_SIZE + partial
+        val exercises: Int get() = fullRounds * size + partial
 
         /** Nombre d'exercices du tour [r] (0…). */
-        fun size(r: Int): Int = if (r < fullRounds) ROUND_SIZE else partial
+        fun size(r: Int): Int = if (r < fullRounds) size else partial
     }
 
     /**
@@ -30,13 +34,14 @@ object MovementPattern {
      * Le temps qui reste donne un tour partiel, arrêté après le dernier exercice complet. Au moins un exercice.
      */
     fun layout(s: SessionSettings, cooldownSec: Int = SessionGenerator.cooldownSeconds(s)): Layout {
+        val size = roundSize(s)
         val available = s.totalMinutes * 60 - SessionGenerator.warmupSeconds(s) - cooldownSec
         val round = roundSeconds(s).coerceAtLeast(1)
         val full = (available / round).coerceAtLeast(0)
         val rest = available - full * round
-        var partial = (rest / slotSeconds(s).coerceAtLeast(1)).coerceIn(0, ROUND_SIZE - 1)
+        var partial = (rest / slotSeconds(s).coerceAtLeast(1)).coerceIn(0, size - 1)
         if (full == 0 && partial == 0) partial = 1
-        return Layout(full, partial)
+        return Layout(full, partial, size)
     }
 
     /**
@@ -94,8 +99,9 @@ internal class MovementPatternGenerator(private val random: Random) {
         val layout = MovementPattern.layout(s, cooldownSec)
         val levels = s.program?.let { w -> Program.shiftRanges(MovementPattern.roundLevels(layout.rounds), w.levelShift, w.maxLevel) }
             ?: MovementPattern.roundLevels(layout.rounds)
+        val order0 = MovementPattern.round(s)
         val places = (0 until layout.rounds).flatMap { r ->
-            (0 until layout.size(r)).map { k -> Place(r, k, Pattern.ROUND[k], levels[r], r == layout.rounds - 1) }
+            (0 until layout.size(r)).map { k -> Place(r, k, order0[k], levels[r], r == layout.rounds - 1) }
         }
         val pool = exercises.filter { !it.category.isRoutine }
         val equipment = s.selected.ifEmpty { listOf(Equipment.BODYWEIGHT) }
@@ -110,7 +116,7 @@ internal class MovementPatternGenerator(private val random: Random) {
             val place = places[i]
             val limits = Limits(
                 allowSecondary = secondary[place.round] < MAX_SECONDARY_PER_ROUND,
-                blocked = listOfNotNull(result.getOrNull(i - 1), result.getOrNull(i + 1)).map { it.exercise.pattern }.toSet(),
+                blocked = blockedBy(listOfNotNull(result.getOrNull(i - 1), result.getOrNull(i + 1))),
             )
             val byEq = options(pool, equipment, place, used, limits)
                 .ifEmpty { options(pool, equipment, place, used) }
@@ -132,6 +138,18 @@ internal class MovementPatternGenerator(private val random: Random) {
         val list = result.map { it!! }
         return (0 until layout.rounds).map { r -> list.filter { it.round == r + 1 }.sortedBy { it.position } }
     }
+
+    /**
+     * Schémas principaux écartés à côté des exercices voisins déjà tirés : le leur, et, pour ménager la poigne
+     * (31 décembre 2026, choix de JPN), pas de suspension (HANG) juste avant ou après une traction (PULL_V), ni l'inverse.
+     */
+    private fun blockedBy(neighbours: List<PlannedExercise>): Set<Pattern> = neighbours.flatMap { n ->
+        when (n.exercise.pattern) {
+            Pattern.HANG -> listOf(Pattern.HANG, Pattern.PULL_V)
+            Pattern.PULL_V -> listOf(Pattern.PULL_V, Pattern.HANG)
+            else -> listOf(n.exercise.pattern)
+        }
+    }.toSet()
 
     /**
      * Limites du secondaire : [allowSecondary] faux quand le tour a déjà son exercice pris sur le schéma secondaire ;
@@ -207,7 +225,7 @@ internal class MovementPatternGenerator(private val random: Random) {
         val round = plan.blocks[block]
         val limits = Limits(
             allowSecondary = round.withIndex().count { (p, x) -> p != position && x.exercise.pattern != x.pattern } < MAX_SECONDARY_PER_ROUND,
-            blocked = listOfNotNull(round.getOrNull(position - 1), round.getOrNull(position + 1)).map { it.exercise.pattern }.toSet(),
+            blocked = blockedBy(listOfNotNull(round.getOrNull(position - 1), round.getOrNull(position + 1))),
         )
         val byEq = options(pool, selected, place, used, limits).ifEmpty { options(pool, selected, place, used) }
         if (byEq.isEmpty()) return null

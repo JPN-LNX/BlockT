@@ -22,7 +22,7 @@ object WarmupFocus {
 
     /** Articulations sollicitées par un exercice de la séance. */
     fun loads(e: Exercise): Set<Joint> = when (e.pattern) {
-        Pattern.PULL_V, Pattern.PULL_H -> setOf(Joint.SHOULDER)
+        Pattern.PULL_V, Pattern.PULL_H, Pattern.HANG -> setOf(Joint.SHOULDER)
         Pattern.PUSH_H, Pattern.PUSH_V -> setOf(Joint.SHOULDER, Joint.WRIST)
         Pattern.SQUAT, Pattern.LUNGE -> setOf(Joint.HIP, Joint.KNEE_ANKLE)
         Pattern.HINGE -> setOf(Joint.HIP, Joint.SPINE)

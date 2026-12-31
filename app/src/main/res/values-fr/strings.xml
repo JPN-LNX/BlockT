@@ -116,6 +116,7 @@
     <string name="pattern_name_push_v">Poussée verticale</string>
     <string name="pattern_name_pull_h">Tirage horizontal</string>
     <string name="pattern_name_pull_v">Tirage vertical</string>
+    <string name="pattern_name_hang">Suspension</string>
     <string name="pattern_name_carry">Porté</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotation, anti-rotation, anti-extension)</string>
@@ -126,11 +127,11 @@
     <string name="pattern_report_help">Les schémas ont été attribués d\'après le nom des exercices. Vérifie les exercices sans schéma dans la Bibliothèque (filtre par schéma) et corrige-les si besoin.</string>
     <string name="cleanup_report_title">Bibliothèque nettoyée</string>
     <string name="cleanup_report_help">Les schémas mal classés ont été remis à « aucun » et des exercices peu utiles supprimés. Une sauvegarde complète a été faite avant. Les séances passées ne changent pas.</string>
-    <string name="movement_pattern_help">Tours de 9 exercices : squat, tirage vertical, poussée horizontale, hinge, tirage horizontal, core, fente, poussée verticale, carry. Impose tous les matériels à parts égales (Poids du corps facultatif, sa part revient alors aux autres), toutes les zones, sans bloc force, pyramide de niveaux, tirage aléatoire, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Tours de 10 exercices : squat, tirage vertical, poussée horizontale, hinge, tirage horizontal, core, fente, suspension, poussée verticale, carry (9 sans la barre : pas de suspension). Impose tous les matériels à parts égales (Poids du corps facultatif, sa part revient alors aux autres), toutes les zones, sans bloc force, pyramide de niveaux, tirage aléatoire, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern : les tours s\'enchaînent avec une transition, sans pause.</string>
-    <string name="movement_pattern_rhythm">Tours de 9 · effort %1$d s · transition %2$d s</string>
-    <string name="summary_rounds">%1$d tours de 9 schémas · %2$d exercices</string>
-    <string name="summary_rounds_partial">%1$d tours de 9 + %2$d · %3$d exercices</string>
+    <string name="movement_pattern_rhythm">Tours de %3$d · effort %1$d s · transition %2$d s</string>
+    <string name="summary_rounds">%1$d tours de %2$d schémas · %3$d exercices</string>
+    <string name="summary_rounds_partial">%1$d tours de %2$d + %3$d · %4$d exercices</string>
     <string name="summary_rounds_plan">%1$d tours · %2$d exercices · ≈ %3$s</string>
     <string name="round_n">Tour %1$d / %2$d</string>
     <string name="level_s">Niveau %1$s</string>
@@ -195,7 +196,7 @@
     <string name="source_note_amrap">Format de cross-training décrit dans ces livres pratiques : le plus de tours possible dans un temps donné.</string>
     <string name="source_note_pyramid">Aucun livre ne traite ce format : il est propre à Swayo, construit sur les principes d\'intervalles de cette référence du HIIT (durée des efforts, récupération).</string>
     <string name="source_note_hiit">L\'ouvrage de référence sur l\'entraînement par intervalles (surtout course et vélo), et un livre pratique en français avec des séances au poids du corps et avec matériel.</string>
-    <string name="source_note_movement_pattern">Ces livres organisent l\'entraînement autour des grands mouvements (squat, hinge, poussée, tirage, porté…). Les tours de 9 schémas dans un ordre fixe sont propres à Swayo.</string>
+    <string name="source_note_movement_pattern">Ces livres organisent l\'entraînement autour des grands mouvements (squat, hinge, poussée, tirage, porté…). Les tours de 10 schémas dans un ordre fixe sont propres à Swayo.</string>
     <string name="source_note_mobility">Un ouvrage de référence sur la mobilité articulaire et les étirements. Il n\'impose pas de format de séance : l\'ordre de Swayo (mobilité, puis étirements) lui est propre.</string>
     <string name="source_note_for_time">Format de cross-training décrit dans ces livres pratiques : un travail fixé, fait le plus vite possible. Les objectifs standard (12 / 8 répétitions) et le plafond de 10 min sont propres à Swayo.</string>
     <string name="source_note_force_block">Le manuel de référence de la NSCA décrit l\'enchaînement de plusieurs exercices avec peu ou pas de repos entre eux. Swayo travaille au temps (40 s / 40 s) au lieu de compter des répétitions chargées.</string>
@@ -234,7 +235,7 @@
     <string name="principle_2_title">Un entraînement fonctionnel</string>
     <string name="principle_2_body">Gagner une force utile au quotidien et au sport : travail debout, sur une jambe ou un bras, dans les 3 plans de mouvement, gainage et anti-rotation plutôt qu\'esthétique.</string>
     <string name="principle_3_title">Tout le corps, équilibré</string>
-    <string name="principle_3_body">Chaque séance couvre haut du corps, bas du corps, gainage et full body, ou les 9 schémas de mouvement, avec autant de tirage que de poussée.</string>
+    <string name="principle_3_body">Chaque séance couvre haut du corps, bas du corps, gainage et full body, ou les 10 schémas de mouvement, avec autant de tirage que de poussée.</string>
     <string name="principle_4_title">Varier sans improviser</string>
     <string name="principle_4_body">Les exercices de la séance précédente du même format sont écartés, sauf les favoris : chaque séance est nouvelle, mais toujours construite selon les mêmes règles.</string>
     <string name="principle_5_title">Progresser par paliers</string>

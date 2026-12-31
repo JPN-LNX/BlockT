@@ -24,7 +24,7 @@ class FormatPresetsTest {
         assertEquals(3, SessionGenerator.blockCount(base(FormatKey.AMRAP)))
         assertEquals(10, SessionGenerator.blockCount(base(FormatKey.PYRAMID)))
         assertEquals(4, SessionGenerator.blockCount(base(FormatKey.HIIT)))
-        assertEquals(MovementPattern.Layout(3, 6), MovementPattern.layout(base(FormatKey.MOVEMENT_PATTERN)))
+        assertEquals(MovementPattern.Layout(3, 3, 10), MovementPattern.layout(base(FormatKey.MOVEMENT_PATTERN)))
     }
 
     @Test
