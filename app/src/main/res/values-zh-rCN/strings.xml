@@ -116,6 +116,7 @@
     <string name="pattern_name_push_v">垂直推</string>
     <string name="pattern_name_pull_h">水平拉</string>
     <string name="pattern_name_pull_v">垂直拉</string>
+    <string name="pattern_name_hang">悬垂</string>
     <string name="pattern_name_carry">负重行走</string>
     <string name="pattern_name_core">核心</string>
     <string name="pattern_name_core_detail">核心（旋转、抗旋转、抗伸展）</string>
@@ -126,11 +127,11 @@
     <string name="pattern_report_help">已根据动作名称设定模式。请在动作库中查看没有模式的动作（模式筛选），必要时修改。</string>
     <string name="cleanup_report_title">动作库已整理</string>
     <string name="cleanup_report_help">分类错误的动作模式已重置，并删除了一些用处不大的动作。之前已完整备份。过去的训练记录不变。</string>
-    <string name="movement_pattern_help">每轮 9 个动作：深蹲、垂直拉、水平推、髋铰链、水平拉、核心、弓步、垂直推、负重行走。锁定：全部器材平均分配（自重可选，取消后其份额归其他器材）、全部部位、无力量组、等级金字塔、完全随机、50 秒 / 15 秒。</string>
+    <string name="movement_pattern_help">每轮 10 个动作：深蹲、垂直拉、水平推、髋铰链、水平拉、核心、弓步、悬垂、垂直推、负重行走（没有单杠时为 9 个：无悬垂）。锁定：全部器材平均分配（自重可选，取消后其份额归其他器材）、全部部位、无力量组、等级金字塔、完全随机、50 秒 / 15 秒。</string>
     <string name="movement_pattern_no_pause">Movement Pattern：各轮之间只有过渡，没有休息。</string>
-    <string name="movement_pattern_rhythm">每轮 9 个 · 运动 %1$d 秒 · 过渡 %2$d 秒</string>
-    <string name="summary_rounds">%1$d 轮 9 个模式 · %2$d 个动作</string>
-    <string name="summary_rounds_partial">%1$d 轮 9 个 + %2$d · %3$d 个动作</string>
+    <string name="movement_pattern_rhythm">每轮 %3$d 个 · 运动 %1$d 秒 · 过渡 %2$d 秒</string>
+    <string name="summary_rounds">%1$d 轮 %2$d 个模式 · %3$d 个动作</string>
+    <string name="summary_rounds_partial">%1$d 轮 %2$d 个 + %3$d · %4$d 个动作</string>
     <string name="summary_rounds_plan">%1$d 轮 · %2$d 个动作 · ≈ %3$s</string>
     <string name="round_n">第 %1$d / %2$d 轮</string>
     <string name="level_s">等级 %1$s</string>
@@ -195,7 +196,7 @@
     <string name="source_note_amrap">这些实用书籍介绍的综合训练形式：在规定时间内完成尽可能多的轮数。</string>
     <string name="source_note_pyramid">没有书籍专门介绍此形式：它是 Swayo 独有的，依据这本 HIIT 参考书中的间歇原则（训练时长、恢复）设计。</string>
     <string name="source_note_hiit">间歇训练的权威参考书（以跑步和骑行为主），以及一本法语实用书，包含自重和器械训练。</string>
-    <string name="source_note_movement_pattern">这些书围绕基本动作模式（深蹲、髋铰链、推、拉、负重行走……）组织训练。按固定顺序进行的 9 个模式轮次是 Swayo 独有的。</string>
+    <string name="source_note_movement_pattern">这些书围绕基本动作模式（深蹲、髋铰链、推、拉、负重行走……）组织训练。按固定顺序进行的 10 个模式轮次是 Swayo 独有的。</string>
     <string name="source_note_mobility">关节灵活性与拉伸的参考书。书中没有规定课程形式：Swayo 的顺序（先灵活性，后拉伸）是它自己的安排。</string>
     <string name="source_note_for_time">这些实用书籍介绍的综合训练形式：以最快速度完成固定的训练量。标准目标（12 / 8 次）和 10 分钟上限是 Swayo 自己的设定。</string>
     <string name="source_note_force_block">NSCA 权威教材介绍了几个动作之间几乎不休息地连续进行。Swayo 按时间进行（40 秒 / 40 秒），不计负重次数。</string>
@@ -234,7 +235,7 @@
     <string name="principle_2_title">功能性训练</string>
     <string name="principle_2_body">练出日常生活和运动中真正有用的力量：站姿、单腿和单臂训练，覆盖三个运动平面，注重核心稳定和抗旋转，而非外形。</string>
     <string name="principle_3_title">全身均衡</string>
-    <string name="principle_3_body">每次训练都覆盖上肢、下肢、核心和全身，或 9 种动作模式，拉与推同样多。</string>
+    <string name="principle_3_body">每次训练都覆盖上肢、下肢、核心和全身，或 10 种动作模式，拉与推同样多。</string>
     <string name="principle_4_title">多样而不随意</string>
     <string name="principle_4_body">上一次同一形式训练做过的动作会被避开（收藏除外）：每次训练都是新的，但始终按同样的规则构建。</string>
     <string name="principle_5_title">循序渐进</string>

@@ -117,6 +117,7 @@
     <string name="pattern_name_push_v">Vertical push</string>
     <string name="pattern_name_pull_h">Horizontal pull</string>
     <string name="pattern_name_pull_v">Vertical pull</string>
+    <string name="pattern_name_hang">Hang</string>
     <string name="pattern_name_carry">Carry</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotation, anti-rotation, anti-extension)</string>
@@ -127,11 +128,11 @@
     <string name="pattern_report_help">Patterns were assigned from exercise names. Check the exercises without a pattern in the Library (pattern filter) and adjust them if needed.</string>
     <string name="cleanup_report_title">Library cleaned up</string>
     <string name="cleanup_report_help">Misclassified movement patterns were reset and a few low-value exercises were removed. A full backup was saved first. Past sessions are unchanged.</string>
-    <string name="movement_pattern_help">Rounds of 9 exercises: squat, vertical pull, horizontal push, hinge, horizontal pull, core, lunge, vertical push, carry. Locks all equipment in equal parts (Bodyweight optional, its share then goes to the others), all zones, no strength block, level pyramid, fully random, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Rounds of 10 exercises: squat, vertical pull, horizontal push, hinge, horizontal pull, core, lunge, hang, vertical push, carry (9 without the bar: no hang). Locks all equipment in equal parts (Bodyweight optional, its share then goes to the others), all zones, no strength block, level pyramid, fully random, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern: rounds follow each other with a transition, no break.</string>
-    <string name="movement_pattern_rhythm">Rounds of 9 · effort %1$d s · transition %2$d s</string>
-    <string name="summary_rounds">%1$d rounds of 9 patterns · %2$d exercises</string>
-    <string name="summary_rounds_partial">%1$d rounds of 9 + %2$d · %3$d exercises</string>
+    <string name="movement_pattern_rhythm">Rounds of %3$d · effort %1$d s · transition %2$d s</string>
+    <string name="summary_rounds">%1$d rounds of %2$d patterns · %3$d exercises</string>
+    <string name="summary_rounds_partial">%1$d rounds of %2$d + %3$d · %4$d exercises</string>
     <string name="summary_rounds_plan">%1$d rounds · %2$d exercises · ≈ %3$s</string>
     <string name="round_n">Round %1$d / %2$d</string>
     <string name="level_s">Level %1$s</string>
@@ -197,7 +198,7 @@
     <string name="source_note_amrap">Cross-training format described in these practical books: as many rounds as possible in a set time.</string>
     <string name="source_note_pyramid">No book covers this format: it is specific to Swayo, built on the interval principles of this HIIT reference (length of efforts, recovery).</string>
     <string name="source_note_hiit">The reference book on interval training (mostly running and cycling), and a practical French book with bodyweight and equipment workouts.</string>
-    <string name="source_note_movement_pattern">These books organise training around the main movements (squat, hinge, push, pull, carry…). The rounds of 9 patterns in a fixed order are specific to Swayo.</string>
+    <string name="source_note_movement_pattern">These books organise training around the main movements (squat, hinge, push, pull, carry…). The rounds of 10 patterns in a fixed order are specific to Swayo.</string>
     <string name="source_note_mobility">A reference book on joint mobility and stretching. It does not set a session format: the order used by Swayo (mobility, then stretches) is its own.</string>
     <string name="source_note_for_time">Cross-training format described in these practical books: a set amount of work done as fast as possible. The standard targets (12 / 8 reps) and the 10 min cap are Swayo\'s own.</string>
     <string name="source_note_force_block">The NSCA reference textbook describes chaining several exercises with little or no rest between them. Swayo times the sets (40 s / 40 s) instead of counting loaded reps.</string>
@@ -236,7 +237,7 @@
     <string name="principle_2_title">Functional training</string>
     <string name="principle_2_body">Build strength that is useful in daily life and sport: standing, single-leg and single-arm work, all three planes of motion, core stability and anti-rotation rather than looks.</string>
     <string name="principle_3_title">Whole body, balanced</string>
-    <string name="principle_3_body">Every workout covers upper body, lower body, core and full body, or the 9 movement patterns, with as much pulling as pushing.</string>
+    <string name="principle_3_body">Every workout covers upper body, lower body, core and full body, or the 10 movement patterns, with as much pulling as pushing.</string>
     <string name="principle_4_title">Variety without improvising</string>
     <string name="principle_4_body">Exercises from your previous workout in the same format are set aside, favorites aside: each workout is new, but always built by the same rules.</string>
     <string name="principle_5_title">Step-by-step progress</string>

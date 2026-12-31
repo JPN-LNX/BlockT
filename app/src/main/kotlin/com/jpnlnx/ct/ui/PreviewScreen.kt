@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jpnlnx.ct.R
+import com.jpnlnx.ct.core.MovementPattern
 import com.jpnlnx.ct.core.Category
 import com.jpnlnx.ct.core.Gear
 import com.jpnlnx.ct.core.SessionGenerator
@@ -230,7 +231,7 @@ fun PlanSummary(p: WorkoutPlan) {
             fontWeight = FontWeight.SemiBold,
         )
         Text(
-            if (p.movementPattern) stringResource(R.string.movement_pattern_rhythm, s.effortSec, s.transitionSec) else when (p.format) {
+            if (p.movementPattern) stringResource(R.string.movement_pattern_rhythm, s.effortSec, s.transitionSec, MovementPattern.roundSize(s)) else when (p.format) {
                 WorkoutFormat.CIRCUIT -> stringResource(R.string.rhythm_detail, s.effortSec, s.transitionSec, formatSeconds(s.pauseSec))
                 WorkoutFormat.ENDURANCE -> stringResource(R.string.endurance_rhythm, s.effortSec, s.transitionSec)
                 WorkoutFormat.TABATA -> stringResource(R.string.tabata_fixed)

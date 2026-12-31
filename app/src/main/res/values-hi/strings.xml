@@ -116,6 +116,7 @@
     <string name="pattern_name_push_v">ऊर्ध्वाधर पुश</string>
     <string name="pattern_name_pull_h">क्षैतिज पुल</string>
     <string name="pattern_name_pull_v">ऊर्ध्वाधर पुल</string>
+    <string name="pattern_name_hang">हैंग</string>
     <string name="pattern_name_carry">कैरी</string>
     <string name="pattern_name_core">कोर</string>
     <string name="pattern_name_core_detail">कोर (घुमाव, घुमाव-रोधी, विस्तार-रोधी)</string>
@@ -126,11 +127,11 @@
     <string name="pattern_report_help">पैटर्न व्यायामों के नाम से तय किए गए। लाइब्रेरी में बिना पैटर्न वाले व्यायाम देखें (पैटर्न फ़िल्टर) और ज़रूरत हो तो बदलें।</string>
     <string name="cleanup_report_title">लाइब्रेरी साफ़ की गई</string>
     <string name="cleanup_report_help">गलत पैटर्न हटाए गए और कुछ कम उपयोगी व्यायाम हटाए गए। पहले पूरा बैकअप लिया गया। पिछले सेशन नहीं बदले।</string>
-    <string name="movement_pattern_help">9 व्यायामों के राउंड: स्क्वाट, वर्टिकल पुल, हॉरिज़ॉन्टल पुश, हिंज, हॉरिज़ॉन्टल पुल, कोर, लंज, वर्टिकल पुश, कैरी। सभी उपकरण बराबर हिस्सों में (बॉडीवेट वैकल्पिक, तब उसका हिस्सा बाकी उपकरणों को), सभी ज़ोन, स्ट्रेंथ ब्लॉक नहीं, लेवल पिरामिड, पूरी तरह रैंडम, 50 s / 15 s।</string>
+    <string name="movement_pattern_help">10 व्यायामों के राउंड: स्क्वाट, वर्टिकल पुल, हॉरिज़ॉन्टल पुश, हिंज, हॉरिज़ॉन्टल पुल, कोर, लंज, हैंग, वर्टिकल पुश, कैरी (बार के बिना 9: हैंग नहीं)। सभी उपकरण बराबर हिस्सों में (बॉडीवेट वैकल्पिक, तब उसका हिस्सा बाकी उपकरणों को), सभी ज़ोन, स्ट्रेंथ ब्लॉक नहीं, लेवल पिरामिड, पूरी तरह रैंडम, 50 s / 15 s।</string>
     <string name="movement_pattern_no_pause">Movement Pattern: राउंड ट्रांज़िशन के साथ लगातार, बिना ब्रेक।</string>
-    <string name="movement_pattern_rhythm">9 के राउंड · प्रयास %1$d s · ट्रांज़िशन %2$d s</string>
-    <string name="summary_rounds">9 पैटर्न के %1$d राउंड · %2$d व्यायाम</string>
-    <string name="summary_rounds_partial">9 के %1$d राउंड + %2$d · %3$d व्यायाम</string>
+    <string name="movement_pattern_rhythm">%3$d के राउंड · प्रयास %1$d s · ट्रांज़िशन %2$d s</string>
+    <string name="summary_rounds">%2$d पैटर्न के %1$d राउंड · %3$d व्यायाम</string>
+    <string name="summary_rounds_partial">%2$d के %1$d राउंड + %3$d · %4$d व्यायाम</string>
     <string name="summary_rounds_plan">%1$d राउंड · %2$d व्यायाम · ≈ %3$s</string>
     <string name="round_n">राउंड %1$d / %2$d</string>
     <string name="level_s">लेवल %1$s</string>
@@ -195,7 +196,7 @@
     <string name="source_note_amrap">इन व्यावहारिक किताबों में बताया गया क्रॉस-ट्रेनिंग फ़ॉर्मेट: तय समय में जितने हो सकें उतने राउंड।</string>
     <string name="source_note_pyramid">किसी किताब में यह फ़ॉर्मेट नहीं है: यह Swayo का अपना है, इस HIIT संदर्भ के इंटरवल सिद्धांतों (मेहनत की अवधि, आराम) पर बना है।</string>
     <string name="source_note_hiit">इंटरवल ट्रेनिंग की मुख्य संदर्भ किताब (ज़्यादातर दौड़ और साइकिलिंग), और फ़्रेंच में एक व्यावहारिक किताब जिसमें बॉडीवेट और उपकरण वाले वर्कआउट हैं।</string>
-    <string name="source_note_movement_pattern">ये किताबें ट्रेनिंग को मुख्य मूवमेंट (स्क्वैट, हिंज, पुश, पुल, कैरी…) के आसपास रखती हैं। तय क्रम में 9 पैटर्न के राउंड Swayo के अपने हैं।</string>
+    <string name="source_note_movement_pattern">ये किताबें ट्रेनिंग को मुख्य मूवमेंट (स्क्वैट, हिंज, पुश, पुल, कैरी…) के आसपास रखती हैं। तय क्रम में 10 पैटर्न के राउंड Swayo के अपने हैं।</string>
     <string name="source_note_mobility">जोड़ों की मोबिलिटी और स्ट्रेचिंग पर संदर्भ किताब। इसमें सेशन का कोई तय फ़ॉर्मेट नहीं है: Swayo का क्रम (पहले मोबिलिटी, फिर स्ट्रेच) उसका अपना है।</string>
     <string name="source_note_for_time">इन व्यावहारिक किताबों में बताया गया क्रॉस-ट्रेनिंग फ़ॉर्मेट: तय काम जितनी जल्दी हो सके। मानक लक्ष्य (12 / 8 रेप्स) और 10 मिनट की सीमा Swayo की अपनी है।</string>
     <string name="source_note_force_block">NSCA की संदर्भ पाठ्यपुस्तक कई एक्सरसाइज़ को बीच में कम या बिना आराम के लगातार करने के बारे में बताती है। Swayo भारित रेप्स गिनने की जगह समय (40 सेकंड / 40 सेकंड) रखता है।</string>
@@ -234,7 +235,7 @@
     <string name="principle_2_title">फ़ंक्शनल ट्रेनिंग</string>
     <string name="principle_2_body">रोज़मर्रा और खेल में काम आने वाली ताकत: खड़े होकर, एक पैर या एक हाथ से, गति के तीनों प्लेन में, कोर स्थिरता और एंटी-रोटेशन, दिखावे से ज़्यादा।</string>
     <string name="principle_3_title">पूरा शरीर, संतुलित</string>
-    <string name="principle_3_body">हर सेशन में ऊपरी शरीर, निचला शरीर, कोर और पूरा शरीर, या 9 मूवमेंट पैटर्न, और पुश जितना ही पुल।</string>
+    <string name="principle_3_body">हर सेशन में ऊपरी शरीर, निचला शरीर, कोर और पूरा शरीर, या 10 मूवमेंट पैटर्न, और पुश जितना ही पुल।</string>
     <string name="principle_4_title">विविधता, पर नियम के साथ</string>
     <string name="principle_4_body">उसी फ़ॉर्मेट के पिछले सेशन की एक्सरसाइज़ अलग रखी जाती हैं, पसंदीदा को छोड़कर: हर सेशन नया, पर हमेशा उन्हीं नियमों से बना।</string>
     <string name="principle_5_title">कदम-दर-कदम प्रगति</string>
