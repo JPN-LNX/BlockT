@@ -21,7 +21,12 @@ enum class Pattern(val code: String, val badge: String, val label: String) {
      * « Hang » dans toutes les langues à alphabet latin, pour ne pas le confondre avec les sangles (« Suspensions … »).
      */
     @SerialName("hang") HANG("hang", "HG", "Hang"),
-    @SerialName("carry") CARRY("carry", "CA", "Carry"),
+    /**
+     * Motion (31 décembre 2026, choix de JPN, un verbe comme les autres schémas) : porter une charge en marchant
+     * (carry) et se déplacer au sol à quatre pattes (crawl). Valeur stockée « carry » gardée, pour les sauvegardes
+     * et l'historique.
+     */
+    @SerialName("carry") CARRY("carry", "MO", "Motion"),
     @SerialName("rotation") ROTATION("rotation", "CO", "Core"),
     @SerialName("none") NONE("none", "", "Aucun");
 
@@ -30,7 +35,11 @@ enum class Pattern(val code: String, val badge: String, val label: String) {
      * (22 décembre 2026 : le schéma regroupe surtout des gainages qui résistent au mouvement). La valeur stockée
      * reste [code] (« rotation »), pour garder les sauvegardes et l'historique compatibles.
      */
-    val displayName: String get() = if (this == ROTATION) "CORE" else name
+    val displayName: String get() = when (this) {
+        ROTATION -> "CORE"
+        CARRY -> "MOTION"
+        else -> name
+    }
 
     /** Nom détaillé, affiché seulement dans la fiche d'un exercice. */
     val detailName: String get() = if (this == ROTATION) "Core (rotation, anti-rotation, anti-extension)" else displayName
@@ -218,6 +227,50 @@ object PatternRules {
         "bandhightolowfly" to Patterns(Pattern.PUSH_H, Pattern.NONE), // Band High-to-Low Fly
     )
 
+    /**
+     * 31 décembre 2026 (choix de JPN) : déplacements à quatre pattes et enchaînements au sol en MOTION (CARRY),
+     * flexion, rotation et flexion latérale du tronc en CORE. Prioritaires sur [FORCED] et sur le nettoyage du
+     * 20 décembre, qui les avait laissés sans schéma.
+     */
+    private val MOTION_CORE: Map<String, Patterns> = mapOf(
+        "bearwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear Walk
+        "lateralbearwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Lateral Bear Walk
+        "spidermanwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Spiderman Walk
+        "mountainwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Mountain Walk
+        "beartobreakdancer" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear to Breakdancer
+        "breakdancer" to Patterns(Pattern.CARRY, Pattern.NONE), // Breakdancer
+        "beartorearkicks" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear to Rear Kicks
+        "dynamicplanktowildthing" to Patterns(Pattern.CARRY, Pattern.NONE), // Dynamic Plank to Wild Thing
+        "onelegdowndogtospidermanplank" to Patterns(Pattern.CARRY, Pattern.NONE), // One Leg Downdog to Spiderman Plank
+        "downdogtoplank" to Patterns(Pattern.CARRY, Pattern.NONE), // DownDog to Plank
+        "forearmplanktodolphin" to Patterns(Pattern.CARRY, Pattern.NONE), // Forearm Plank to Dolphin
+        "sideplankkickstocrabkicks" to Patterns(Pattern.CARRY, Pattern.NONE), // Side Plank Kicks to Crab Kicks
+        "bandkneelingcrunches" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Kneeling Crunches
+        "bandkneelingobliquecrunch" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Kneeling Oblique Crunch
+        "suspensionsbicyclecrunch" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Bicycle Crunch
+        "suspensionsstandingobliquecrunch" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Standing Oblique Crunch
+        "suspensionskneetuck" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Knee Tuck
+        "suspensionsobliquekneetuck" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Oblique Knee Tuck
+        "suspensionsmountainclimber" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Mountain Climber
+        "suspensionspike" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Pike
+        "dumbbellvup" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell V-Up
+        "dumbbellsituptopress" to Patterns(Pattern.ROTATION, Pattern.NONE), // Dumbbell Sit-up to Press
+        "vrocker" to Patterns(Pattern.ROTATION, Pattern.NONE), // V Rocker
+        "lowboattolegextensions" to Patterns(Pattern.ROTATION, Pattern.NONE), // Low Boat to Leg Extensions
+        "lowboatposehold" to Patterns(Pattern.ROTATION, Pattern.NONE), // Low Boat Pose Hold
+        "3stepsboatpose" to Patterns(Pattern.ROTATION, Pattern.NONE), // 3 Steps Boat Pose
+        "lsithold" to Patterns(Pattern.ROTATION, Pattern.NONE), // L-Sit Hold
+        "slowmountainclimber" to Patterns(Pattern.ROTATION, Pattern.NONE), // Slow Mountain Climber
+        "kettlebellrussiantwist" to Patterns(Pattern.ROTATION, Pattern.NONE), // Kettlebell Russian Twist
+        "windshieldwipers" to Patterns(Pattern.ROTATION, Pattern.NONE), // Windshield Wipers
+        "suspensionswindshieldwipers" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Windshield Wipers
+        "2legscircles" to Patterns(Pattern.ROTATION, Pattern.NONE), // 2 Legs Circles
+        "sideplankrollups" to Patterns(Pattern.ROTATION, Pattern.NONE), // Side Plank Roll-Ups
+        "bandkneelingsidebend" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Kneeling Side Bend
+        "tablewindshieldleg" to Patterns(Pattern.ROTATION, Pattern.NONE), // Table Windshield Leg
+        "hotpotatoe" to Patterns(Pattern.ROTATION, Pattern.NONE), // Hot Potatoe
+    )
+
     private val COMBO = Regex("\\s+to\\s+", RegexOption.IGNORE_CASE)
 
     /** Schéma d'un nom simple (sans découpe « to »). */
@@ -239,6 +292,7 @@ object PatternRules {
      * rien (« DownDog To Push-Ups », « Toes to Bar »), le nom entier est classé comme un nom simple.
      */
     fun of(name: String): Patterns {
+        MOTION_CORE[Exercise.nameKey(name)]?.let { return it }
         LibraryCleanup.patternsFor(name, ofRules(name))?.let { return it }
         return ofRules(name)
     }

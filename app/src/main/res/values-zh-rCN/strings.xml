@@ -117,7 +117,7 @@
     <string name="pattern_name_pull_h">水平拉</string>
     <string name="pattern_name_pull_v">垂直拉</string>
     <string name="pattern_name_hang">悬垂</string>
-    <string name="pattern_name_carry">负重行走</string>
+    <string name="pattern_name_carry">移动</string>
     <string name="pattern_name_core">核心</string>
     <string name="pattern_name_core_detail">核心（旋转、抗旋转、抗伸展）</string>
     <string name="pattern">动作模式</string>
@@ -127,7 +127,7 @@
     <string name="pattern_report_help">已根据动作名称设定模式。请在动作库中查看没有模式的动作（模式筛选），必要时修改。</string>
     <string name="cleanup_report_title">动作库已整理</string>
     <string name="cleanup_report_help">分类错误的动作模式已重置，并删除了一些用处不大的动作。之前已完整备份。过去的训练记录不变。</string>
-    <string name="movement_pattern_help">每轮 10 个动作：深蹲、垂直拉、水平推、髋铰链、水平拉、核心、弓步、悬垂、垂直推、负重行走（没有单杠时为 9 个：无悬垂）。锁定：全部器材平均分配（自重可选，取消后其份额归其他器材）、全部部位、无力量组、等级金字塔、完全随机、50 秒 / 15 秒。</string>
+    <string name="movement_pattern_help">每轮 10 个动作：深蹲、垂直拉、水平推、髋铰链、水平拉、核心、弓步、悬垂、垂直推、移动（没有单杠时为 9 个：无悬垂）。锁定：全部器材平均分配（自重可选，取消后其份额归其他器材）、全部部位、无力量组、等级金字塔、完全随机、50 秒 / 15 秒。</string>
     <string name="movement_pattern_no_pause">Movement Pattern：各轮之间只有过渡，没有休息。</string>
     <string name="movement_pattern_rhythm">每轮 %3$d 个 · 运动 %1$d 秒 · 过渡 %2$d 秒</string>
     <string name="summary_rounds">%1$d 轮 %2$d 个模式 · %3$d 个动作</string>
@@ -196,7 +196,7 @@
     <string name="source_note_amrap">这些实用书籍介绍的综合训练形式：在规定时间内完成尽可能多的轮数。</string>
     <string name="source_note_pyramid">没有书籍专门介绍此形式：它是 Swayo 独有的，依据这本 HIIT 参考书中的间歇原则（训练时长、恢复）设计。</string>
     <string name="source_note_hiit">间歇训练的权威参考书（以跑步和骑行为主），以及一本法语实用书，包含自重和器械训练。</string>
-    <string name="source_note_movement_pattern">这些书围绕基本动作模式（深蹲、髋铰链、推、拉、负重行走……）组织训练。按固定顺序进行的 10 个模式轮次是 Swayo 独有的。</string>
+    <string name="source_note_movement_pattern">这些书围绕基本动作模式（深蹲、髋铰链、推、拉、移动……）组织训练。按固定顺序进行的 10 个模式轮次是 Swayo 独有的。</string>
     <string name="source_note_mobility">关节灵活性与拉伸的参考书。书中没有规定课程形式：Swayo 的顺序（先灵活性，后拉伸）是它自己的安排。</string>
     <string name="source_note_for_time">这些实用书籍介绍的综合训练形式：以最快速度完成固定的训练量。标准目标（12 / 8 次）和 10 分钟上限是 Swayo 自己的设定。</string>
     <string name="source_note_force_block">NSCA 权威教材介绍了几个动作之间几乎不休息地连续进行。Swayo 按时间进行（40 秒 / 40 秒），不计负重次数。</string>
@@ -215,8 +215,8 @@
     <string name="cons_pyramid">Swayo 独有的形式，没有成熟方案。中间 50 秒的训练较吃力。动作切换频繁。</string>
     <string name="pros_hiit">训练与恢复时间相等（30 秒 / 30 秒），每个动作都能全力以赴。每个动作做两次，有助于掌握。</string>
     <string name="cons_hiit">不同动作较少（16 个）。一半时间用于恢复：同样时长训练量较少。</string>
-    <string name="pros_movement_pattern">均衡覆盖所有基本动作：推与拉、深蹲与髋铰链、弓步、核心、负重行走。用上全部器材。没有休息，课程紧凑。</string>
-    <string name="cons_movement_pattern">器材、部位和难度都是固定的。轮次之间没有休息。部分模式（负重行走、垂直推）动作较少，重复较多。最后一轮可能不完整。</string>
+    <string name="pros_movement_pattern">均衡覆盖所有基本动作：推与拉、深蹲与髋铰链、弓步、核心、移动。用上全部器材。没有休息，课程紧凑。</string>
+    <string name="cons_movement_pattern">器材、部位和难度都是固定的。轮次之间没有休息。部分模式（移动、垂直推）动作较少，重复较多。最后一轮可能不完整。</string>
     <string name="pros_mobility">温和，适合初学者、老年人和恢复日。无需器材。改善关节活动度。</string>
     <string name="cons_mobility">对心肺和力量作用不大：不能代替完整训练。</string>
     <string name="pros_for_time">目标明确，用时记录在“记录”中，可追踪进步。唯一计次数的形式，接近综合训练。有激励作用。</string>
@@ -231,7 +231,7 @@
     <string name="close">关闭</string>
     <string name="principles_intro">Swayo 不做单块肌肉的孤立训练，而是优先选择多关节复合动作，围绕基本动作模式来组织训练。</string>
     <string name="principle_1_title">练动作，不练单块肌肉</string>
-    <string name="principle_1_body">深蹲、髋铰链、弓步、推、拉、负重行走和核心优先。孤立动作只占很小比例（少量有用的肩部、前臂或髋部练习），且从不进入 Movement Pattern 形式。</string>
+    <string name="principle_1_body">深蹲、髋铰链、弓步、推、拉、移动和核心优先。孤立动作只占很小比例（少量有用的肩部、前臂或髋部练习），且从不进入 Movement Pattern 形式。</string>
     <string name="principle_2_title">功能性训练</string>
     <string name="principle_2_body">练出日常生活和运动中真正有用的力量：站姿、单腿和单臂训练，覆盖三个运动平面，注重核心稳定和抗旋转，而非外形。</string>
     <string name="principle_3_title">全身均衡</string>

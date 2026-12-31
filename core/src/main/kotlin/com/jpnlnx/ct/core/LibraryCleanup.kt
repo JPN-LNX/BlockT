@@ -13,28 +13,21 @@ object LibraryCleanup {
      * liste et remis en CORE, pour que la barre ait des exercices de gainage à elle sur la place CORE.
      * 31 décembre 2026 (choix de JPN) : les suspensions de barre (Single Knee Raise, Hip Twist, Windshield Wipers,
      * Controlled Leg Swing, Running Legs, Band Assisted Hanging Knee Raise) retirées de la liste : schéma HANG.
+     * Le même jour, les déplacements à quatre pattes (MOTION) et la flexion et la rotation du tronc (CORE) aussi.
      */
     val NO_PATTERN: List<String> = listOf(
-        "Mountain Walk", "Bear Walk", "Lateral Bear Walk",
-        "Spiderman Walk", "Dumbbell Hammer Curl", "Band Hammer Curl", "Dumbbell Reverse Curl",
-        "Suspensions Triceps Extensions", "Band Overhead Tricep Extension", "Dumbbell V Raise", "Bear to Rear Kicks",
+        "Dumbbell Hammer Curl", "Band Hammer Curl", "Dumbbell Reverse Curl",
+        "Suspensions Triceps Extensions", "Band Overhead Tricep Extension", "Dumbbell V Raise",
         "Side Lower Leg Circles", "Fire Hydrants", "Fire Hydrants To Side Leg Kick", "Table Diagonal Legs",
         "Triangle Leg Lift", "Kettlebell Side Legs", "Kettlebell Side Leg Circles", "Clamshell", "Dumbbell Calf Raise",
         "Front Kicks", "Front to Side Kicks", "Crow Pose", "McKenzie Push-Ups",
-        "DownDog to Plank",
-        "Rotate and Get Ups", "Reverse Rolls and Get Ups", "Forward Rolls", "Breakdancer", "Bear to Breakdancer",
-        "Side Plank Kicks to Crab Kicks", "One Leg Downdog to Spiderman Plank", "Dynamic Plank to Wild Thing",
-        "Down Dog Leg Raises", "Side Leg Raises", "Table Windshield Leg", "Hot Potatoe", "Forearm Plank to Dolphin",
-        "V Rocker", "2 Legs Circles", "Windshield Wipers", "Y W Superman", "Low Boat to Leg Extensions",
-        "Low Boat Pose Hold", "3 Steps Boat Pose", "Side Plank Roll-Ups", "L-Sit Hold", "Kettlebell Halo",
+        "Rotate and Get Ups", "Reverse Rolls and Get Ups", "Forward Rolls",
+        "Down Dog Leg Raises", "Side Leg Raises",
+        "Y W Superman",
+        "Kettlebell Halo",
         "Kettlebell Lying Circles", "Band External Rotation", "Band Lateral Walk",
         "Bar Band Assisted Toes-to-Bar",
-        "Suspensions Knee Tuck", "Suspensions Oblique Knee Tuck", "Suspensions Mountain Climber", "Suspensions Pike",
-        "Suspensions Standing Oblique Crunch", "Suspensions Bicycle Crunch", "Suspensions Windshield Wipers",
-        "Band Kneeling Crunches", "Band Kneeling Oblique Crunch", "Band Kneeling Side Bend",
-        "Kettlebell Russian Twist", "Dumbbell V-Up", "Dumbbell Hollow Body Pullover",
-        // Partie 2.
-        "Dumbbell Sit-up to Press",
+        "Dumbbell Hollow Body Pullover",
     )
 
     /** Partie 2 : pattern2 seul à « none », le schéma principal reste. */

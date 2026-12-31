@@ -85,7 +85,7 @@ internal class MovementPatternGenerator(private val random: Random) {
     /**
      * Tours de la séance. Chaque place prend un exercice de son schéma (principal, ou à défaut secondaire, matériel
      * par matériel), hors échauffements, au niveau du tour ou au plus proche. Les matériels sont répartis le plus
-     * également possible sur la séance : les places qui n'ont qu'un matériel possible (CARRY : poids) sont tirées
+     * également possible sur la séance : les places qui ont le moins de matériels possibles sont tirées
      * d'abord, puis chaque place va au matériel le moins utilisé parmi ceux qui ont un exercice au meilleur niveau.
      * Tirage aléatoire, les exercices les moins récents d'abord, sans répéter un exercice tant que son schéma
      * a d'autres candidats.

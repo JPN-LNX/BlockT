@@ -1102,7 +1102,7 @@ fun zoneColor(z: Zone): Color = when (z) {
 /**
  * Couleur de pastille de chaque schéma de mouvement, une par schéma : jambes en verts (squat vert, charnière
  * bleu-vert, fente vert anis), poussées en bleus (horizontale bleu vif, verticale cyan), tirages (horizontal
- * bleu nuit, éclairci en thème sombre, vertical violet), suspension rouge, core framboise, porté ambre.
+ * bleu nuit, éclairci en thème sombre, vertical violet), hang rouge, core framboise, motion ambre.
  */
 @Composable
 @ReadOnlyComposable
