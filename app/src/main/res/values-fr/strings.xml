@@ -116,7 +116,7 @@
     <string name="pattern_name_push_v">Poussée verticale</string>
     <string name="pattern_name_pull_h">Tirage horizontal</string>
     <string name="pattern_name_pull_v">Tirage vertical</string>
-    <string name="pattern_name_hang">Suspension</string>
+    <string name="pattern_name_hang">Hang</string>
     <string name="pattern_name_carry">Porté</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotation, anti-rotation, anti-extension)</string>
@@ -127,7 +127,7 @@
     <string name="pattern_report_help">Les schémas ont été attribués d\'après le nom des exercices. Vérifie les exercices sans schéma dans la Bibliothèque (filtre par schéma) et corrige-les si besoin.</string>
     <string name="cleanup_report_title">Bibliothèque nettoyée</string>
     <string name="cleanup_report_help">Les schémas mal classés ont été remis à « aucun » et des exercices peu utiles supprimés. Une sauvegarde complète a été faite avant. Les séances passées ne changent pas.</string>
-    <string name="movement_pattern_help">Tours de 10 exercices : squat, tirage vertical, poussée horizontale, hinge, tirage horizontal, core, fente, suspension, poussée verticale, carry (9 sans la barre : pas de suspension). Impose tous les matériels à parts égales (Poids du corps facultatif, sa part revient alors aux autres), toutes les zones, sans bloc force, pyramide de niveaux, tirage aléatoire, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Tours de 10 exercices : squat, tirage vertical, poussée horizontale, hinge, tirage horizontal, core, fente, hang (suspendu à la barre), poussée verticale, carry (9 sans la barre : pas de hang). Impose tous les matériels à parts égales (Poids du corps facultatif, sa part revient alors aux autres), toutes les zones, sans bloc force, pyramide de niveaux, tirage aléatoire, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern : les tours s\'enchaînent avec une transition, sans pause.</string>
     <string name="movement_pattern_rhythm">Tours de %3$d · effort %1$d s · transition %2$d s</string>
     <string name="summary_rounds">%1$d tours de %2$d schémas · %3$d exercices</string>
