@@ -1,48 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône Swayo : bonhomme vert menthe en traction sur un haltère blanc, jambes qui se balancent, sur fond bleu nuit (#0F1E4A). -->
+<!-- Icône Swayo : pictogramme Kettlebell Turkish Get-up, blanc, kettlebell bleu nuit ;
+     centré et réduit pour rester dans la zone visible de tous les lanceurs. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Haltère qui sert de barre de traction -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M39.5,40h29.0a1.5,1.5 0,0 1,1.5,1.5v1.0a1.5,1.5 0,0 1,-1.5,1.5h-29.0a1.5,1.5 0,0 1,-1.5,-1.5v-1.0a1.5,1.5 0,0 1,1.5,-1.5zM32,32h2a2,2 0,0 1,2,2v16a2,2 0,0 1,-2,2h-2a2,2 0,0 1,-2,-2v-16a2,2 0,0 1,2,-2zM74,32h2a2,2 0,0 1,2,2v16a2,2 0,0 1,-2,2h-2a2,2 0,0 1,-2,-2v-16a2,2 0,0 1,2,-2zM37.0,35.5h1.0a1.5,1.5 0,0 1,1.5,1.5v10.0a1.5,1.5 0,0 1,-1.5,1.5h-1.0a1.5,1.5 0,0 1,-1.5,-1.5v-10.0a1.5,1.5 0,0 1,1.5,-1.5zM70.0,35.5h1.0a1.5,1.5 0,0 1,1.5,1.5v10.0a1.5,1.5 0,0 1,-1.5,1.5h-1.0a1.5,1.5 0,0 1,-1.5,-1.5v-10.0a1.5,1.5 0,0 1,1.5,-1.5z" />
-    <!-- Bonhomme : tête, bras pliés (haut de traction) -->
-    <path
-        android:fillColor="#7CFFB0"
-        android:pathData="M54,28.5a5.5,5.5 0,1 1,0,11.0a5.5,5.5 0,1 1,0,-11.0z" />
-    <path
-        android:strokeColor="#7CFFB0"
-        android:strokeWidth="4.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:fillColor="#00000000"
-        android:pathData="M47,42 L43,50 L50,48 M61,42 L65,50 L58,48 M50,48 L58,48" />
-    <!-- Jambes qui se balancent (sway) -->
-    <group android:pivotX="54" android:pivotY="48" android:rotation="-16">
+    <group android:pivotX="59" android:pivotY="48.1" android:scaleX="0.66" android:scaleY="0.66"
+        android:translateX="-5.0" android:translateY="5.9">
+        <!-- Jambe repliée (au second plan) -->
         <path
-            android:strokeColor="#7CFFB0"
-            android:strokeWidth="4.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.62"
+            android:strokeWidth="8.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:fillColor="#00000000"
-            android:pathData="M54,48 V64 M54,64 L52,79 M54,64 L59,78" />
+            android:pathData="M54,74 L66,62 L68,84" />
+        <!-- Jambe tendue, buste, bras d'appui, bras levé -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M54,74 L86,84" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="12"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M46,52 L54,74" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M45,54 L32,82" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M47,51 L50,28" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30.5,44a7.5,7.5 0,1 1,15.0,0a7.5,7.5 0,1 1,-15.0,0z" />
+        <!-- Kettlebell tenue à bout de bras -->
+        <path
+            android:strokeColor="#0F1E4A"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M45,22 C40,6 62,6 57,22" />
+        <path
+            android:fillColor="#0F1E4A"
+            android:pathData="M42,24a9,9 0,1 1,18,0a9,9 0,1 1,-18,0z" />
     </group>
-    <!-- Arc du balancement -->
-    <path
-        android:strokeColor="#26386F"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:fillColor="#00000000"
-        android:pathData="M36,80 Q54,92 72,80" />
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:fillColor="#00000000"
-        android:pathData="M54,86 Q63,85 70,81" />
 </vector>
