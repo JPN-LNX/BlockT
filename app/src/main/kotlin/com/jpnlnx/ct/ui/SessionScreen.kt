@@ -322,7 +322,7 @@ fun SessionScreen(vm: MainViewModel) {
             // Anneaux lissés entre deux pas du chrono (100 ms), pour un décompte fluide.
             val smoothSession = rememberSmoothProgress(sessionProgress)
             val smoothExercise = rememberSmoothProgress(if (forTime) s.step / steps.size.coerceAtLeast(1).toFloat() else s.progress)
-            // Double anneau : l'anneau fin extérieur (bleu) pour la séance, l'anneau épais intérieur pour l'exercice.
+            // Double anneau : l'anneau fin extérieur (bleu nuit, pour ne pas se confondre avec le vert de l'effort) pour la séance, l'anneau épais intérieur pour l'exercice.
             // Il prend la place qui reste une fois le nom, les boutons, la légende et l'exercice suivant posés : sur
             // un petit écran ou en grand texte, il rétrécit au lieu de pousser l'exercice suivant hors de l'écran.
             BoxWithConstraints(
@@ -339,8 +339,8 @@ fun SessionScreen(vm: MainViewModel) {
                 fun ringSp(ratio: Float) = with(density) { (ringSize * ratio).toSp() }
                 ProgressRing(
                     progress = smoothSession,
-                    color = Accent,
-                    trackColor = MaterialTheme.colorScheme.primaryContainer,
+                    color = Accent2,
+                    trackColor = MaterialTheme.colorScheme.secondaryContainer,
                     size = outer,
                     stroke = outerStroke,
                     modifier = Modifier.semantics { contentDescription = sessionText },
