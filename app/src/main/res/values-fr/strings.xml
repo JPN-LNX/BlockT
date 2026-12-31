@@ -117,7 +117,7 @@
     <string name="pattern_name_pull_h">Tirage horizontal</string>
     <string name="pattern_name_pull_v">Tirage vertical</string>
     <string name="pattern_name_hang">Hang</string>
-    <string name="pattern_name_motion">Motion</string>
+    <string name="pattern_name_carry">Motion</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotation, anti-rotation, anti-extension)</string>
     <string name="pattern">Schéma de mouvement</string>
