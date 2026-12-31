@@ -2,22 +2,22 @@ package com.jpnlnx.ct.data
 
 /**
  * Sauvegarde automatique hebdomadaire : une copie complète (même contenu qu'un export) au plus tous les 7 jours,
- * dans Téléchargements/PushOn, les [KEEP] plus récentes gardées. Seuls les fichiers « PushOn-auto-hebdo-… »
+ * dans Téléchargements/Swayo, les [KEEP] plus récentes gardées. Seuls les fichiers « Swayo-auto-hebdo-… »
  * écrits par l'appli sont supprimés : ni les exports faits à la main, ni la sauvegarde d'avant le nettoyage.
  * Les copies écrites sous les autres noms de l'appli (« BlockT-auto-hebdo-… », « PrepareYourself-auto-hebdo-… »,
- * « PrepUrself-auto-hebdo-… », « Vivax-auto-hebdo-… », dans les dossiers de même nom de Téléchargements) restent lisibles et comptent
+ * « PrepUrself-auto-hebdo-… », « Vivax-auto-hebdo-… », « PushOn-auto-hebdo-… », dans les dossiers de même nom de Téléchargements) restent lisibles et comptent
  * parmi les [KEEP] plus récentes,
  * triées par leur date.
  */
 object WeeklyBackup {
     const val TAG = "hebdo"
-    const val PREFIX = "PushOn-auto-$TAG-"
-    /** Préfixes des copies hebdomadaires écrites sous les autres noms de l'appli (BlockT, Prepare Yourself, PrepUrself, Vivax). */
-    val LEGACY_PREFIXES = listOf("Vivax-auto-$TAG-", "PrepUrself-auto-$TAG-", "PrepareYourself-auto-$TAG-", "BlockT-auto-$TAG-")
+    const val PREFIX = "Swayo-auto-$TAG-"
+    /** Préfixes des copies hebdomadaires écrites sous les autres noms de l'appli (BlockT, Prepare Yourself, PrepUrself, Vivax, PushOn). */
+    val LEGACY_PREFIXES = listOf("PushOn-auto-$TAG-", "Vivax-auto-$TAG-", "PrepUrself-auto-$TAG-", "PrepareYourself-auto-$TAG-", "BlockT-auto-$TAG-")
     val PREFIXES = listOf(PREFIX) + LEGACY_PREFIXES
     /** Sous-dossier de Téléchargements, puis ceux des anciens noms de l'appli. */
-    const val FOLDER = "PushOn"
-    val LEGACY_FOLDERS = listOf("Vivax", "PrepUrself", "PrepareYourself", "BlockT")
+    const val FOLDER = "Swayo"
+    val LEGACY_FOLDERS = listOf("PushOn", "Vivax", "PrepUrself", "PrepareYourself", "BlockT")
     val FOLDERS = listOf(FOLDER) + LEGACY_FOLDERS
     const val KEEP = 4
     const val INTERVAL_MS = 7L * 24 * 60 * 60 * 1000

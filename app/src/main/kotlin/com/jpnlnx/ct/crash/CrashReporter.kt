@@ -48,7 +48,7 @@ object CrashReporter {
     private fun report(context: Context, thread: Thread, error: Throwable): String {
         val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
         return buildString {
-            appendLine("PushOn ${info?.versionName} (${info?.let(PackageInfoCompat::getLongVersionCode)})")
+            appendLine("Swayo ${info?.versionName} (${info?.let(PackageInfoCompat::getLongVersionCode)})")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Thread : ${thread.name}")
             appendLine()

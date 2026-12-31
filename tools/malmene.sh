@@ -42,7 +42,7 @@ check() {
   echo "$name : plantages $fatal, blocages $anr, instrumentation interrompue ${crashed:-0}, $(grep -c 'Hasard' "$log") actions" | tee -a "$BILAN"
   if [ "$fatal" -gt 0 ]; then
     grep -B12 -A30 "FATAL EXCEPTION" "$log" | grep -E "Hasard|AndroidRuntime" | grep -vE "^--$" | head -60 >> "$BILAN"
-    grep -E "Exception|Error" "$log" | grep -E " E (SQLiteDatabase|AndroidRuntime|PushOn)" | sort -u -k6 | head -10 >> "$BILAN"
+    grep -E "Exception|Error" "$log" | grep -E " E (SQLiteDatabase|AndroidRuntime|Swayo)" | sort -u -k6 | head -10 >> "$BILAN"
   fi
   if [ "$anr" -gt 0 ]; then grep -A10 "ANR in $PKG" "$log" | head -24 >> "$BILAN"; fi
 }
