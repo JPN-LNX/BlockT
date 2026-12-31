@@ -152,7 +152,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
     private fun acquireWakeLock() {
         if (wakeLock?.isHeld == true) return
         wakeLock = getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Vivax:workout")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PushOn:workout")
             .apply { acquire(4 * 60 * 60 * 1000L) }
     }
 
@@ -527,7 +527,7 @@ class WorkoutService : Service(), TextToSpeech.OnInitListener {
         )
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title.ifEmpty { "Vivax" })
+            .setContentTitle(title.ifEmpty { "PushOn" })
             .setContentText(text)
             .setContentIntent(open)
             .setOngoing(true)
