@@ -117,7 +117,7 @@
     <string name="pattern_name_pull_h">Tracción horizontal</string>
     <string name="pattern_name_pull_v">Tracción vertical</string>
     <string name="pattern_name_hang">Hang</string>
-    <string name="pattern_name_carry">Acarreo</string>
+    <string name="pattern_name_carry">Motion</string>
     <string name="pattern_name_core">Core</string>
     <string name="pattern_name_core_detail">Core (rotación, antirrotación, antiextensión)</string>
     <string name="pattern">Patrón de movimiento</string>
@@ -127,7 +127,7 @@
     <string name="pattern_report_help">Los patrones se asignaron según el nombre de los ejercicios. Revisa los ejercicios sin patrón en la Biblioteca (filtro por patrón) y corrígelos si hace falta.</string>
     <string name="cleanup_report_title">Biblioteca depurada</string>
     <string name="cleanup_report_help">Se restablecieron los patrones mal clasificados y se eliminaron algunos ejercicios poco útiles. Antes se guardó una copia de seguridad completa. Las sesiones pasadas no cambian.</string>
-    <string name="movement_pattern_help">Rondas de 10 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, hang (colgado de la barra), empuje vertical, carga (9 sin la barra: sin hang). Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
+    <string name="movement_pattern_help">Rondas de 10 ejercicios: sentadilla, tirón vertical, empuje horizontal, bisagra, tirón horizontal, core, zancada, hang (colgado de la barra), empuje vertical, motion (9 sin la barra: sin hang). Fija todo el material a partes iguales (peso corporal opcional: su parte pasa entonces a los demás), todas las zonas, sin bloque de fuerza, pirámide de niveles, aleatorio, 50 s / 15 s.</string>
     <string name="movement_pattern_no_pause">Movement Pattern: las rondas se encadenan con una transición, sin pausa.</string>
     <string name="movement_pattern_rhythm">Rondas de %3$d · esfuerzo %1$d s · transición %2$d s</string>
     <string name="summary_rounds">%1$d rondas de %2$d patrones · %3$d ejercicios</string>
@@ -196,7 +196,7 @@
     <string name="source_note_amrap">Formato de cross-training descrito en estos libros prácticos: el máximo de rondas posible en un tiempo dado.</string>
     <string name="source_note_pyramid">Ningún libro trata este formato: es propio de Swayo, basado en los principios de intervalos de esta referencia del HIIT (duración de esfuerzos, recuperación).</string>
     <string name="source_note_hiit">La obra de referencia sobre el entrenamiento por intervalos (sobre todo carrera y ciclismo), y un libro práctico en francés con sesiones de peso corporal y con material.</string>
-    <string name="source_note_movement_pattern">Estos libros organizan el entrenamiento en torno a los grandes movimientos (sentadilla, bisagra, empuje, tracción, acarreo…). Las rondas de 10 patrones en orden fijo son propias de Swayo.</string>
+    <string name="source_note_movement_pattern">Estos libros organizan el entrenamiento en torno a los grandes movimientos (sentadilla, bisagra, empuje, tracción, motion…). Las rondas de 10 patrones en orden fijo son propias de Swayo.</string>
     <string name="source_note_mobility">Una obra de referencia sobre movilidad articular y estiramientos. No impone un formato de sesión: el orden de Swayo (movilidad, luego estiramientos) es propio.</string>
     <string name="source_note_for_time">Formato de cross-training descrito en estos libros prácticos: un trabajo fijo hecho lo más rápido posible. Los objetivos estándar (12 / 8 repeticiones) y el límite de 10 min son propios de Swayo.</string>
     <string name="source_note_force_block">El manual de referencia de la NSCA describe encadenar varios ejercicios con poco o ningún descanso entre ellos. Swayo trabaja por tiempo (40 s / 40 s) en lugar de contar repeticiones con carga.</string>
@@ -215,8 +215,8 @@
     <string name="cons_pyramid">Formato propio de Swayo, sin protocolo establecido. Los esfuerzos de 50 s del medio son exigentes. Muchos cambios de ejercicio.</string>
     <string name="pros_hiit">Esfuerzo y recuperación iguales (30 s / 30 s): se puede dar mucho en cada ejercicio. Cada ejercicio se repite dos veces, lo que ayuda a dominarlo.</string>
     <string name="cons_hiit">Menos ejercicios distintos (16). La mitad del tiempo es recuperación: menos trabajo para la misma duración.</string>
-    <string name="pros_movement_pattern">Cubre todos los movimientos fundamentales de forma equilibrada: empujar y tirar, sentadilla y bisagra, zancada, core, acarreo. Usa todo el material. Sin pausas: sesión densa.</string>
-    <string name="cons_movement_pattern">Material, zonas y niveles impuestos. Sin pausa entre rondas. Algunos patrones (acarreo, empuje vertical) tienen pocos ejercicios y se repiten más. La última ronda puede quedar incompleta.</string>
+    <string name="pros_movement_pattern">Cubre todos los movimientos fundamentales de forma equilibrada: empujar y tirar, sentadilla y bisagra, zancada, core, motion. Usa todo el material. Sin pausas: sesión densa.</string>
+    <string name="cons_movement_pattern">Material, zonas y niveles impuestos. Sin pausa entre rondas. Algunos patrones (motion, empuje vertical) tienen pocos ejercicios y se repiten más. La última ronda puede quedar incompleta.</string>
     <string name="pros_mobility">Suave, adecuado para principiantes, mayores y días de recuperación. Sin material. Mejora la amplitud articular.</string>
     <string name="cons_mobility">Poco efecto en el cardio y la fuerza: no sustituye a una sesión completa.</string>
     <string name="pros_for_time">Un objetivo claro y un tiempo registrado en Progreso para medir los avances. El único formato con repeticiones, cercano al cross-training. Motivador.</string>
@@ -231,7 +231,7 @@
     <string name="close">Cerrar</string>
     <string name="principles_intro">Swayo no entrena músculos aislados. Prioriza los ejercicios multiarticulares, organizados en torno a los patrones de movimiento fundamentales.</string>
     <string name="principle_1_title">Movimientos, no músculos</string>
-    <string name="principle_1_body">Sentadilla, bisagra de cadera, zancada, empuje, tracción, acarreo y core primero. El aislamiento es marginal (algunos ejercicios útiles de hombros, antebrazos o cadera) y nunca entra en el formato Movement Pattern.</string>
+    <string name="principle_1_body">Sentadilla, bisagra de cadera, zancada, empuje, tracción, motion y core primero. El aislamiento es marginal (algunos ejercicios útiles de hombros, antebrazos o cadera) y nunca entra en el formato Movement Pattern.</string>
     <string name="principle_2_title">Entrenamiento funcional</string>
     <string name="principle_2_body">Ganar una fuerza útil en el día a día y en el deporte: trabajo de pie, a una pierna o un brazo, en los 3 planos de movimiento, estabilidad del core y antirrotación antes que estética.</string>
     <string name="principle_3_title">Todo el cuerpo, equilibrado</string>

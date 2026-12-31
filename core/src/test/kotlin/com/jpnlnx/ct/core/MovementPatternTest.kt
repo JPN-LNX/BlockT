@@ -73,7 +73,8 @@ class MovementPatternTest {
         assertEquals(Pattern.PUSH_V, of("Dumbbell Lateral Raise").pattern)
         // Nettoyage de la bibliothèque : isolation et déplacements sans schéma.
         assertEquals(Patterns(Pattern.NONE), of("Suspensions Triceps Extensions"))
-        assertEquals(Patterns(Pattern.NONE), of("Bear Walk"))
+        assertEquals(Patterns(Pattern.CARRY), of("Bear Walk"))
+        assertEquals("MOTION", Pattern.CARRY.displayName)
         assertEquals(Patterns(Pattern.SQUAT, Pattern.PUSH_H), of("Suspensions Slow Burpee"))
         // Nom inconnu sans règle : sans schéma.
         assertEquals(Pattern.NONE, of("Dumbbell Wrist Curl").pattern)
@@ -109,7 +110,7 @@ class MovementPatternTest {
         Pattern.ROUND.forEach { p -> assertTrue(p.name, board.any { it.pattern == p }) }
         assertTrue(board.filter { it.pattern == Pattern.CARRY }.all { it.category == Category.WEIGHTS || it.category == Category.BODYWEIGHT })
         val report = PatternRules.report(board)
-        assertTrue(report.contains("CARRY : 14"))
+        assertTrue(report.contains("CARRY : 26"))
         assertTrue(report.contains("HANG : 18"))
         assertTrue(board.filter { it.pattern == Pattern.HANG }.all { it.category == Category.BAR })
         // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas,

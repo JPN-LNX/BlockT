@@ -105,13 +105,13 @@ class LibraryCleanupTest {
 
     @Test
     fun `noms introuvables listes, deuxieme passage sans effet`() = withDb { c ->
-        insert(c, 1, "Bear Walk", "carry")
+        insert(c, 1, "Fire Hydrants", "hinge")
         insert(c, 2, "Band Curl", "pull_h")
         val first = run(c)
         assertEquals(1, first.updated.size)
         assertEquals(1, first.deleted.size)
         assertTrue("Kettlebell Fast Backward Running" in first.notFound)
-        assertFalse("Bear Walk" in first.notFound)
+        assertFalse("Fire Hydrants" in first.notFound)
         assertTrue(LibraryCleanup.report(first, null).contains("  - Suspensions Forward and Backward Lunges"))
         val second = run(c)
         assertTrue(second.updated.isEmpty())
@@ -149,8 +149,10 @@ class LibraryCleanupTest {
 
     @Test
     fun `regles d'attribution - les noms nettoyes restent sans schema`() {
-        assertEquals(Patterns(Pattern.NONE, Pattern.NONE), PatternRules.of("Bear Walk"))
-        assertEquals(Patterns(Pattern.NONE, Pattern.NONE), PatternRules.of(" dumbbell sit-up to press "))
+        assertEquals(Patterns(Pattern.NONE, Pattern.NONE), PatternRules.of("Fire Hydrants"))
+        // 31 décembre 2026 : déplacements à quatre pattes en MOTION, flexion du tronc en CORE.
+        assertEquals(Patterns(Pattern.CARRY, Pattern.NONE), PatternRules.of("Bear Walk"))
+        assertEquals(Patterns(Pattern.ROTATION, Pattern.NONE), PatternRules.of(" dumbbell sit-up to press "))
         assertEquals(Pattern.NONE, PatternRules.of("Suspensions Forward and Backward Lunges").pattern2)
         assertEquals(Pattern.LUNGE, PatternRules.of("Suspensions Forward and Backward Lunges").pattern)
         assertEquals(Pattern.ROTATION, PatternRules.of("Dead Bug").pattern)
