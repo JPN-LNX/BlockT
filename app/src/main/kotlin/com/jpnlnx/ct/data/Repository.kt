@@ -63,8 +63,8 @@ fun List<SessionEntity>.counted(): List<SessionEntity> = filter { Completion.cou
 /** 5 : schémas de mouvement « pattern » et « pattern2 » par exercice, option Movement Pattern dans les réglages. */
 const val BACKUP_VERSION = 5
 
-/** Valeurs du champ « app » acceptées à l'import : noms successifs de l'appli (CT, BlockT, Vivax, Prepare Yourself, PrepUrself, puis Vivax de nouveau). */
-val BACKUP_APP_NAMES = setOf("Vivax", "PrepUrself", "PrepareYourself", "BlockT", "CT")
+/** Valeurs du champ « app » acceptées à l'import : noms successifs de l'appli (CT, BlockT, Vivax, Prepare Yourself, PrepUrself, Vivax de nouveau, puis PushOn). */
+val BACKUP_APP_NAMES = setOf("PushOn", "Vivax", "PrepUrself", "PrepareYourself", "BlockT", "CT")
 
 /** Range dans la catégorie Bar les exercices « Bar … » d'une base ou d'une sauvegarde antérieure. */
 fun ExerciseEntity.withBarCategory(): ExerciseEntity {
@@ -96,7 +96,7 @@ fun Backup.importedExercises(): List<ExerciseEntity> =
 
 @Serializable
 data class Backup(
-    val app: String = "Vivax",
+    val app: String = "PushOn",
     /**
      * 5 : champs « pattern » et « pattern2 » (exercices, en minuscules), absents d'une sauvegarde 4 : attribués
      * d'après le nom ; « movementPattern » dans les réglages.
@@ -264,13 +264,13 @@ class Repository(private val context: Context) {
 
     /**
      * Nettoyage de la bibliothèque du 20 décembre 2026 ([LibraryCleanup]), appliqué une fois : sauvegarde complète
-     * horodatée d'abord (dossier Téléchargements/Vivax), puis schémas remis à « none » et exercices supprimés
+     * horodatée d'abord (dossier Téléchargements/PushOn), puis schémas remis à « none » et exercices supprimés
      * (leur étoile de favori disparaît avec eux ; les préférences par jour et le programme ne citent aucun exercice).
      * Séances (planJson, doneJson) et dates lastDone gardées. Renvoie false si la sauvegarde a échoué : rien n'est modifié.
      */
     private suspend fun cleanLibrary(): Boolean {
         val backup = runCatching { autoBackup("avant-nettoyage") }
-            .onFailure { Log.e("Vivax", "Sauvegarde automatique impossible, nettoyage reporté", it) }
+            .onFailure { Log.e("PushOn", "Sauvegarde automatique impossible, nettoyage reporté", it) }
             .getOrNull() ?: return false
         val rows = db.exercises().all().map { LibraryCleanup.Row(it.id, it.name, it.pattern, it.pattern2) }
         val result = LibraryCleanup.plan(rows)
@@ -279,24 +279,24 @@ class Repository(private val context: Context) {
             result.statements.forEach { (query, args) -> sql.execSQL(query, args) }
         }
         val report = LibraryCleanup.report(result, backup)
-        Log.i("Vivax", report)
+        Log.i("PushOn", report)
         boardPrefs.edit().putBoolean(KEY_CLEANUP_DONE, true).putString(KEY_CLEANUP_REPORT, report).apply()
         return true
     }
 
     /**
-     * Sauvegarde complète automatique (même contenu qu'un export) dans Téléchargements/Vivax, ou à défaut dans
+     * Sauvegarde complète automatique (même contenu qu'un export) dans Téléchargements/PushOn, ou à défaut dans
      * le dossier privé de l'appli. Renvoie l'emplacement du fichier.
      */
     private suspend fun autoBackup(tag: String, now: Long = System.currentTimeMillis()): String {
         val prefs = Prefs(context)
         val json = CtJson.encodeToString(backupOf(prefs.settings, prefs.snapshot()))
         val stamp = LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(now), java.time.ZoneId.systemDefault())
-        val name = "Vivax-auto-$tag-" + stamp.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
+        val name = "PushOn-auto-$tag-" + stamp.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".json"
         // Dossier choisi dans les Paramètres (Syncthing, carte SD…) ; s'il n'est plus accessible, Téléchargements.
         prefs.backupFolder?.let { tree ->
             runCatching { writeInFolder(Uri.parse(tree), name, json) }
-                .onFailure { Log.w("Vivax", "Sauvegarde dans le dossier choisi impossible", it) }
+                .onFailure { Log.w("PushOn", "Sauvegarde dans le dossier choisi impossible", it) }
                 .getOrNull()?.let { return it }
         }
         // Téléchargements via MediaStore à partir d'Android 10 ; avant, il faudrait une permission de stockage :
@@ -311,7 +311,7 @@ class Repository(private val context: Context) {
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("MediaStore")
             (resolver.openOutputStream(uri, "wt") ?: error("MediaStore")).use { it.write(json.toByteArray()) }
             "${Environment.DIRECTORY_DOWNLOADS}/${WeeklyBackup.FOLDER}/$name"
-        }.onFailure { Log.w("Vivax", "Sauvegarde dans Téléchargements impossible", it) }.getOrNull()
+        }.onFailure { Log.w("PushOn", "Sauvegarde dans Téléchargements impossible", it) }.getOrNull()
         if (downloads != null) return downloads
         val file = java.io.File(privateBackupDir(), name)
         file.writeText(json)
@@ -331,7 +331,7 @@ class Repository(private val context: Context) {
         return folderLabel(tree) + "/" + name
     }
 
-    /** Nom lisible d'un dossier choisi (« primary:Sync/Vivax » devient « Sync/Vivax »). */
+    /** Nom lisible d'un dossier choisi (« primary:Sync/PushOn » devient « Sync/PushOn »). */
     fun folderLabel(tree: Uri): String = DocumentsContract.getTreeDocumentId(tree).substringAfter(':').ifEmpty { tree.lastPathSegment.orEmpty() }
 
     /** Fichiers (nom, adresse) d'un dossier choisi. */
@@ -348,7 +348,7 @@ class Repository(private val context: Context) {
         return out
     }
 
-    /** Copies hebdomadaires de Téléchargements/Vivax, et des dossiers des autres noms (PrepUrself, Prepare Yourself, BlockT). */
+    /** Copies hebdomadaires de Téléchargements/PushOn, et des dossiers des autres noms (Vivax, PrepUrself, Prepare Yourself, BlockT). */
     private val WEEKLY_SELECTION = WeeklyBackup.FOLDERS.indices.joinToString(" OR ", "(", ")") {
         "(${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?)"
     }
@@ -357,7 +357,7 @@ class Repository(private val context: Context) {
         .flatMap { (prefix, folder) -> listOf("$prefix%", Environment.DIRECTORY_DOWNLOADS + "/" + folder + "%") }
         .toTypedArray()
 
-    /** Fichiers de sauvegarde hebdomadaire de Téléchargements/Vivax (et anciens dossiers) écrits par l'appli (nom, adresse). */
+    /** Fichiers de sauvegarde hebdomadaire de Téléchargements/PushOn (et anciens dossiers) écrits par l'appli (nom, adresse). */
     private fun downloadFiles(): List<Pair<String, Uri>> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return emptyList()
         val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
@@ -425,11 +425,11 @@ class Repository(private val context: Context) {
             if (!prefs.weeklyBackup || !WeeklyBackup.isDue(prefs.lastWeeklyBackup, now)) return@withContext null
             if (db.sessions().latest(1).isEmpty()) return@withContext null
             val where = runCatching { autoBackup(WeeklyBackup.TAG, now) }
-                .onFailure { Log.w("Vivax", "Sauvegarde hebdomadaire impossible", it) }
+                .onFailure { Log.w("PushOn", "Sauvegarde hebdomadaire impossible", it) }
                 .getOrNull() ?: return@withContext null
             prefs.lastWeeklyBackup = now
             prefs.lastWeeklyBackupPlace = where
-            runCatching { pruneWeeklyBackups() }.onFailure { Log.w("Vivax", "Anciennes sauvegardes non supprimées", it) }
+            runCatching { pruneWeeklyBackups() }.onFailure { Log.w("PushOn", "Anciennes sauvegardes non supprimées", it) }
             where
         }
     }
@@ -445,7 +445,7 @@ class Repository(private val context: Context) {
                 val tree = Uri.parse(t)
                 val files = folderFiles(tree).toMap()
                 WeeklyBackup.toDelete(files.keys.toList()).forEach { DocumentsContract.deleteDocument(context.contentResolver, files.getValue(it)) }
-            }.onFailure { Log.w("Vivax", "Anciennes sauvegardes du dossier choisi non supprimées", it) }
+            }.onFailure { Log.w("PushOn", "Anciennes sauvegardes du dossier choisi non supprimées", it) }
         }
         privateBackupDir().let { dir ->
             val names = dir.list()?.toList().orEmpty()
@@ -517,7 +517,7 @@ class Repository(private val context: Context) {
             if (done.isNotEmpty()) db.exercises().markDone(done.map { it.exercise.id }.distinct(), endedAt)
         }
         // Séance enregistrée : la sauvegarde de la semaine ne doit pas faire échouer l'enregistrement.
-        runCatching { weeklyBackupIfDue() }.onFailure { Log.w("Vivax", "Sauvegarde hebdomadaire impossible", it) }
+        runCatching { weeklyBackupIfDue() }.onFailure { Log.w("PushOn", "Sauvegarde hebdomadaire impossible", it) }
     }
 
     /** Effort ressenti de la séance commencée à [startedAt] ; attend l'enregistrement de la séance s'il est en cours. */
@@ -540,7 +540,7 @@ class Repository(private val context: Context) {
     fun records(sessions: List<SessionEntity>) = sessions.map { s -> SessionRecord(s.startedAt, s.activeSec, s.done(), s.rpe) }
 
     /** Nom proposé pour le fichier de sauvegarde. */
-    fun backupFileName(): String = "Vivax-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".json"
+    fun backupFileName(): String = "PushOn-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".json"
 
     /** Écrit la sauvegarde (exercices, historique, favoris, réglages et paramètres) dans le fichier choisi. */
     suspend fun exportBackup(uri: Uri, settings: SessionSettings, prefs: AppPrefs): Backup = withContext(Dispatchers.IO) {
@@ -568,7 +568,7 @@ class Repository(private val context: Context) {
         val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
         val backup = runCatching { CtJson.decodeFromString<Backup>(text) }
             .getOrElse { throw IllegalArgumentException(context.getString(R.string.backup_not_blockt)) }
-        // Sauvegardes de l'appli sous ses noms successifs : CT, BlockT, Vivax, Prepare Yourself, PrepUrself, puis Vivax de nouveau.
+        // Sauvegardes de l'appli sous ses noms successifs : CT, BlockT, Vivax, Prepare Yourself, PrepUrself, Vivax de nouveau, puis PushOn.
         require(backup.app in BACKUP_APP_NAMES) { context.getString(R.string.backup_not_blockt) }
         db.withTransaction {
             db.exercises().deleteAll()

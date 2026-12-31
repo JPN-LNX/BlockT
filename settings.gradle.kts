@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Vivax"
+rootProject.name = "PushOn"
 include(":core", ":app")
