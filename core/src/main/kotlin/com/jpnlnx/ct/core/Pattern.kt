@@ -241,10 +241,10 @@ object PatternRules {
         "breakdancer" to Patterns(Pattern.CARRY, Pattern.NONE), // Breakdancer
         "beartorearkicks" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear to Rear Kicks
         "dynamicplanktowildthing" to Patterns(Pattern.CARRY, Pattern.NONE), // Dynamic Plank to Wild Thing
-        "onelegdowndogtospidermanplank" to Patterns(Pattern.CARRY, Pattern.NONE), // One Leg Downdog to Spiderman Plank
-        "downdogtoplank" to Patterns(Pattern.CARRY, Pattern.NONE), // DownDog to Plank
-        "forearmplanktodolphin" to Patterns(Pattern.CARRY, Pattern.NONE), // Forearm Plank to Dolphin
-        "sideplankkickstocrabkicks" to Patterns(Pattern.CARRY, Pattern.NONE), // Side Plank Kicks to Crab Kicks
+        "onelegdowndogtospidermanplank" to Patterns(Pattern.ROTATION, Pattern.NONE), // One Leg Downdog to Spiderman Plank (sur place : CORE)
+        "downdogtoplank" to Patterns(Pattern.ROTATION, Pattern.NONE), // DownDog to Plank (sur place : CORE)
+        "forearmplanktodolphin" to Patterns(Pattern.ROTATION, Pattern.NONE), // Forearm Plank to Dolphin (sur place : CORE)
+        "sideplankkickstocrabkicks" to Patterns(Pattern.ROTATION, Pattern.NONE), // Side Plank Kicks to Crab Kicks (sur place : CORE)
         "bandkneelingcrunches" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Kneeling Crunches
         "bandkneelingobliquecrunch" to Patterns(Pattern.ROTATION, Pattern.NONE), // Band Kneeling Oblique Crunch
         "suspensionsbicyclecrunch" to Patterns(Pattern.ROTATION, Pattern.NONE), // Suspensions Bicycle Crunch

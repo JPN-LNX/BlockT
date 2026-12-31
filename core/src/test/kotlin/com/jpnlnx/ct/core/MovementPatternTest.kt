@@ -110,7 +110,7 @@ class MovementPatternTest {
         Pattern.ROUND.forEach { p -> assertTrue(p.name, board.any { it.pattern == p }) }
         assertTrue(board.filter { it.pattern == Pattern.CARRY }.all { it.category == Category.WEIGHTS || it.category == Category.BODYWEIGHT })
         val report = PatternRules.report(board)
-        assertTrue(report.contains("CARRY : 26"))
+        assertTrue(report.contains("CARRY : 22"))
         assertTrue(report.contains("HANG : 18"))
         assertTrue(board.filter { it.pattern == Pattern.HANG }.all { it.category == Category.BAR })
         // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas,
