@@ -39,7 +39,7 @@ class CrashActivity : Activity() {
         val copy = Button(this).apply {
             setText(R.string.crash_copy)
             setOnClickListener {
-                getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("PushOn", report))
+                getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Swayo", report))
                 Toast.makeText(this@CrashActivity, R.string.crash_copied, Toast.LENGTH_SHORT).show()
             }
         }

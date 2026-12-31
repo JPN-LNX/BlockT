@@ -29,26 +29,26 @@ class WeeklyBackupRulesTest {
 
     @Test
     fun `garde les 4 plus recentes, ne touche qu'aux sauvegardes hebdomadaires`() {
-        val weekly = (1..6).map { "PushOn-auto-hebdo-2026120${it}-080000.json" }
-        val others = listOf("PushOn-20261201-0800.json", "PushOn-auto-avant-nettoyage-20261220-120000.json", "PushOn-auto-hebdo-notes.txt")
+        val weekly = (1..6).map { "Swayo-auto-hebdo-2026120${it}-080000.json" }
+        val others = listOf("Swayo-20261201-0800.json", "Swayo-auto-avant-nettoyage-20261220-120000.json", "Swayo-auto-hebdo-notes.txt")
         assertEquals(
-            listOf("PushOn-auto-hebdo-20261202-080000.json", "PushOn-auto-hebdo-20261201-080000.json"),
+            listOf("Swayo-auto-hebdo-20261202-080000.json", "Swayo-auto-hebdo-20261201-080000.json"),
             WeeklyBackup.toDelete((weekly + others).shuffled()),
         )
         assertEquals(emptyList<String>(), WeeklyBackup.toDelete(weekly.take(4)))
     }
 
     @Test
-    fun `les copies des autres noms (BlockT, Vivax) comptent, triees par date`() {
+    fun `les copies des autres noms (BlockT, PushOn) comptent, triees par date`() {
         val blockt = (1..2).map { "BlockT-auto-hebdo-2026120${it}-080000.json" }
-        val prep = (3..4).map { "Vivax-auto-hebdo-2026120${it}-080000.json" }
-        val new = (5..6).map { "PushOn-auto-hebdo-2026120${it}-080000.json" }
+        val prep = (3..4).map { "PushOn-auto-hebdo-2026120${it}-080000.json" }
+        val new = (5..6).map { "Swayo-auto-hebdo-2026120${it}-080000.json" }
         val others = listOf("BlockT-20261201-0800.json", "PrepUrself-20261203-0800.json", "BlockT-auto-avant-nettoyage-20261220-120000.json")
         assertEquals(
             listOf("BlockT-auto-hebdo-20261202-080000.json", "BlockT-auto-hebdo-20261201-080000.json"),
             WeeklyBackup.toDelete((blockt + prep + new + others).shuffled()),
         )
-        for (p in listOf("BlockT", "Vivax", "PrepareYourself", "PrepUrself", "PushOn")) {
+        for (p in listOf("BlockT", "Vivax", "PrepareYourself", "PrepUrself", "PushOn", "Swayo")) {
             assertTrue(WeeklyBackup.isWeekly("$p-auto-hebdo-20261201-080000.json"))
             assertEquals("20261201-080000", WeeklyBackup.stamp("$p-auto-hebdo-20261201-080000.json"))
         }

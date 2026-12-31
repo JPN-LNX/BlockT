@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PushOn"
+rootProject.name = "Swayo"
 include(":core", ":app")

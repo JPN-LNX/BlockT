@@ -57,7 +57,7 @@ jobs:
 
       - name: Renommer l'APK
         if: env.SIGNED == 'true'
-        run: cp app/build/outputs/apk/release/app-release.apk "PushOn-build.${{ env.BUILD_NO }}.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "Swayo-build.${{ env.BUILD_NO }}.apk"
 
       - name: Effacer la clé
         if: always()
@@ -66,8 +66,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: env.SIGNED == 'true'
         with:
-          name: PushOn-build.${{ env.BUILD_NO }}
-          path: PushOn-*.apk
+          name: Swayo-build.${{ env.BUILD_NO }}
+          path: Swayo-*.apk
 
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -83,12 +83,12 @@ jobs:
         run: |
           mkdir out
           # GitHub refuse les fichiers de plus de 100 Mo dans git : l'APK est découpé en morceaux de 90 Mo
-          # (à recoller avec « cat PushOn-x.apk.part-* > PushOn-x.apk »). La release garde l'APK entier.
-          for f in PushOn-*.apk; do split -b 90m "$f" "out/$f.part-"; done
+          # (à recoller avec « cat Swayo-x.apk.part-* > Swayo-x.apk »). La release garde l'APK entier.
+          for f in Swayo-*.apk; do split -b 90m "$f" "out/$f.part-"; done
           cd out
           git init -q -b apk
           git add .
-          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "PushOn build ${{ env.BUILD_NO }} (${{ github.ref_name }})"
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Swayo build ${{ env.BUILD_NO }} (${{ github.ref_name }})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk
 
       # Chaque build est publié en release (préversion hors de main) : lien de téléchargement direct de l'APK.
@@ -98,8 +98,8 @@ jobs:
         with:
           # Tags « build-N » : les tags « vX.Y.Z » sont réservés aux versions publiées sur F-Droid.
           tag_name: build-${{ env.BUILD_NO }}
-          name: PushOn build ${{ env.BUILD_NO }}
+          name: Swayo build ${{ env.BUILD_NO }}
           target_commitish: ${{ github.sha }}
           prerelease: ${{ github.ref != 'refs/heads/main' }}
-          files: PushOn-*.apk
-          body: APK de l'application PushOn. Sur le téléphone, ouvrez le fichier .apk et autorisez l'installation depuis cette source.
+          files: Swayo-*.apk
+          body: APK de l'application Swayo. Sur le téléphone, ouvrez le fichier .apk et autorisez l'installation depuis cette source.

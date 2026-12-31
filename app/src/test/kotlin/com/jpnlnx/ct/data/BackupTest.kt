@@ -110,9 +110,9 @@ class BackupTest {
     }
 
     @Test
-    fun `apres le renommage en PushOn, les sauvegardes Vivax, PrepUrself, Prepare Yourself, BlockT et CT restent importables`() {
-        assertEquals("PushOn", Backup(exportedAt = 1, exercises = emptyList(), sessions = emptyList(), favorites = emptyList()).app)
-        assertTrue(listOf("PushOn", "Vivax", "PrepUrself", "PrepareYourself", "BlockT", "CT").all { it in BACKUP_APP_NAMES })
+    fun `apres le renommage en Swayo, les sauvegardes PushOn, Vivax, PrepUrself, Prepare Yourself, BlockT et CT restent importables`() {
+        assertEquals("Swayo", Backup(exportedAt = 1, exercises = emptyList(), sessions = emptyList(), favorites = emptyList()).app)
+        assertTrue(listOf("Swayo", "PushOn", "Vivax", "PrepUrself", "PrepareYourself", "BlockT", "CT").all { it in BACKUP_APP_NAMES })
         assertTrue("Other" !in BACKUP_APP_NAMES)
     }
 }

@@ -148,7 +148,7 @@ private fun BookLine(book: BookRef, vm: MainViewModel) {
             }
         }
         TextButton(onClick = {
-            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("PushOn", book.citation()))
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Swayo", book.citation()))
             vm.toast(copied)
         }) { Text(stringResource(R.string.sources_copy)) }
     }
