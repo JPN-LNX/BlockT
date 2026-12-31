@@ -116,6 +116,7 @@ object PatternRules {
         "barbandassistedtoestobar" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Bar
         "barbandassistedtoestoceiling" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bar Band Assisted Toes-to-Ceiling
         "barhold" to Patterns(Pattern.HANG, Pattern.NONE), // Bar Hold
+        "barscapularpullups" to Patterns(Pattern.HANG, Pattern.NONE), // Bar Scapular Pull-ups (bras tendus : suspension active)
         "bearwalk" to Patterns(Pattern.CARRY, Pattern.NONE), // Bear Walk
         "beartobreakdancer" to Patterns(Pattern.ROTATION, Pattern.NONE), // Bear to Breakdancer
         "beartorearkicks" to Patterns(Pattern.HINGE, Pattern.NONE), // Bear to Rear Kicks

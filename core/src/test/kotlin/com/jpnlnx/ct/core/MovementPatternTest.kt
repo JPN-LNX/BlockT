@@ -42,6 +42,10 @@ class MovementPatternTest {
         assertEquals(Pattern.HANG, PatternRules.single("Bar Hanging Leg Raise"))
         assertEquals(Pattern.HANG, of("Bar Hanging Windshield Wipers").pattern)
         assertEquals(Pattern.HANG, of("Bar Hanging Hollow Hold").pattern)
+        assertEquals(Pattern.HANG, of("Bar Scapular Pull-ups").pattern)
+        assertEquals(Pattern.HANG, of("Bar Towel Hang").pattern)
+        assertEquals(Pattern.HANG, of("Bar Hanging L-Sit Hold").pattern)
+        assertEquals(Pattern.PULL_V, of("Bar Scapular Pull-up to Knee Tuck").pattern)
         assertEquals(Pattern.PULL_V, of("Bar Pull-Ups to Knee Raise").pattern)
         assertEquals(Pattern.HINGE, of("Kettlebell Hang Clean").pattern)
         // Le Toes-to-Ceiling reste en CORE.
@@ -106,7 +110,7 @@ class MovementPatternTest {
         assertTrue(board.filter { it.pattern == Pattern.CARRY }.all { it.category == Category.WEIGHTS || it.category == Category.BODYWEIGHT })
         val report = PatternRules.report(board)
         assertTrue(report.contains("CARRY : 14"))
-        assertTrue(report.contains("HANG : 14"))
+        assertTrue(report.contains("HANG : 18"))
         assertTrue(board.filter { it.pattern == Pattern.HANG }.all { it.category == Category.BAR })
         // Hors échauffements et étirements, seuls les exercices remis sans schéma par le nettoyage n'en ont pas,
         // plus 3 ajouts du 25 décembre 2026 que JPN a voulus sans schéma.

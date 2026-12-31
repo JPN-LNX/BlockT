@@ -338,6 +338,9 @@ object DrawSimulation {
                 if (own.isNotEmpty()) {
                     val adapted = own.filter(fits)
                     if (adapted.isNotEmpty()) add("Complément Poids du corps alors que le matériel coché a un exercice adapté (répétable)", "${name(p)}, adaptés ${adapted.take(3).map { it.name }}")
+                    // Light Training : jamais de difficile, même en complément ; sans facile du matériel coché dans la
+                    // zone, le facile au poids du corps est le repli prévu.
+                    else if (light) report.add("Info : Light, complément Poids du corps faute de facile du matériel coché dans la zone", "$label : ${name(p)}")
                     else add("Complément Poids du corps alors que le matériel coché a des exercices de la zone, mais pas de la bonne difficulté", "${name(p)}, zone ${zone.name} : ${own.take(3).map { "${it.name} n${it.level}" }}")
                 }
             } else if (p.equipment in selected && !inSelected(p.exercise)) {
@@ -366,7 +369,8 @@ object DrawSimulation {
             val got = list.count { it.equipment == eq }
             val want = targets[eq] ?: 0
             val slotZones = list.indices.map { zones[it % zones.size] }.toSet()
-            val canServe = slotZones.any { z -> available.any { eq.accepts(it) && it.zone == z } }
+            // Light Training : seuls les faciles comptent.
+            val canServe = slotZones.any { z -> available.any { eq.accepts(it) && it.zone == z && !(light && it.isHard) } }
             if (want > 0 && got == 0 && canServe) {
                 // Séance de quelques exercices : les favoris d'un autre matériel peuvent avoir pris les seules places qu'il pouvait tenir.
                 if (main <= 8 && list.any { it.exercise.favorite }) report.add("Info : matériel absent d'une courte séance, places prises par des favoris", "$label : $eq prévu $want")
