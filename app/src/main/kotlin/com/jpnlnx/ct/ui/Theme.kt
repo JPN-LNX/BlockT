@@ -33,11 +33,11 @@ import com.jpnlnx.ct.core.Zone
 import com.jpnlnx.ct.data.ThemeMode
 
 /**
- * Charte « Swayo » (comme l'icône) : le vert du dégradé pour l'accent, le bleu nuit de la kettlebell en second,
- * le blanc du bonhomme pour les fonds. En thème sombre, l'accent prend le vert anis du bas du dégradé.
+ * Charte « Plein phare » : bleu roi du voyant de plein phare pour l'accent (bleu pervenche en thème sombre),
+ * le bleu nuit de la kettlebell de l'icône en second, fonds blancs. L'icône garde son dégradé vert.
  */
-val CtGreen = Color(0xFF15803D)
-val CtLime = Color(0xFF84CC16)
+val CtBeam = Color(0xFF3446E0)
+val CtBeamLight = Color(0xFF8C9BFF)
 val CtNavy = Color(0xFF0F1E4A)
 /** Bleu nuit pâle, pour le second accent en thème sombre (le bleu nuit ne se lirait pas sur fond noir). */
 val CtNavyLight = Color(0xFFC7D2FE)
@@ -58,13 +58,13 @@ data class CtColors(
 )
 
 private val LightCt = CtColors(
-    effort = Color(0xFF15803D), transition = Color(0xFF2D6BFF), pause = Color(0xFF26386F), cooldown = Color(0xFF1C7C8C),
+    effort = Color(0xFF15803D), transition = Color(0xFFD9480F), pause = Color(0xFF26386F), cooldown = Color(0xFF1C7C8C),
     soft = Color(0xFFF2F4F8), muted = Color(0xFF6B7280), hard = Color(0xFFB42318), danger = Color(0xFFB42318), dark = false,
 )
 
 /** Thème sombre : couleurs de phase un peu assombries pour garder le texte blanc lisible sans éblouir. */
 private val DarkCt = CtColors(
-    effort = Color(0xFF166534), transition = Color(0xFF2458D6), pause = Color(0xFF1E2C57), cooldown = Color(0xFF166470),
+    effort = Color(0xFF166534), transition = Color(0xFFC2410C), pause = Color(0xFF1E2C57), cooldown = Color(0xFF166470),
     soft = Color(0xFF1D2330), muted = Color(0xFF9AA3B2), hard = Color(0xFFF97066), danger = Color(0xFFF97066), dark = true,
 )
 
@@ -79,9 +79,9 @@ val HardRed: Color @Composable @ReadOnlyComposable get() = LocalCtColors.current
 val DangerRed: Color @Composable @ReadOnlyComposable get() = LocalCtColors.current.danger
 
 private val lightColors = lightColorScheme(
-    primary = CtGreen,
+    primary = CtBeam,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCFCE7),
+    primaryContainer = Color(0xFFE0E4FF),
     onPrimaryContainer = CtNavy,
     secondary = CtNavy,
     onSecondary = Color.White,
@@ -102,10 +102,10 @@ private val lightColors = lightColorScheme(
 )
 
 private val darkColors = darkColorScheme(
-    primary = CtLime,
+    primary = CtBeamLight,
     onPrimary = CtNavy,
-    primaryContainer = Color(0xFF1F3A12),
-    onPrimaryContainer = Color(0xFFDCFCE7),
+    primaryContainer = Color(0xFF1E2560),
+    onPrimaryContainer = Color(0xFFE0E4FF),
     secondary = CtNavyLight,
     onSecondary = CtNavy,
     secondaryContainer = Color(0xFF1A2A5C),
@@ -124,7 +124,7 @@ private val darkColors = darkColorScheme(
     outlineVariant = Color(0xFF2B3242),
 )
 
-/** Thème clair ou sombre (ou celui du téléphone), vert et bleu nuit de l'icône, police système (Roboto). */
+/** Thème clair ou sombre (ou celui du téléphone), bleu plein phare et bleu nuit, police système (Roboto). */
 @Composable
 fun CtTheme(mode: ThemeMode = ThemeMode.AUTO, content: @Composable () -> Unit) {
     val dark = when (mode) {
@@ -137,7 +137,7 @@ fun CtTheme(mode: ThemeMode = ThemeMode.AUTO, content: @Composable () -> Unit) {
     }
 }
 
-/** Accent lisible sur le fond : vert de l'icône en thème clair, vert anis en thème sombre. */
+/** Accent lisible sur le fond : bleu plein phare en thème clair, bleu pervenche en thème sombre. */
 val Accent: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.primary
 
 /** Second accent, le bleu nuit de la kettlebell (bleu nuit pâle en thème sombre) : anneau de la séance. */
