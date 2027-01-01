@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Icône Swayo : pictogramme Kettlebell Turkish Get-up, étape « sur le coude », blanc,
-     kettlebell bleu nuit ; centré et réduit pour la zone visible de tous les lanceurs. -->
+     kettlebell bleu nuit cernée de blanc ; centré et réduit pour la zone visible de tous les lanceurs. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -44,7 +44,16 @@
         <path
             android:fillColor="#FFFFFF"
             android:pathData="M24.5,60a7.5,7.5 0,1 1,15.0,0a7.5,7.5 0,1 1,-15.0,0z" />
-        <!-- Kettlebell tenue à bout de bras -->
+        <!-- Kettlebell tenue à bout de bras, cernée de blanc pour ressortir sur le fond bleu -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="7.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M41,34 C36,18 58,18 53,34" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36.2,36a10.8,10.8 0,1 1,21.6,0a10.8,10.8 0,1 1,-21.6,0z" />
         <path
             android:strokeColor="#0F1E4A"
             android:strokeWidth="4"
