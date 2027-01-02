@@ -102,14 +102,14 @@ class UiTour {
             step("carte ${key.name}") {
                 app.prefs.settings = saved.withFormatKey(key)
                 launch()
-                find(By.text(s(R.string.tab_home)), 10000)
                 shot("01_accueil_${key.name.lowercase()}")
+                find(By.text(s(R.string.tab_home)), 10000)
                 checkSessionCard(key.name)
             }
         }
         app.prefs.settings = saved
         launch()
-        find(By.text(s(R.string.tab_home)), 10000)
+        step("retour accueil") { find(By.text(s(R.string.tab_home)), 10000) }
         step("personnaliser") {
             scrollTo(By.textStartsWith(s(R.string.customize))).click()
             shot("03_personnaliser")
