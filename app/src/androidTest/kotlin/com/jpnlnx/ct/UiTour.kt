@@ -88,14 +88,28 @@ class UiTour {
         app.prefs.tutorialSeen = true
         runBlocking { seed(app) }
 
-        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        Thread.sleep(6000)
+        launch()
+        Thread.sleep(3000)
         shot("00_lancement")
         // Compte rendu de bibliothèque affiché au premier lancement : refermé.
         device.findObject(By.text(s(R.string.done)))?.click()
         step("accueil") { find(By.text(s(R.string.tab_home)), 10000) }
         shot("01_accueil")
         step("accueil bas") { scrollDown(); shot("02_accueil_bas") }
+        // Carte « Votre séance » entière dès l'ouverture, dans chaque format (réglages posés, appli relancée).
+        val saved = app.prefs.settings
+        FormatKey.entries.forEach { key ->
+            step("carte ${key.name}") {
+                app.prefs.settings = saved.withFormatKey(key)
+                launch()
+                find(By.text(s(R.string.tab_home)), 10000)
+                shot("01_accueil_${key.name.lowercase()}")
+                checkSessionCard(key.name)
+            }
+        }
+        app.prefs.settings = saved
+        launch()
+        find(By.text(s(R.string.tab_home)), 10000)
         step("personnaliser") {
             scrollTo(By.textStartsWith(s(R.string.customize))).click()
             shot("03_personnaliser")
@@ -141,6 +155,25 @@ class UiTour {
             shot("14_seance")
         }
         File(out, "errors.txt").writeText(errors.toString())
+    }
+
+    private fun launch() {
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        Thread.sleep(3000)
+        device.waitForIdle()
+    }
+
+    /**
+     * Carte de séance entière à l'écran, sans défiler : libellé « Votre séance » visible en entier sous la barre
+     * du haut, et « Personnaliser › » (bas de la carte) au-dessus du bouton Générer. Écart noté dans errors.txt.
+     */
+    private fun checkSessionCard(name: String) {
+        val label = find(By.text(s(R.string.session_summary).uppercase())).visibleBounds
+        val custom = find(By.text(s(R.string.customize) + " ›")).visibleBounds
+        // Zone qui défile de l'accueil : un élément rogné s'arrête pile sur son bord.
+        val area = find(By.scrollable(true)).visibleBounds
+        if (label.top <= area.top) error("carte $name : haut coupé ($label dans $area)")
+        if (custom.bottom >= area.bottom) error("carte $name : bas coupé ($custom dans $area)")
     }
 
     /** Deux séances d'aujourd'hui dans le Suivi : une complète, une arrêtée avec des exercices passés. */
