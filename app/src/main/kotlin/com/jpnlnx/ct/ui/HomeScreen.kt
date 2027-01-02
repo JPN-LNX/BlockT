@@ -1284,15 +1284,18 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
                 }
             }
             Spacer(Modifier.height(8.dp))
-            // Options en gris et « Personnaliser › » sur la même ligne, en bas de la carte.
-            Row(verticalAlignment = Alignment.Bottom) {
+            // Options en gris et « Personnaliser › » sur la même ligne, en bas de la carte ; en très grand texte,
+            // l'une sous l'autre, pour que les options ne se réduisent pas à un mot par ligne.
+            val customize: @Composable () -> Unit = {
+                Text(stringResource(R.string.customize) + " ›", color = Accent, fontWeight = FontWeight.Medium)
+            }
+            if (LocalDensity.current.fontScale > 1.4f) {
+                if (extras.isNotEmpty()) Text(extras, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.CenterEnd) { customize() }
+            } else Row(verticalAlignment = Alignment.Bottom) {
                 Text(extras, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = TextMuted)
                 Spacer(Modifier.width(12.dp))
-                Text(
-                    stringResource(R.string.customize) + " ›",
-                    color = Accent,
-                    fontWeight = FontWeight.Medium,
-                )
+                customize()
             }
         }
     }
