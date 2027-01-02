@@ -1,0 +1,7 @@
+carte TABATA : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+carte FOR_TIME : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+apercu : java.lang.IllegalStateException: introuvable : BySelector [TEXT='^\QGénérer\E.*$']
+parametres : java.lang.IllegalStateException: introuvable : BySelector [DESC='\QParamètres\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QSuivi\E']
+sources : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QSources\E']
+seance : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']

@@ -1,0 +1,7 @@
+carte TABATA : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+carte PYRAMID : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+carte FOR_TIME : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+carte MOVEMENT_PATTERN : java.lang.IllegalStateException: carte MOVEMENT_PATTERN : bas coupé (Rect(407, 888 - 636, 920) dans Rect(0, 264 - 720, 920))
+retour accueil : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QAccueil\E']
+parametres : java.lang.IllegalStateException: introuvable : BySelector [DESC='\QParamètres\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QSuivi\E']

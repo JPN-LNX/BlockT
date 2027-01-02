@@ -1,0 +1,5 @@
+carte EMOM : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q首页\E']
+carte HIIT : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q首页\E']
+carte MOVEMENT_PATTERN : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q首页\E']
+parametres : java.lang.IllegalStateException: introuvable : BySelector [DESC='\Q设置\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\Q查看动作\E']

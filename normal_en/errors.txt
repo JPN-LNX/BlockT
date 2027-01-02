@@ -1,0 +1,7 @@
+carte EMOM : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QHome\E']
+carte HIIT : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QHome\E']
+carte MOVEMENT_PATTERN : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QHome\E']
+suivi : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QProgress\E']
+exercices : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QExercises\E']
+sources : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QSources\E']
+seance : java.lang.IllegalStateException: introuvable : BySelector [TEXT='\QHome\E']
