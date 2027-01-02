@@ -14,6 +14,7 @@ import com.jpnlnx.ct.core.Section
 import com.jpnlnx.ct.core.SessionGenerator
 import com.jpnlnx.ct.core.SessionSettings
 import com.jpnlnx.ct.ui.MainActivity
+import com.jpnlnx.ct.workout.WorkoutService
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -86,6 +87,9 @@ class UiTour {
         val app = ctx.applicationContext as CtApp
         app.prefs.setLanguage(AppLanguage.fromTag(args.getString("lang")))
         app.prefs.tutorialSeen = true
+        // Séance laissée en cours par la configuration précédente (écran de séance en dernier) : sans ce fichier,
+        // l'appli ne la reprend pas à l'ouverture et la visite part bien de l'accueil.
+        WorkoutService.savedFile(ctx).delete()
         runBlocking { seed(app) }
 
         launch()
