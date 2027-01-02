@@ -85,6 +85,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -159,9 +164,29 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
             },
         )
         val homeScroll = rememberScrollState()
+        // Carte de séance entière à l'écran dès l'ouverture, quel que soit le format : hauteur de la zone qui
+        // défile et position de « Votre séance » (libellé et carte) dans son contenu.
+        var viewportH by remember { mutableIntStateOf(0) }
+        var cardTop by remember { mutableIntStateOf(0) }
+        var cardBottom by remember { mutableIntStateOf(0) }
+        val cardMargin = with(LocalDensity.current) { 12.dp.roundToPx() }
+        LaunchedEffect(viewportH, cardTop, cardBottom, showSheet) {
+            if (showSheet || viewportH == 0 || cardBottom == 0) return@LaunchedEffect
+            val top = homeScroll.value
+            val target = when {
+                // Plus haute que l'écran (très grand texte) : son haut en haut de l'écran.
+                cardBottom - cardTop + 2 * cardMargin > viewportH -> cardTop - cardMargin
+                // Coupée en bas : défilement juste assez pour la voir en entier, au-dessus du bouton Générer.
+                cardBottom + cardMargin > top + viewportH -> cardBottom + cardMargin - viewportH
+                cardTop - cardMargin < top -> cardTop - cardMargin
+                else -> return@LaunchedEffect
+            }
+            homeScroll.scrollTo(target.coerceAtLeast(0))
+        }
         Column(
             Modifier
                 .weight(1f)
+                .onSizeChanged { viewportH = it.height }
                 .verticalScroll(homeScroll)
                 .padding(horizontal = 24.dp)
         ) {
@@ -187,10 +212,17 @@ fun HomeScreen(vm: MainViewModel, onGenerated: () -> Unit, onSettings: () -> Uni
             Label(stringResource(R.string.day_prefs))
             DayPresets(vm)
 
-            Spacer(Modifier.height(24.dp))
-            Label(stringResource(R.string.session_summary))
-            SessionCard(Program.apply(s, week), circuit) { showSheet = true }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(20.dp))
+            Column(
+                Modifier.onGloballyPositioned { c ->
+                    cardTop = c.positionInParent().y.roundToInt()
+                    cardBottom = cardTop + c.size.height
+                }
+            ) {
+                Label(stringResource(R.string.session_summary))
+                SessionCard(Program.apply(s, week), circuit) { showSheet = true }
+            }
+            Spacer(Modifier.height(16.dp))
         }
 
         if (showSheet) {
@@ -1209,53 +1241,62 @@ private fun SessionCard(s: SessionSettings, circuit: Boolean, onClick: () -> Uni
         color = Accent.copy(alpha = 0.08f),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(20.dp)) {
+        // Carte compacte, pour tenir entière à l'écran dès l'ouverture, même avec les 10 schémas de Movement Pattern.
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
             // En tête : format et durée, puis le déroulé ; le matériel et les zones dessous.
-            Text(headline, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(blocksText + rhythmText, style = MaterialTheme.typography.bodyLarge)
-            Spacer(Modifier.height(14.dp))
+            Text(headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(blocksText + rhythmText, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(10.dp))
+            // Matériels à la suite (icône, nom et part), sur une ligne tant qu'ils tiennent.
             // Mobilité : le matériel coché est sans effet, la carte dit « Sans matériel ».
-            if (s.mobility) Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                EquipmentIcon(Equipment.BODYWEIGHT, MaterialTheme.colorScheme.onSurface)
-                Spacer(Modifier.width(12.dp))
-                Text(stringResource(R.string.no_equipment), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            } else s.selected.forEach { eq ->
-                Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                    EquipmentIcon(eq, MaterialTheme.colorScheme.onSurface)
-                    Spacer(Modifier.width(12.dp))
-                    Text(eq.text(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    // Movement Pattern : parts égales, sans pourcentage affiché.
-                    if (s.selected.size > 1 && !s.movementPattern) {
-                        Text("${s.split[eq] ?: 0} %", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                    }
-                }
-            }
-            Spacer(Modifier.height(14.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Movement Pattern : les schémas dans l'ordre du tour (10, ou 9 sans la barre), pastille de leur couleur.
-                if (s.movementPattern) MovementPattern.round(s).forEach { p ->
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (s.mobility) Row(verticalAlignment = Alignment.CenterVertically) {
+                    EquipmentIcon(Equipment.BODYWEIGHT, MaterialTheme.colorScheme.onSurface, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.no_equipment), style = MaterialTheme.typography.bodyMedium)
+                } else s.selected.forEach { eq ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).background(patternColor(p), CircleShape))
-                        Spacer(Modifier.width(6.dp))
-                        Text(p.text(), style = MaterialTheme.typography.bodyMedium)
-                    }
-                } else s.activeZones.forEach { z ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).background(zoneColor(z), CircleShape))
-                        Spacer(Modifier.width(6.dp))
-                        Text(z.text(), style = MaterialTheme.typography.bodyMedium)
+                        EquipmentIcon(eq, MaterialTheme.colorScheme.onSurface, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(eq.text(), style = MaterialTheme.typography.bodyMedium)
+                        // Movement Pattern : parts égales, sans pourcentage affiché.
+                        if (s.selected.size > 1 && !s.movementPattern) {
+                            Text(" ${s.split[eq] ?: 0} %", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
             Spacer(Modifier.height(10.dp))
-            if (extras.isNotEmpty()) Text(extras, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            Spacer(Modifier.height(12.dp))
-            Text(
-                stringResource(R.string.customize) + " ›",
-                color = Accent,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.align(Alignment.End),
-            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Movement Pattern : les schémas dans l'ordre du tour (10, ou 9 sans la barre), pastille de leur couleur.
+                if (s.movementPattern) MovementPattern.round(s).forEach { p ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).background(patternColor(p), CircleShape))
+                        Spacer(Modifier.width(5.dp))
+                        Text(p.text(), style = MaterialTheme.typography.bodySmall)
+                    }
+                } else s.activeZones.forEach { z ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).background(zoneColor(z), CircleShape))
+                        Spacer(Modifier.width(5.dp))
+                        Text(z.text(), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            // Options en gris et « Personnaliser › » sur la même ligne, en bas de la carte ; en très grand texte,
+            // l'une sous l'autre, pour que les options ne se réduisent pas à un mot par ligne.
+            val customize: @Composable () -> Unit = {
+                Text(stringResource(R.string.customize) + " ›", color = Accent, fontWeight = FontWeight.Medium)
+            }
+            if (LocalDensity.current.fontScale > 1.4f) {
+                if (extras.isNotEmpty()) Text(extras, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.CenterEnd) { customize() }
+            } else Row(verticalAlignment = Alignment.Bottom) {
+                Text(extras, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                Spacer(Modifier.width(12.dp))
+                customize()
+            }
         }
     }
 }
